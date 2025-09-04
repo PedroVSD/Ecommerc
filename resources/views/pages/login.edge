@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Ainda Games</title>
+
+  {{-- Importando a fonte --}}
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700,700i" rel="stylesheet" />
+
+  {{-- O AdonisJS/Vite vai carregar seu arquivo app.css aqui --}}
+  @vite(['resources/css/app.css'])
+
+</head>
+<body>
+
+  <main class="login-container">
+    
+    <div class="login-box">
+
+      <section class="brand-section">
+        <div class="brand-logo">
+          <img src="/images/logo.svg" alt="Logo da Ainda Games" class="brand-icon">
+        </div>
+        <p class="brand-slogan">A melhor loja de jogos online</p>
+      </section>
+
+      <section class="form-section">
+        <div class="form-header">
+            <div class="header-logo-title">
+                <img src="/images/logo2.svg" alt="Ícone da Ainda Games" class="form-header-icon">
+                <span class="header-title">Ainda games</span>
+            </div>
+            <p class="header-subtitle">Bem-vindo de volta</p>
+        </div>
+
+        <form action="#" method="POST">
+          <div class="form-group">
+            <label for="email" class="form-label">Digite seu email ou usuário</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+              </span>
+              <input type="text" id="email" name="email" class="form-input" placeholder="Email/usuário">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="form-label">Digite sua senha</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+              </span>
+              <input type="password" id="password" name="password" class="form-input" placeholder="Senha">
+            </div>
+          </div>
+
+          <div class="forgot-password">
+            <a href="#">Esqueci a senha</a>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            Entrar
+          </button>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,11 +1,181 @@
+/* Estilos Globais e Reset */
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html,
 body {
-  height: 100%;
+  font-family: 'Instrument Sans', sans-serif;
+  background-color: #1e1e1e;
+  color: #d4d4d4; /* Cinza claro padrão para textos */
+}
+
+/* Estrutura Principal */
+.login-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.login-box {
+  display: flex;
+  flex-direction: column; /* Empilha verticalmente em telas pequenas */
+  align-items: center;
+  gap: 4rem;
+}
+
+/* Seção da Marca (Lado Esquerdo) */
+.brand-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brand-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.brand-icon {
+  width: 10rem; /* 64px */
+  height: 10rem;
+  color: #ffffff;
+}
+
+.brand-name {
+  font-size: 2.25rem; /* 36px */
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.brand-slogan {
+  font-size: 1.25rem; /* 20px */
+  color: #a3a3a3;
+  text-align: center;
+  margin-top: -3rem;
+}
+
+/* Seção do Formulário (Lado Direito) */
+.form-section {
+  background-color: #282828;
+  padding: 2rem;
+  border-radius: 0.75rem; /* 12px */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   width: 100%;
-  
+  max-width: 24rem; /* 384px */
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.header-title {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.header-subtitle {
+  color: #a3a3a3;
+}
+
+/* Estilos do Formulário */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500;
+  color: #a3a3a3;
+  margin-bottom: 0.5rem;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 0.75rem; /* 12px */
+  top: 50%;
+  transform: translateY(-50%);
+  color: #737373;
+  width: 1.25rem; /* 20px */
+  height: 1.25rem;
+}
+
+.form-input {
+  width: 100%;
+  background-color: #3e3e3e;
+  border: 1px solid #4a4a4a;
+  border-radius: 0.5rem; /* 8px */
+  padding: 0.75rem 1rem 0.75rem 2.5rem; /* Padding esquerdo maior para o ícone */
+  color: #ffffff;
+  outline: none; /* Remove o contorno padrão */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus {
+  border-color: #00bfff;
+  box-shadow: 0 0 0 2px rgba(0, 191, 255, 0.4);
+}
+
+.forgot-password {
+  text-align: right;
+  margin-bottom: 1.5rem;
+}
+
+.forgot-password a {
+  font-size: 0.875rem;
+  color: #a3a3a3;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+
+.forgot-password a:hover {
+  color: #ffffff;
+}
+
+.btn-submit {
+  width: 100%;
+  background-color: #00bfff;
+  color: #000000;
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+  background-color: #00a6dd;
+}
+
+/* Responsividade: Layout lado a lado em telas maiores */
+@media (min-width: 768px) { /* md do Tailwind */
+  .login-box {
+    flex-direction: row;
+  }
+}
+
+.header-logo-title {
+  display: flex; /* Coloca os itens (logo e texto) lado a lado */
+  align-items: center; /* Alinha verticalmente a logo e o texto */
+  justify-content: center; /* Centraliza o conjunto na horizontal */
+  gap: 0.5rem; /* Cria um pequeno espaço entre a logo e o texto (8px) */
+  margin-bottom: 0.25rem; /* Pequeno espaço antes do "Bem-vindo de volta" */
+}
+
+.form-header-icon {
+  width: 1.5rem; /* Define a largura da imagem (24px) */
+  height: 1.5rem; /* Define a altura da imagem (24px) */
 }
