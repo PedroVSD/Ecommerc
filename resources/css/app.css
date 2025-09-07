@@ -141,6 +141,8 @@ body {
 .forgot-password {
   text-align: right;
   margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
 }
 
 .forgot-password a {
