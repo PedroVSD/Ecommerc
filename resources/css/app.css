@@ -179,3 +179,54 @@ body {
   width: 1.5rem; /* Define a largura da imagem (24px) */
   height: 1.5rem; /* Define a altura da imagem (24px) */
 }
+
+/* =============================================== */
+/* Estilos da Página de Criar Conta               */
+/* =============================================== */
+
+/* Seção do Texto Promocional (Lado Esquerdo) */
+.promo-section {
+  max-width: 28rem; /* 448px */
+  padding-right: 2rem; /* Espaçamento para não colar no formulário */
+}
+
+.promo-title {
+  font-size: 2.25rem; /* 36px */
+  line-height: 1.2;
+  font-weight: 600;
+  color: #00bfff; /* Cor ciano do design */
+}
+
+/* Cabeçalho do Formulário de Cadastro */
+.signup-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.signup-logo-icon {
+  width: 5rem; /* 80px */
+  height: auto;
+}
+
+.signup-brand-name {
+  display: block;
+  font-weight: 600;
+  margin-top: -0.75rem; /* Puxa o texto para mais perto da logo */
+  color: #d4d4d4;
+}
+
+/* Estilo customizado para o campo de seleção (Sexo) */
+.form-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236B7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+}
+
+.form-select:required:invalid {
+    color: #a3a3a3; /* Deixa o placeholder "Sexo" cinza */
+}
