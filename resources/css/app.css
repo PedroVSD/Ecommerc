@@ -28,6 +28,11 @@ body {
   gap: 4rem;
 }
 
+.sigunp-layout{
+  width: 60rem;
+  gap: 5rem;
+}
+
 /* Seção da Marca (Lado Esquerdo) */
 .brand-section {
   display: flex;
@@ -70,6 +75,10 @@ body {
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   width: 100%;
   max-width: 24rem; /* 384px */
+}
+
+.singup-form{
+  max-width: 40rem;
 }
 
 .form-header {
