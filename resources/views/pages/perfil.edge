@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vai jogando - Perfil</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    @vite(['resources/css/perfil.css'])
+</head>
+
+<body>
+
+    <nav class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-gamepad"></i>
+        </div>
+        <ul class="nav-list">
+            <li><a href="#" class="nav-item"><i class="fa-solid fa-house"></i> <span class="nav-text">Início</span></a>
+            </li>
+            <li><a href="#" class="nav-item active"><i class="fa-solid fa-user"></i> <span
+                        class="nav-text">Perfil</span></a></li>
+            <li><a href="#" class="nav-item"><i class="fa-solid fa-layer-group"></i> <span
+                        class="nav-text">Biblioteca</span></a></li>
+            <li><a href="#" class="nav-item"><i class="fa-solid fa-receipt"></i> <span
+                        class="nav-text">Histórico</span></a></li>
+            <li><a href="#" class="nav-item"><i class="fa-solid fa-cog"></i> <span class="nav-text">Ajustes</span></a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <section class="games-section">
+            <h1>Atividade Recente</h1>
+            <ul class="game-list">
+                <li class="game-item">
+                    <img src="https://image.api.playstation.com/vulcan/ap/rnd/202207/1210/4xM8C0dPO74a3s241s0gCRlo.jpg"
+                        alt="Capa do Jogo" class="game-cover">
+                    <div class="game-details">
+                        <h3>God of War Ragnarök</h3>
+                        <div class="game-progress">
+                            <div class="progress-label">
+                                <span>Conquistas</span><span>78%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 78%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-play"><i class="fa-solid fa-play"></i></button>
+                </li>
+                <li class="game-item">
+                    <img src="https://image.api.playstation.com/vulcan/ap/rnd/202107/3100/0KvH1v5a2rWBYp23gS2A2yAC.jpg"
+                        alt="Capa do Jogo" class="game-cover">
+                    <div class="game-details">
+                        <h3>Horizon Forbidden West</h3>
+                        <div class="game-progress">
+                            <div class="progress-label">
+                                <span>Conquistas</span><span>100%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-play"><i class="fa-solid fa-play"></i></button>
+                </li>
+                <li class="game-item">
+                    <img src="https://image.api.playstation.com/vulcan/ap/rnd/202108/0410/SAf2D1c5a0720c24o6r5o14R.png"
+                        alt="Capa do Jogo" class="game-cover">
+                    <div class="game-details">
+                        <h3>Elden Ring</h3>
+                        <div class="game-progress">
+                            <div class="progress-label">
+                                <span>Conquistas</span><span>42%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 42%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-play"><i class="fa-solid fa-play"></i></button>
+                </li>
+            </ul>
+        </section>
+
+        <section class="profile-section">
+            <div class="profile-container">
+                <header class="profile-header">
+                    <div class="avatar-wrapper">
+                        <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Avatar do Usuário"
+                            class="avatar">
+                        <div class="status-indicator"></div>
+                    </div>
+                    <h2>Nome do Usuário</h2>
+                    <p>Online</p>
+                </header>
+
+                <div class="user-stats">
+                    <div class="stat-item">
+                        <strong>84</strong>
+                        <span>Jogos</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>129</strong>
+                        <span>Amigos</span>
+                    </div>
+                </div>
+
+                <footer class="profile-actions">
+                    <a href="#" class="btn btn-edit"><i class="fa-solid fa-pencil"></i> Editar Perfil</a>
+                    <div class="delete-account">
+                        <a href="#">Apagar minha conta</a>
+                    </div>
+                </footer>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>
