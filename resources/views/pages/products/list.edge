@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ainda Games - Gerenciar Produtos</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    @vite(['resources/css/main.css'])
+</head>
+
+<body>
+
+    <nav class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-gamepad"></i>
+        </div>
+        <ul class="nav-list">
+            <li><a href="#" class="nav-item"><i class="fa-solid fa-house"></i> <span class="nav-text">Início</span></a>
+            </li>
+            <li><a href="#" class="nav-item"><i class="fa-solid fa-user"></i> <span class="nav-text">Perfil</span></a>
+            </li>
+            <li><a href="#" class="nav-item"><i class="fa-solid fa-layer-group"></i> <span
+                        class="nav-text">Biblioteca</span></a></li>
+            <li><a href="#" class="nav-item"><i class="fa-solid fa-receipt"></i> <span
+                        class="nav-text">Histórico</span></a></li>
+            <li><a href="#" class="nav-item"><i class="fa-solid fa-users"></i> <span class="nav-text">Contas</span></a>
+            </li>
+            {{-- Link para a nova tela de produtos, marcado como ativo --}}
+            <li><a href="#" class="nav-item active"><i class="fa-solid fa-box-archive"></i> <span
+                        class="nav-text">Produtos</span></a></li>
+            <li><a href="#" class="nav-item"><i class="fa-solid fa-cog"></i> <span class="nav-text">Ajustes</span></a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="user-list-container">
+            <header class="list-header">
+                <div class="header-content">
+                    <h1>Produtos Cadastrados</h1>
+                    <p>Gerencie o catálogo de jogos da loja.</p>
+                </div>
+                {{-- Botão para levar à página de criação --}}
+                <a href="{{ route('products.create') }}" class="btn btn-primary">
+                    <i class="fa-solid fa-plus"></i>
+                    Adicionar Novo Produto
+                </a>
+            </header>
+
+            <div class="table-wrapper">
+                <table class="user-table">
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Plataforma</th>
+                            <th>Preço</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{--
+                        1. A variável do loop DEVE ser "products", que é o nome que demos no controller.
+                        2. A variável de cada item é "product".
+                        --}}
+                        @each(product in products)
+                        <tr>
+                            <td>
+                                <div class="user-info">
+                                    {{-- Imagem de placeholder por enquanto --}}
+                                    <img src="https://via.placeholder.com/50x65" alt="Capa do Jogo"
+                                        class="avatar-sm product-cover">
+
+                                    {{-- 3. As propriedades DEVEM ser "name", "platform", "price" (tudo minúsculo) --}}
+                                    <span>{{ product.name }}</span>
+                                </div>
+                            </td>
+                            <td>
+                                {{-- Adicionei umas classes de tag aqui para as outras plataformas --}}
+                                @if(product.platform === 'Playstation 5')
+                                <span class="platform-tag ps-tag">{{ product.platform }}</span>
+                                @elseif(product.platform === 'PC')
+                                <span class="platform-tag pc-tag">{{ product.platform }}</span>
+                                @elseif(product.platform === 'Nintendo Switch')
+                                <span class="platform-tag switch-tag">{{ product.platform }}</span>
+                                @elseif(product.platform === 'Xbox Series X/S')
+                                <span class="platform-tag xbox-tag">{{ product.platform }}</span>
+                                @else
+                                <span>{{ product.platform }}</span>
+                                @endif
+                            </td>
+                            <td>{{ product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="{{ route('products.edit', { id: product.id }) }}"
+                                        class="btn-action btn-edit-sm">
+                                        <i class="fa-solid fa-pencil"></i>
+                                    </a>
+                                    <form method="POST"
+                                        action="{{ route('products.destroy', { id: product.id }) }}?_method=DELETE">
+                                        {{ csrfField() }}
+                                        <button type="submit" class="btn-action btn-delete-sm">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        @end
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

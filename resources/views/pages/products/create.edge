@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ainda Games - Adicionar Produto</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    @vite(['resources/css/main.css'])
+</head>
+
+<body>
+
+    <nav class="sidebar">
+    </nav>
+
+    <main class="main-content">
+        <div class="form-container">
+            <header class="list-header">
+                <h1>Adicionar Novo Produto</h1>
+                <p>Preencha os detalhes do jogo abaixo.</p>
+            </header>
+
+            <form method="POST"
+                action="{{ product ? route('products.update', { id: product.id }) : route('products.store') }}">
+
+                
+                {{ csrfField() }}
+
+                {{-- Se for uma edição, precisamos do método PUT --}}
+                @if(product)
+                    @method('PUT')
+                @endif
+
+                <div class="form-grid">
+                    <div class="form-group span-2">
+                        <label for="name">Nome do Jogo</label>
+                        <input type="text" id="name" name="name" placeholder="Ex: God of War Ragnarök" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Preço</label>
+                        <input type="number" id="price" name="price" step="0.01" placeholder="Ex: 299.90" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="platform">Plataforma</label>
+                        <select id="platform" name="platform" required>
+                            <option value="" disabled selected>Selecione a plataforma</option>
+                            <option value="PC">PC</option>
+                            <option value="Playstation 5">Playstation 5</option>
+                            <option value="Xbox Series X/S">Xbox Series X/S</option>
+                            <option value="Nintendo Switch">Nintendo Switch</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group span-2">
+                        <label for="description">Descrição</label>
+                        <textarea id="description" name="description" rows="6"
+                            placeholder="Fale um pouco sobre o jogo..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="#" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-primary">Salvar Produto</button>
+                </div>
+            </form>
+        </div>
+        </div>
+    </main>
+
+</body>
+
+</html>

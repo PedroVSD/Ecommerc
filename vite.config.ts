@@ -12,6 +12,7 @@ export default defineConfig({
                   , 'resources/js/app.js'
                   , 'resources/css/perfil.css'
                   , 'resources/css/list.css'
+                  , 'resources/css/main.css'
                   ],
 
       /**

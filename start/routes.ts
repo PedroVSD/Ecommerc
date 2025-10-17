@@ -9,10 +9,10 @@
 
 import router from '@adonisjs/core/services/router'
 import UsersController from '#controllers/Users_controller'
-
+import Product from '#models/product'
 router.on('/').render('pages/home')
 
-router.on('/login').render('pages/login')
+router.on('/login').render('pages/Users/login')
 
 //router.on('/criar-conta').render('pages/criarconta')
 
@@ -20,3 +20,11 @@ router.on('/login').render('pages/login')
 router.get('/criar-conta', [UsersController, 'create'])
 
 router.resource('/Users', UsersController).as('Users')
+
+
+const ProductsController = () => import('#controllers/products_controller')
+router.resource('products', ProductsController).as('products')
+
+router.get('/check-products', async () => {
+  return Product.all()
+})

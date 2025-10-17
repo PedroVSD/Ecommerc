@@ -8,4 +8,19 @@ export default class UsersController {
     public async create({view}: HttpContext){
         return view.render('Users/criarconta.edge')
     }
+
+    public async store({ request, response }: HttpContext) {
+        const payload = await request.validateUsing(createUserValiator)
+        // Verificação da senha
+        if (payload.password !== request.input('password_confirmation')) {
+            return response.badRequest('As senhas não conferem.')
+        }
+        const user = await User.create({
+            email: payload.email,
+            fullName: payload.name,
+            password: payload.password,
+            createdAt: DateTime.fromJSDate(payload.date) // Se quiser salvar a data de nascimento, ajuste o model
+        })
+        return response.redirect('/login')
+    }
 }
