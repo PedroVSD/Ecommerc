@@ -1,0 +1,138 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #415a77;
+  color: #f0f0f0;
+  font-family: sans-serif; 
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  display: flex; 
+  align-items: center; 
+
+  background-color: #1b263b;
+  padding: 1rem 2.5rem; 
+  border-bottom: 1px solid #444;
+  position: relative;
+}
+
+.header-left, .header-right {
+  flex: 1; 
+  display: flex;
+  align-items: center;
+}
+
+.header-left {
+  justify-content: flex-start; 
+  gap: 15px; 
+}
+
+.header-right {
+  justify-content: flex-end; 
+}
+
+.hamburger-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #f0f0f0;
+  padding: 10px; 
+  border-radius: 8px
+}
+
+.hamburger-button svg {
+  width: 50px;
+  height: 50px;
+  display: block; 
+}
+
+.logo-link img {
+  height: 120px; 
+  display: block; 
+}
+
+.search-form {
+  max-width: 700px;
+  width: 100%; 
+  margin: 0 20px; 
+  display: flex;
+}
+
+.search-input-wrapper {
+  display: flex; 
+  align-items: center; 
+  width: 100%;
+  border: 1px solid #ccc; 
+  border-radius: 50px; 
+  background-color: #fff; 
+  padding-right: 15px; 
+}
+
+.search-input-wrapper input {
+  flex-grow: 1; 
+  padding: 12px 20px;
+  border: none;
+  background: none; 
+  color: #333; 
+  font-size: 1.1rem;
+  outline: none; 
+}
+
+.search-input-wrapper input::placeholder {
+  color: #888; 
+}
+
+.search-icon-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #888; 
+  padding: 0 10px; 
+  display: flex; 
+  align-items: center;
+  justify-content: center;
+}
+
+.search-icon-button svg {
+  width: 20px; 
+  height: 20px;
+}
+
+.header-right .login-link {
+  background-color: #007bff;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  white-space: nowrap; 
+}
+
+.menu-panel {
+  display: none; 
+}
+
+.menu-panel.is-open {
+  display: block; 
+}
+
+footer {
+  text-align: center; 
+
+  background-color: #1b263b; 
+  padding: 2rem 0; 
+  margin-top: auto; 
+}
+
+main {
+  flex-grow: 1; 
+}

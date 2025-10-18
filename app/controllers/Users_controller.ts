@@ -6,7 +6,7 @@ import { createUserValiator } from '#validators/post'
 
 export default class UsersController {
     public async create({view}: HttpContext){
-        return view.render('Users/criarconta.edge')
+        return view.render('pages/Users/criarconta.edge')
     }
 
     public async store({ request, response }: HttpContext) {

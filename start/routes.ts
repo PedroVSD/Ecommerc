@@ -10,9 +10,11 @@
 import router from '@adonisjs/core/services/router'
 import UsersController from '#controllers/Users_controller'
 import Product from '#models/product'
-router.on('/').render('pages/home')
+router.on('/').render('pages/home').as('home')
 
-router.on('/login').render('pages/Users/login')
+router.on('/login').render('pages/Users/login').as('login.show')
+
+router.get('/search', '#controllers/search_controller.handle').as('search.handle')
 
 //router.on('/criar-conta').render('pages/criarconta')
 
