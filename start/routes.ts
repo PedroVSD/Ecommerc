@@ -30,3 +30,6 @@ router.resource('products', ProductsController).as('products')
 router.get('/check-products', async () => {
   return Product.all()
 })
+
+// Rota temporária para contornar problema do method override
+router.post('/products/:id', [ProductsController, 'update'])
