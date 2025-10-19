@@ -45,7 +45,7 @@ export default class ProductsController {
     const payload = await request.validateUsing(productValidator)
 
     product.merge(payload) // 'merge' atualiza as propriedades do objeto
-    await product.save()   // 'save' persiste as alterações no banco
+    await product.save() // 'save' persiste as alterações no banco
 
     return response.redirect().toRoute('products.index')
   }

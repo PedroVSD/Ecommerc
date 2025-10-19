@@ -23,6 +23,7 @@ router.get('/criar-conta', [UsersController, 'create'])
 
 router.resource('/Users', UsersController).as('Users')
 
+//Tem que fazer as rotas usando o controller dos usuários
 
 const ProductsController = () => import('#controllers/products_controller')
 router.resource('products', ProductsController).as('products')
