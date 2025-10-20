@@ -60,4 +60,9 @@ export default class ProductsController {
     await product.delete()
     return response.redirect().toRoute('products.index')
   }
+
+  async show({ params, view }: HttpContext){
+    const product = await Product.findOrFail(params.id)
+    return view.render('pages/products/show', {product})
+  }
 }

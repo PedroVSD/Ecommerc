@@ -26,7 +26,8 @@ body {
     color: var(--text-light);
     min-height: 100vh;
     display: flex;
-    overflow-x: hidden; /* Evita scroll horizontal indesejado */
+    overflow-x: hidden;
+    /* Evita scroll horizontal indesejado */
 }
 
 /* =======================================================
@@ -41,8 +42,10 @@ body {
     flex-direction: column;
     align-items: center;
     transition: width 0.3s ease;
-    flex-shrink: 0; /* Impede que a sidebar encolha mais do que o necessário */
-    z-index: 1000; /* Garante que fique acima de outros elementos */
+    flex-shrink: 0;
+    /* Impede que a sidebar encolha mais do que o necessário */
+    z-index: 1000;
+    /* Garante que fique acima de outros elementos */
 }
 
 .sidebar:hover {
@@ -68,7 +71,8 @@ body {
     text-decoration: none;
     transition: background-color 0.2s, color 0.2s;
     white-space: nowrap;
-    overflow: hidden; /* Esconde o texto quando a sidebar está fechada */
+    overflow: hidden;
+    /* Esconde o texto quando a sidebar está fechada */
 }
 
 .nav-item i {
@@ -115,11 +119,14 @@ body {
 .main-content {
     flex: 1;
     padding: 3rem;
-    overflow-y: auto; /* Permite scroll vertical na área de conteúdo */
+    overflow-y: auto;
+    /* Permite scroll vertical na área de conteúdo */
     display: flex;
     gap: 3rem;
-    flex-wrap: wrap; /* Permite que as colunas quebrem em telas menores */
-    align-items: flex-start; /* Alinha o conteúdo ao topo */
+    flex-wrap: wrap;
+    /* Permite que as colunas quebrem em telas menores */
+    align-items: flex-start;
+    /* Alinha o conteúdo ao topo */
     justify-content: center;
     align-items: center;
 }
@@ -134,7 +141,8 @@ body {
     margin-bottom: 2rem;
     flex-wrap: wrap;
     gap: 1rem;
-    width: 100%; /* Garante que o header ocupe a largura total */
+    width: 100%;
+    /* Garante que o header ocupe a largura total */
 }
 
 .list-header .header-content {
@@ -193,7 +201,8 @@ body {
     border-radius: 15px;
     padding: 1.5rem;
     overflow-x: auto;
-    width: 100%; /* Ocupa a largura total disponível */
+    width: 100%;
+    /* Ocupa a largura total disponível */
 }
 
 .user-table {
@@ -201,10 +210,12 @@ body {
     border-collapse: collapse;
 }
 
-.user-table th, .user-table td {
+.user-table th,
+.user-table td {
     padding: 1rem;
     text-align: left;
-    white-space: nowrap; /* Impede que o texto quebre em várias linhas */
+    white-space: nowrap;
+    /* Impede que o texto quebre em várias linhas */
 }
 
 .user-table thead {
@@ -261,7 +272,8 @@ body {
     align-items: center;
     justify-content: center;
     transition: all 0.2s ease;
-    flex-shrink: 0; /* Impede que os botões encolham */
+    flex-shrink: 0;
+    /* Impede que os botões encolham */
 }
 
 .btn-edit-sm {
@@ -289,8 +301,10 @@ body {
    Seção de Perfil (Direita) - games-section/profile-section
    ======================================================= */
 .games-section {
-    flex: 1; /* Ocupa o espaço restante na linha */
-    max-width: 800px; /* Limita a largura para não ficar muito esticada */
+    flex: 1;
+    /* Ocupa o espaço restante na linha */
+    max-width: 800px;
+    /* Limita a largura para não ficar muito esticada */
 }
 
 .games-section h1 {
@@ -400,7 +414,8 @@ body {
 
 /* --- Seção do Perfil (Direita) --- */
 .profile-section {
-    flex: 0 0 400px; /* Largura fixa, não cresce, pode encolher */
+    flex: 0 0 400px;
+    /* Largura fixa, não cresce, pode encolher */
     width: 400px;
 }
 
@@ -441,7 +456,8 @@ body {
     height: 20px;
     background-color: #2ecc71;
     border-radius: 50%;
-    border: 3px solid var(--background-dark); /* Borda para contraste */
+    border: 3px solid var(--background-dark);
+    /* Borda para contraste */
 }
 
 .profile-header h2 {
@@ -513,7 +529,8 @@ body {
     align-items: center;
     min-height: 100vh;
     width: 100%;
-    background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png'); /* Mesmo background */
+    background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
+    /* Mesmo background */
     background-color: var(--background-dark);
 }
 
@@ -560,7 +577,8 @@ body {
     background-color: rgba(0, 0, 0, 0.2);
     border: 1px solid var(--glass-border);
     border-radius: 8px;
-    padding: 1rem 1rem 1rem 45px; /* Padding extra para o ícone */
+    padding: 1rem 1rem 1rem 45px;
+    /* Padding extra para o ícone */
     color: var(--text-light);
     font-size: 1rem;
     transition: border-color 0.2s, box-shadow 0.2s;
@@ -578,12 +596,16 @@ body {
 
 /* Estilo específico para input[type="date"] para garantir visibilidade */
 .input-field[type="date"] {
-    appearance: none; /* Remove estilo padrão do navegador */
+    appearance: none;
+    /* Remove estilo padrão do navegador */
     -webkit-appearance: none;
-    color-scheme: dark; /* Tenta forçar tema escuro no picker */
+    color-scheme: dark;
+    /* Tenta forçar tema escuro no picker */
 }
+
 .input-field[type="date"]::-webkit-calendar-picker-indicator {
-    filter: invert(1); /* Inverte a cor do ícone do calendário para ser visível em fundo escuro */
+    filter: invert(1);
+    /* Inverte a cor do ícone do calendário para ser visível em fundo escuro */
 }
 
 .btn-create {
@@ -620,13 +642,27 @@ body {
     padding: 0.3rem 0.8rem;
     border-radius: 20px;
     color: white;
-    display: inline-block; /* Garante que o padding funcione */
+    display: inline-block;
+    /* Garante que o padding funcione */
 }
 
-.ps-tag { background-color: #0070d1; }
-.pc-tag { background-color: #7289da; }
-.switch-tag { background-color: #e60012; }
-.xbox-tag { background-color: #107c10; } /* Adicionado para Xbox */
+.ps-tag {
+    background-color: #0070d1;
+}
+
+.pc-tag {
+    background-color: #7289da;
+}
+
+.switch-tag {
+    background-color: #e60012;
+}
+
+.xbox-tag {
+    background-color: #107c10;
+}
+
+/* Adicionado para Xbox */
 
 
 /* --- Formulário de Produto (form.edge) --- */
@@ -707,19 +743,26 @@ body {
 @media (max-width: 1200px) {
     .main-content {
         flex-direction: column;
-        align-items: center; /* Centraliza as colunas */
+        align-items: center;
+        /* Centraliza as colunas */
         padding: 2rem;
     }
+
     .games-section,
     .profile-section,
     .user-list-container {
-        flex: 0 0 auto; /* Remove a flexibilidade */
+        flex: 0 0 auto;
+        /* Remove a flexibilidade */
         width: 100%;
-        max-width: 800px; /* Limita a largura máxima para não esticar demais */
-        margin-bottom: 2rem; /* Espaço entre as seções */
+        max-width: 800px;
+        /* Limita a largura máxima para não esticar demais */
+        margin-bottom: 2rem;
+        /* Espaço entre as seções */
     }
+
     .profile-section {
-        max-width: 500px; /* Mantém o perfil um pouco mais estreito */
+        max-width: 500px;
+        /* Mantém o perfil um pouco mais estreito */
     }
 }
 
@@ -728,85 +771,118 @@ body {
     body {
         flex-direction: column;
     }
+
     .sidebar {
         width: 100%;
-        height: 60px; /* Altura menor para sidebar no topo */
+        height: 60px;
+        /* Altura menor para sidebar no topo */
         flex-direction: row;
         padding: 0;
         border-right: none;
         border-bottom: 1px solid var(--glass-border);
-        justify-content: space-around; /* Distribui itens na horizontal */
+        justify-content: space-around;
+        /* Distribui itens na horizontal */
     }
+
     .sidebar:hover {
         width: 100%;
     }
+
     .logo {
         margin: 0 1rem;
     }
+
     .nav-list {
         display: flex;
         flex: 1;
         justify-content: space-around;
     }
+
     .nav-item {
-        padding: 1rem 0.5rem; /* Padding menor */
+        padding: 1rem 0.5rem;
+        /* Padding menor */
     }
-    .sidebar:hover .nav-text, .nav-text {
-        display: none; /* Oculta o texto para economizar espaço */
+
+    .sidebar:hover .nav-text,
+    .nav-text {
+        display: none;
+        /* Oculta o texto para economizar espaço */
     }
+
     .nav-item i {
-        min-width: unset; /* Remove largura mínima para ícones */
+        min-width: unset;
+        /* Remove largura mínima para ícones */
         font-size: 1.2rem;
     }
+
     .nav-item.active::before {
-        display: none; /* Remove barra lateral ativa */
+        display: none;
+        /* Remove barra lateral ativa */
     }
+
     .main-content {
         padding: 1.5rem;
         gap: 2rem;
     }
+
     .list-header {
         flex-direction: column;
         align-items: flex-start;
         gap: 0.8rem;
     }
+
     .list-header h1 {
         font-size: 1.8rem;
     }
+
     .list-header p {
         font-size: 0.9rem;
     }
-    .btn-primary, .btn-secondary {
-        width: 100%; /* Botões ocupam largura total */
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+        /* Botões ocupam largura total */
         justify-content: center;
     }
+
     .game-item {
         flex-direction: column;
         text-align: center;
     }
+
     .game-cover {
         margin-right: 0;
         margin-bottom: 1rem;
         width: 100px;
         height: 130px;
     }
+
     .btn-play {
-        position: static; /* Volta para posição normal */
+        position: static;
+        /* Volta para posição normal */
         transform: none;
-        opacity: 1; /* Sempre visível em mobile */
+        opacity: 1;
+        /* Sempre visível em mobile */
         margin-top: 1rem;
         width: 100%;
-        border-radius: 8px; /* Volta para o formato retangular */
+        border-radius: 8px;
+        /* Volta para o formato retangular */
     }
+
     .form-grid {
-        grid-template-columns: 1fr; /* Coluna única em formulários */
+        grid-template-columns: 1fr;
+        /* Coluna única em formulários */
     }
+
     .form-group.span-2 {
         grid-column: span 1;
     }
+
     .signup-container {
         padding: 2rem;
     }
+
     .signup-container h1 {
         font-size: 1.8rem;
     }
@@ -814,26 +890,34 @@ body {
 
 /* Ajustes finos para a tabela em mobile */
 @media (max-width: 500px) {
-    .user-table th, .user-table td {
+
+    .user-table th,
+    .user-table td {
         padding: 0.8rem 0.5rem;
         font-size: 0.85rem;
     }
+
     .user-info {
         gap: 0.5rem;
     }
+
     .avatar-sm {
         width: 30px;
         height: 30px;
     }
+
     .action-buttons {
         gap: 0.3rem;
     }
+
     .btn-action {
         width: 30px;
         height: 30px;
         font-size: 0.8rem;
     }
-}/* =======================================================
+}
+
+/* =======================================================
    Variáveis e Reset Básico
    ======================================================= */
 :root {
@@ -861,7 +945,8 @@ body {
     color: var(--text-light);
     min-height: 100vh;
     display: flex;
-    overflow-x: hidden; /* Evita scroll horizontal indesejado */
+    overflow-x: hidden;
+    /* Evita scroll horizontal indesejado */
 }
 
 /* =======================================================
@@ -876,8 +961,10 @@ body {
     flex-direction: column;
     align-items: center;
     transition: width 0.3s ease;
-    flex-shrink: 0; /* Impede que a sidebar encolha mais do que o necessário */
-    z-index: 1000; /* Garante que fique acima de outros elementos */
+    flex-shrink: 0;
+    /* Impede que a sidebar encolha mais do que o necessário */
+    z-index: 1000;
+    /* Garante que fique acima de outros elementos */
 }
 
 .sidebar:hover {
@@ -903,7 +990,8 @@ body {
     text-decoration: none;
     transition: background-color 0.2s, color 0.2s;
     white-space: nowrap;
-    overflow: hidden; /* Esconde o texto quando a sidebar está fechada */
+    overflow: hidden;
+    /* Esconde o texto quando a sidebar está fechada */
 }
 
 .nav-item i {
@@ -950,11 +1038,14 @@ body {
 .main-content {
     flex: 1;
     padding: 3rem;
-    overflow-y: auto; /* Permite scroll vertical na área de conteúdo */
+    overflow-y: auto;
+    /* Permite scroll vertical na área de conteúdo */
     display: flex;
     gap: 3rem;
-    flex-wrap: wrap; /* Permite que as colunas quebrem em telas menores */
-    align-items: flex-start; /* Alinha o conteúdo ao topo */
+    flex-wrap: wrap;
+    /* Permite que as colunas quebrem em telas menores */
+    align-items: flex-start;
+    /* Alinha o conteúdo ao topo */
 }
 
 /* =======================================================
@@ -967,7 +1058,8 @@ body {
     margin-bottom: 2rem;
     flex-wrap: wrap;
     gap: 1rem;
-    width: 100%; /* Garante que o header ocupe a largura total */
+    width: 100%;
+    /* Garante que o header ocupe a largura total */
 }
 
 .list-header .header-content {
@@ -1026,7 +1118,8 @@ body {
     border-radius: 15px;
     padding: 1.5rem;
     overflow-x: auto;
-    width: 100%; /* Ocupa a largura total disponível */
+    width: 100%;
+    /* Ocupa a largura total disponível */
 }
 
 .user-table {
@@ -1034,10 +1127,12 @@ body {
     border-collapse: collapse;
 }
 
-.user-table th, .user-table td {
+.user-table th,
+.user-table td {
     padding: 1rem;
     text-align: left;
-    white-space: nowrap; /* Impede que o texto quebre em várias linhas */
+    white-space: nowrap;
+    /* Impede que o texto quebre em várias linhas */
 }
 
 .user-table thead {
@@ -1094,7 +1189,8 @@ body {
     align-items: center;
     justify-content: center;
     transition: all 0.2s ease;
-    flex-shrink: 0; /* Impede que os botões encolham */
+    flex-shrink: 0;
+    /* Impede que os botões encolham */
 }
 
 .btn-edit-sm {
@@ -1122,8 +1218,10 @@ body {
    Seção de Perfil (Direita) - games-section/profile-section
    ======================================================= */
 .games-section {
-    flex: 1; /* Ocupa o espaço restante na linha */
-    max-width: 800px; /* Limita a largura para não ficar muito esticada */
+    flex: 1;
+    /* Ocupa o espaço restante na linha */
+    max-width: 800px;
+    /* Limita a largura para não ficar muito esticada */
 }
 
 .games-section h1 {
@@ -1233,7 +1331,8 @@ body {
 
 /* --- Seção do Perfil (Direita) --- */
 .profile-section {
-    flex: 0 0 400px; /* Largura fixa, não cresce, pode encolher */
+    flex: 0 0 400px;
+    /* Largura fixa, não cresce, pode encolher */
     width: 400px;
 }
 
@@ -1274,7 +1373,8 @@ body {
     height: 20px;
     background-color: #2ecc71;
     border-radius: 50%;
-    border: 3px solid var(--background-dark); /* Borda para contraste */
+    border: 3px solid var(--background-dark);
+    /* Borda para contraste */
 }
 
 .profile-header h2 {
@@ -1346,7 +1446,8 @@ body {
     align-items: center;
     min-height: 100vh;
     width: 100%;
-    background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png'); /* Mesmo background */
+    background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
+    /* Mesmo background */
     background-color: var(--background-dark);
 }
 
@@ -1393,7 +1494,8 @@ body {
     background-color: rgba(0, 0, 0, 0.2);
     border: 1px solid var(--glass-border);
     border-radius: 8px;
-    padding: 1rem 1rem 1rem 45px; /* Padding extra para o ícone */
+    padding: 1rem 1rem 1rem 45px;
+    /* Padding extra para o ícone */
     color: var(--text-light);
     font-size: 1rem;
     transition: border-color 0.2s, box-shadow 0.2s;
@@ -1411,12 +1513,16 @@ body {
 
 /* Estilo específico para input[type="date"] para garantir visibilidade */
 .input-field[type="date"] {
-    appearance: none; /* Remove estilo padrão do navegador */
+    appearance: none;
+    /* Remove estilo padrão do navegador */
     -webkit-appearance: none;
-    color-scheme: dark; /* Tenta forçar tema escuro no picker */
+    color-scheme: dark;
+    /* Tenta forçar tema escuro no picker */
 }
+
 .input-field[type="date"]::-webkit-calendar-picker-indicator {
-    filter: invert(1); /* Inverte a cor do ícone do calendário para ser visível em fundo escuro */
+    filter: invert(1);
+    /* Inverte a cor do ícone do calendário para ser visível em fundo escuro */
 }
 
 .btn-create {
@@ -1453,13 +1559,70 @@ body {
     padding: 0.3rem 0.8rem;
     border-radius: 20px;
     color: white;
-    display: inline-block; /* Garante que o padding funcione */
+    display: inline-block;
+    /* Garante que o padding funcione */
 }
 
-.ps-tag { background-color: #0070d1; }
-.pc-tag { background-color: #7289da; }
-.switch-tag { background-color: #e60012; }
-.xbox-tag { background-color: #107c10; } /* Adicionado para Xbox */
+.ps-tag {
+    background-color: #0070d1;
+}
+
+.pc-tag {
+    background-color: #7289da;
+}
+
+.switch-tag {
+    background-color: #e60012;
+}
+
+.xbox-tag {
+    background-color: #107c10;
+}
+
+/* Adicionado para Xbox */
+
+
+/*Tela show, para mostrar os detalhes do produto*/
+
+.product-details-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.detail-item span {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-gray);
+}
+
+.detail-item strong {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.detail-description h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.detail-description p {
+    line-height: 1.7;
+    color: var(--text-light);
+}
+
+
 
 
 /* --- Formulário de Produto (form.edge) --- */
@@ -1540,19 +1703,26 @@ body {
 @media (max-width: 1200px) {
     .main-content {
         flex-direction: column;
-        align-items: center; /* Centraliza as colunas */
+        align-items: center;
+        /* Centraliza as colunas */
         padding: 2rem;
     }
+
     .games-section,
     .profile-section,
     .user-list-container {
-        flex: 0 0 auto; /* Remove a flexibilidade */
+        flex: 0 0 auto;
+        /* Remove a flexibilidade */
         width: 100%;
-        max-width: 800px; /* Limita a largura máxima para não esticar demais */
-        margin-bottom: 2rem; /* Espaço entre as seções */
+        max-width: 800px;
+        /* Limita a largura máxima para não esticar demais */
+        margin-bottom: 2rem;
+        /* Espaço entre as seções */
     }
+
     .profile-section {
-        max-width: 500px; /* Mantém o perfil um pouco mais estreito */
+        max-width: 500px;
+        /* Mantém o perfil um pouco mais estreito */
     }
 }
 
@@ -1561,85 +1731,118 @@ body {
     body {
         flex-direction: column;
     }
+
     .sidebar {
         width: 100%;
-        height: 60px; /* Altura menor para sidebar no topo */
+        height: 60px;
+        /* Altura menor para sidebar no topo */
         flex-direction: row;
         padding: 0;
         border-right: none;
         border-bottom: 1px solid var(--glass-border);
-        justify-content: space-around; /* Distribui itens na horizontal */
+        justify-content: space-around;
+        /* Distribui itens na horizontal */
     }
+
     .sidebar:hover {
         width: 100%;
     }
+
     .logo {
         margin: 0 1rem;
     }
+
     .nav-list {
         display: flex;
         flex: 1;
         justify-content: space-around;
     }
+
     .nav-item {
-        padding: 1rem 0.5rem; /* Padding menor */
+        padding: 1rem 0.5rem;
+        /* Padding menor */
     }
-    .sidebar:hover .nav-text, .nav-text {
-        display: none; /* Oculta o texto para economizar espaço */
+
+    .sidebar:hover .nav-text,
+    .nav-text {
+        display: none;
+        /* Oculta o texto para economizar espaço */
     }
+
     .nav-item i {
-        min-width: unset; /* Remove largura mínima para ícones */
+        min-width: unset;
+        /* Remove largura mínima para ícones */
         font-size: 1.2rem;
     }
+
     .nav-item.active::before {
-        display: none; /* Remove barra lateral ativa */
+        display: none;
+        /* Remove barra lateral ativa */
     }
+
     .main-content {
         padding: 1.5rem;
         gap: 2rem;
     }
+
     .list-header {
         flex-direction: column;
         align-items: flex-start;
         gap: 0.8rem;
     }
+
     .list-header h1 {
         font-size: 1.8rem;
     }
+
     .list-header p {
         font-size: 0.9rem;
     }
-    .btn-primary, .btn-secondary {
-        width: 100%; /* Botões ocupam largura total */
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+        /* Botões ocupam largura total */
         justify-content: center;
     }
+
     .game-item {
         flex-direction: column;
         text-align: center;
     }
+
     .game-cover {
         margin-right: 0;
         margin-bottom: 1rem;
         width: 100px;
         height: 130px;
     }
+
     .btn-play {
-        position: static; /* Volta para posição normal */
+        position: static;
+        /* Volta para posição normal */
         transform: none;
-        opacity: 1; /* Sempre visível em mobile */
+        opacity: 1;
+        /* Sempre visível em mobile */
         margin-top: 1rem;
         width: 100%;
-        border-radius: 8px; /* Volta para o formato retangular */
+        border-radius: 8px;
+        /* Volta para o formato retangular */
     }
+
     .form-grid {
-        grid-template-columns: 1fr; /* Coluna única em formulários */
+        grid-template-columns: 1fr;
+        /* Coluna única em formulários */
     }
+
     .form-group.span-2 {
         grid-column: span 1;
     }
+
     .signup-container {
         padding: 2rem;
     }
+
     .signup-container h1 {
         font-size: 1.8rem;
     }
@@ -1647,23 +1850,46 @@ body {
 
 /* Ajustes finos para a tabela em mobile */
 @media (max-width: 500px) {
-    .user-table th, .user-table td {
+
+    .user-table th,
+    .user-table td {
         padding: 0.8rem 0.5rem;
         font-size: 0.85rem;
     }
+
     .user-info {
         gap: 0.5rem;
     }
+
     .avatar-sm {
         width: 30px;
         height: 30px;
     }
+
     .action-buttons {
         gap: 0.3rem;
     }
+
     .btn-action {
         width: 30px;
         height: 30px;
         font-size: 0.8rem;
     }
+}
+
+/* === ESTILO PARA O NOVO BOTÃO DE 'VER DETALHES' === */
+
+.btn-action {
+    /* Adicionando 'title' para o tooltip */
+    position: relative;
+}
+
+.btn-view-sm {
+    background-color: rgba(160, 160, 160, 0.1); /* Cor cinza-claro com transparência */
+    color: var(--text-gray);
+}
+
+.btn-view-sm:hover {
+    background-color: var(--text-gray);
+    color: white;
 }

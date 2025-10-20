@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} - Detalhes do Produto</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    @vite(['resources/css/main.css'])
+</head>
+<body>
+
+    <nav class="sidebar">
+        </nav>
+
+    <main class="main-content">
+        <div class="product-details-container">
+            <header class="list-header">
+                <div class="header-content">
+                    <h1>{{ product.name }}</h1>
+                    <p>Detalhes do produto</p>
+                </div>
+                <a href="{{ route('products.index') }}" class="btn btn-secondary">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para a Lista
+                </a>
+            </header>
+
+            <div class="form-wrapper">
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <span>Preço</span>
+                        <strong>{{ product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }}</strong>
+                    </div>
+                    <div class="detail-item">
+                        <span>Plataforma</span>
+                        <strong>{{ product.platform }}</strong>
+                    </div>
+                </div>
+                
+                <div class="detail-description">
+                    <h3>Descrição</h3>
+                    <p>{{ product.description || 'Este produto não possui uma descrição.' }}</p>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
