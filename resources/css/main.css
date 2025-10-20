@@ -120,6 +120,8 @@ body {
     gap: 3rem;
     flex-wrap: wrap; /* Permite que as colunas quebrem em telas menores */
     align-items: flex-start; /* Alinha o conteúdo ao topo */
+    justify-content: center;
+    align-items: center;
 }
 
 /* =======================================================

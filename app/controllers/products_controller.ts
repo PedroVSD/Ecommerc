@@ -7,6 +7,8 @@ export default class ProductsController {
   /**
    * Mostra a lista de todos os produtos.
    */
+  /*O list se refere ao show, mas quando tento acessar a rota /list, o servidor reclama que não tem o método show, sendo que o método é index.
+  Quando muda para o show, funciona, mas quando salvo o produto fala que não tem o index. */
   async index({ view }: HttpContext) {
     const products = await Product.all()
     return view.render('pages/products/list', { products })
