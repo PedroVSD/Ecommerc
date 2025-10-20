@@ -99,13 +99,13 @@
                                 <div class="action-buttons">
                                     {{-- Botão de Ver Detalhes --}}
                                     <a href="{{ route('products.show', { id: product.id }) }}"
-                                        class="btn-action btn-view-sm" title="Ver Detalhes">
+                                        class="btn-action btn-view-sm" title="Vai vendo os detalhes do produto">
                                         <i class="fa-solid fa-eye"></i>
                                     </a>
 
                                     {{-- Botão de Editar --}}
                                     <a href="{{ route('products.edit', { id: product.id }) }}"
-                                        class="btn-action btn-edit-sm" title="Editar">
+                                        class="btn-action btn-edit-sm" title="Vai editando o produto">
                                         <i class="fa-solid fa-pencil"></i>
                                     </a>
 
@@ -113,7 +113,7 @@
                                     <form method="POST"
                                         action="{{ route('products.destroy', { id: product.id }) }}?_method=DELETE">
                                         {{ csrfField() }}
-                                        <button type="submit" class="btn-action btn-delete-sm" title="Excluir">
+                                        <button type="submit" class="btn-action btn-delete-sm" title="Vai excluindo o produto">
                                             <i class="fa-solid fa-trash"></i>
                                         </button>
                                     </form>

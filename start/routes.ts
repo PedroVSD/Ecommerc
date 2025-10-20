@@ -28,13 +28,12 @@ router.resource('/Users', UsersController).as('Users')
 //Rotas produtos
 const ProductsController = () => import('#controllers/products_controller')
 router.resource('products', ProductsController).as('products')
+
 //Não entendi o porque tem esse handler abaixo para mostrar os produtos, sendo que á configurei no controller.
 //Mas se remover ele, não mostra os produtos as slvar o arquivo
 //Esse método abaixo se refere ao index do controller
 //TENHO QUE CONCERTAR ESSA ROTA
-router.get('/check-products', async () => {
-  return Product.all()
-})
+
 
 // Rota temporária para contornar problema do method override
 router.post('/products/:id', [ProductsController, 'update'])
