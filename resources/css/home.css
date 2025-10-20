@@ -8,16 +8,17 @@ body {
   background-color: #415a77;
   color: #f0f0f0;
   font-family: sans-serif; 
-
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
 
+/* ==================
+   HEADER GERAL
+   ================== */
 header {
   display: flex; 
   align-items: center; 
-
   background-color: #1b263b;
   padding: 1rem 2.5rem; 
   border-bottom: 1px solid #444;
@@ -39,26 +40,25 @@ header {
   justify-content: flex-end; 
 }
 
-.hamburger-button {
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: #f0f0f0;
-  padding: 10px; 
-  border-radius: 8px
-}
-
-.hamburger-button svg {
-  width: 50px;
-  height: 50px;
-  display: block; 
-}
-
 .logo-link img {
   height: 120px; 
   display: block; 
 }
 
+.header-right .login-link {
+  background-color: #007bff;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  white-space: nowrap; 
+}
+
+/* ==================
+   FORMULÁRIO DE BUSCA
+   ================== */
 .search-form {
   max-width: 700px;
   width: 100%; 
@@ -106,33 +106,157 @@ header {
   height: 20px;
 }
 
-.header-right .login-link {
-  background-color: #007bff;
-  color: white;
-  padding: 12px 20px;
+/* ==================
+   COMPONENTE: SIDEBAR (MENU HAMBÚRGUER)
+   ================== */
+
+/* Oculta o input que controla o estado do menu */
+.menu-toggle {
+  display: none;
+}
+
+/* Botão hambúrguer */
+.hamburger-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #f0f0f0;
+  padding: 10px; 
   border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 1rem;
-  white-space: nowrap; 
+  z-index: 1100; /* Garante que o botão fique sempre visível */
 }
 
-.menu-panel {
-  display: none; 
-}
-
-.menu-panel.is-open {
+.hamburger-button svg {
+  width: 50px;
+  height: 50px;
   display: block; 
+}
+
+/* Estilo do painel da sidebar */
+.menu-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 260px;
+  background-color: #1b263b;
+  padding: 120px 1rem 2rem 1rem;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.menu-panel nav a {
+  display: block;
+  color: #f0f0f0;
+  text-decoration: none;
+  padding: 10px 0;;
+  font-size: 1.1rem;
+}
+
+/* ==================
+   ESTILOS DOS DROPDOWNS DENTRO DA SIDEBAR
+   ================== */
+
+/* Esconde o checkbox real dos dropdowns */
+.dropdown-toggle-input {
+  display: none;
+}
+
+/* Estilo do botão/label do dropdown (ex: "Categorias", "Plataformas") */
+.dropdown-button {
+  display: block; /* Garante que o label ocupe sua própria linha */
+  background: none;
+  border: none;
+  color: #f0f0f0;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  padding: 10px 0;
+  font-size: 1.1rem;
+  font-weight: bold; /* Para destacar os títulos */
+  position: relative;
+}
+
+/* Opcional: Adicionar um ícone de seta para indicar que é um dropdown */
+.dropdown-button::after {
+  content: '▼'; /* Seta para baixo */
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%) rotate(0deg);
+  transition: transform 0.3s ease;
+}
+
+/* Conteúdo do dropdown (a lista de itens) */
+.dropdown-content {
+  max-height: 0; /* Começa oculto */
+  overflow: hidden; /* Esconde o conteúdo que transborda */
+  transition: max-height 0.3s ease-out; /* Animação suave para abrir/fechar */
+  padding-left: 15px; /* Recuo para os itens da lista */
+}
+
+.dropdown-content ul {
+  list-style: none; /* Remove marcadores de lista padrão */
+  margin: 0;
+  padding: 0;
+}
+
+.dropdown-content ul li a {
+  padding: 5px 0; /* Padding menor para os itens da lista */
+  font-size: 1rem;
+  color: #c9d6ea; /* Cor ligeiramente diferente para itens de sub-menu */
+}
+
+/* Quando o checkbox do dropdown está marcado */
+.dropdown-toggle-input:checked + .dropdown-button::after {
+  transform: translateY(-50%) rotate(180deg); /* Vira a seta para cima */
+}
+
+.dropdown-toggle-input:checked + .dropdown-button + .dropdown-content {
+  max-height: 200px; /* Ou um valor maior que o conteúdo, para mostrá-lo. Ajuste conforme necessário. */
+  transition: max-height 0.3s ease-in;
+}
+
+
+/* Lógica para exibir a sidebar principal e o overlay */
+.menu-toggle:checked ~ .menu-panel {
+  transform: translateX(0);
+}
+
+.menu-toggle:checked ~ .overlay {
+  display: block;
+}
+
+/* Overlay que escurece o fundo */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0; 
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 900;
+}
+
+/* Lógica para exibir a sidebar e o overlay */
+.menu-toggle:checked ~ .menu-panel {
+  transform: translateX(0);
+}
+
+.menu-toggle:checked ~ .overlay {
+  display: block;
+}
+
+/* ==================
+   MAIN & FOOTER
+   ================== */
+main {
+  flex-grow: 1; 
 }
 
 footer {
   text-align: center; 
-
   background-color: #1b263b; 
   padding: 2rem 0; 
   margin-top: auto; 
-}
-
-main {
-  flex-grow: 1; 
 }
