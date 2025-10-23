@@ -247,6 +247,129 @@ header {
   display: block;
 }
 
+main {
+  text-align: center;
+  padding: 40px 20px;
+  font-family: 'Poppins', sans-serif;
+  background-color: #3b4b63; /* cor do fundo igual à imagem */
+  color: #fff;
+}
+
+.produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+  justify-items: center;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 15px;
+  max-width: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.card img {
+  width: 100%;
+  height: 300px; /* define altura fixa */
+  object-fit: cover; /* corta a imagem proporcionalmente */
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 3px;
+  min-height: 45px; /* mantém altura uniforme do título */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.rating {
+  color: #f39c12; /* Cor dourada */
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.preco {
+  font-weight: bold;
+  margin-top: 4px;   /* diminui o espaço acima do preço */
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.comprar {
+  background-color: #ff4b91;
+  border: none;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s;
+
+  display: flex;           
+  align-items: center;     
+  justify-content: center; 
+  gap: 8px;                
+  white-space: nowrap;
+}
+
+.comprar svg {
+  width: 20px;  
+  height: 20px;
+}
+
+.carrinho {
+  background-color: #ff4b91;
+  border: none;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s;
+  margin-top: 10px;
+
+  display: flex;          
+  align-items: center;     
+  justify-content: center; 
+  gap: 8px;
+}
+
+.carrinho svg {
+  width: 20px;  
+  height: 20px;
+}
+
+.carrinho:hover {
+  background-color: #e63e80; 
+}
+
+.plataforma {
+  font-size: 0.9rem;
+  color: #aaa;
+  margin-bottom: 15px;
+}
+
+.comprar:hover {
+  background-color: #e63e80;
+}
+
 /* ==================
    MAIN & FOOTER
    ================== */
