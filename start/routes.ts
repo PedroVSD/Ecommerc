@@ -8,8 +8,7 @@
 */
 
 import router from '@adonisjs/core/services/router'
-import UsersController from '#controllers/Users_controller'
-import Product from '#models/product'
+
 router.on('/').render('pages/home').as('home')
 
 router.on('/login').render('pages/Users/login').as('login.show')
@@ -17,14 +16,17 @@ router.on('/login').render('pages/Users/login').as('login.show')
 router.get('/search', '#controllers/search_controller.handle').as('search.handle')
 
 //router.on('/criar-conta').render('pages/criarconta')
+//Rotas usuários
+const UsersController = () => import('#controllers/Users_controller')
+router.get('/criar-conta', [UsersController, 'create']).as('users.create')
 
-//const UsersController = () => import('#controllers\Users_controller.ts')
-router.get('/criar-conta', [UsersController, 'create'])
+router.post('/cadastro', [UsersController, 'store']).as('users.store')
 
-router.resource('/Users', UsersController).as('Users')
 
-//Tem que fazer as rotas usando o controller dos usuários
-
+router.group(() => {
+    router.get('/contas', [UsersController, 'index']).as('users.index')
+})
+router.post('/user/:id', [UsersController, 'update'])
 //Rotas produtos
 const ProductsController = () => import('#controllers/products_controller')
 router.resource('products', ProductsController).as('products')

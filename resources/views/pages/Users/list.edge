@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vai jogando - Lista de Contas</title>
-    
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    {{-- Carregando seu arquivo de CSS principal com Vite --}}
     @vite(['resources/css/main.css'])
 </head>
+
 <body>
 
     <nav class="sidebar">
@@ -20,13 +21,18 @@
             <i class="fa-solid fa-gamepad"></i>
         </div>
         <ul class="nav-list">
-            <li><a href="#" class="nav-item"><i class="fa-solid fa-house"></i> <span class="nav-text">Início</span></a></li>
-            <li><a href="#" class="nav-item"><i class="fa-solid fa-user"></i> <span class="nav-text">Perfil</span></a></li>
-            <li><a href="#" class="nav-item"><i class="fa-solid fa-layer-group"></i> <span class="nav-text">Biblioteca</span></a></li>
-            <li><a href="#" class="nav-item"><i class="fa-solid fa-receipt"></i> <span class="nav-text">Histórico</span></a></li>
-            {{-- Link para a nova tela de usuários, marcado como ativo --}}
-            <li><a href="#" class="nav-item active"><i class="fa-solid fa-users"></i> <span class="nav-text">Contas</span></a></li>
-            <li><a href="#" class="nav-item"><i class="fa-solid fa-cog"></i> <span class="nav-text">Ajustes</span></a></li>
+            <li><a href="#" class="nav-item"><i class="fa-solid fa-house"></i> <span class="nav-text">Início</span></a>
+            </li>
+            <li><a href="#" class="nav-item"><i class="fa-solid fa-user"></i> <span class="nav-text">Perfil</span></a>
+            </li>
+            <li><a href="#" class="nav-item"><i class="fa-solid fa-layer-group"></i> <span
+                        class="nav-text">Biblioteca</span></a></li>
+            <li><a href="#" class="nav-item"><i class="fa-solid fa-receipt"></i> <span
+                        class="nav-text">Histórico</span></a></li>
+            <li><a href="#" class="nav-item active"><i class="fa-solid fa-users"></i> <span
+                        class="nav-text">Contas</span></a></li>
+            <li><a href="#" class="nav-item"><i class="fa-solid fa-cog"></i> <span class="nav-text">Ajustes</span></a>
+            </li>
         </ul>
     </nav>
 
@@ -48,16 +54,19 @@
                         </tr>
                     </thead>
                     <tbody>
-                        {{-- Exemplo de linha de usuário 1 --}}
+                            @each(user in users)
                         <tr>
                             <td>
                                 <div class="user-info">
-                                    <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Avatar" class="avatar-sm">
-                                    <span>Nome do Usuário</span>
+                                    {{-- Usando um avatar genérico --}}
+                                    <!--https://i.pravatar.cc/150?u={{ user.email }} esse link estava no src abaixo}-->
+                                    <img src="" alt="Avatar"
+                                        class="avatar-sm">
+                                    <span>{{ user.name }}</span>
                                 </div>
                             </td>
-                            <td>usuario@email.com</td>
-                            <td>28 de Set, 2025</td>
+                            <td>{{ user.email }}</td>
+                            <td>{{ user.createdAt.toFormat('dd LLL, yyyy') }}</td>
                             <td>
                                 <div class="action-buttons">
                                     <button class="btn-action btn-edit-sm"><i class="fa-solid fa-pencil"></i></button>
@@ -65,40 +74,7 @@
                                 </div>
                             </td>
                         </tr>
-                        {{-- Exemplo de linha de usuário 2 --}}
-                        <tr>
-                            <td>
-                                <div class="user-info">
-                                    <img src="https://i.pravatar.cc/150?u=jane.doe" alt="Avatar" class="avatar-sm">
-                                    <span>Jane Doe</span>
-                                </div>
-                            </td>
-                            <td>jane.doe@email.com</td>
-                            <td>25 de Set, 2025</td>
-                            <td>
-                                <div class="action-buttons">
-                                    <button class="btn-action btn-edit-sm"><i class="fa-solid fa-pencil"></i></button>
-                                    <button class="btn-action btn-delete-sm"><i class="fa-solid fa-trash"></i></button>
-                                </div>
-                            </td>
-                        </tr>
-                        {{-- Exemplo de linha de usuário 3 --}}
-                        <tr>
-                            <td>
-                                <div class="user-info">
-                                    <img src="https://i.pravatar.cc/150?u=peter.jones" alt="Avatar" class="avatar-sm">
-                                    <span>Peter Jones</span>
-                                </div>
-                            </td>
-                            <td>peter.jones@email.com</td>
-                            <td>22 de Set, 2025</td>
-                            <td>
-                                <div class="action-buttons">
-                                    <button class="btn-action btn-edit-sm"><i class="fa-solid fa-pencil"></i></button>
-                                    <button class="btn-action btn-delete-sm"><i class="fa-solid fa-trash"></i></button>
-                                </div>
-                            </td>
-                        </tr>
+                        @end
                     </tbody>
                 </table>
             </div>
@@ -106,4 +82,5 @@
     </main>
 
 </body>
+
 </html>

@@ -1,26 +1,47 @@
 import type { HttpContext } from '@adonisjs/core/http'
-
 import User from '#models/user'
 
-import { createUserValiator } from '#validators/post'
-
 export default class UsersController {
-    public async create({view}: HttpContext){
-        return view.render('pages/Users/criarconta.edge')
+  async create({ view }: HttpContext) {
+    return view.render('pages/Users/create')
+  }
+
+  async store({ request, response, session }: HttpContext) {
+    const data = request.only(['name', 'email', 'password'])
+    
+    // Basic validation (expand as needed)
+    if (!data.name || !data.email || !data.password) {
+      session.flash('error', 'All fields are required')
+      return response.redirect().back()
     }
 
-    public async store({ request, response }: HttpContext) {
-        const payload = await request.validateUsing(createUserValiator)
-        // Verificação da senha
-        if (payload.password !== request.input('password_confirmation')) {
-            return response.badRequest('As senhas não conferem.')
-        }
-        const user = await User.create({
-            email: payload.email,
-            fullName: payload.name,
-            password: payload.password,
-            createdAt: DateTime.fromJSDate(payload.date) // Se quiser salvar a data de nascimento, ajuste o model
-        })
-        return response.redirect('/login')
+    try {
+      await User.create(data)
+      session.flash('success', 'User created successfully')
+      return response.redirect('/login')
+    } catch (error) {
+      session.flash('error', 'Failed to create user')
+      return response.redirect().back()
     }
+  }
+
+  async index({ view }: HttpContext) {
+    const users = await User.all()
+    return view.render('pages/Users/list', { users })
+  }
+
+  async update({ request, response, params, session }: HttpContext) {
+    const user = await User.findOrFail(params.id)
+    const data = request.only(['name', 'email', 'password'])
+    
+    try {
+      user.merge(data)
+      await user.save()
+      session.flash('success', 'User updated successfully')
+      return response.redirect('/contas')
+    } catch (error) {
+      session.flash('error', 'Failed to update user')
+      return response.redirect().back()
+    }
+  }
 }

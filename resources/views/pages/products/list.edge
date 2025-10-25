@@ -46,7 +46,6 @@
                     <h1>Produtos Cadastrados</h1>
                     <p>Gerencie o catálogo de jogos da loja.</p>
                 </div>
-                {{-- Botão para levar à página de criação --}}
                 <a href="{{ route('products.create') }}" class="btn btn-primary">
                     <i class="fa-solid fa-plus"></i>
                     Adicionar Novo Produto
@@ -65,7 +64,7 @@
                     </thead>
                     <tbody>
                         {{--
-                        1. A variável do loop DEVE ser "products", que é o nome que demos no controller.
+                        1. A variável do loop DEVE ser "products", que é o nome do controller.
                         2. A variável de cada item é "product".
                         --}}
                         @each(product in products)
