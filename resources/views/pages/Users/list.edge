@@ -31,6 +31,8 @@
                         class="nav-text">Histórico</span></a></li>
             <li><a href="#" class="nav-item active"><i class="fa-solid fa-users"></i> <span
                         class="nav-text">Contas</span></a></li>
+            <li><a href="{{ route('products.index') }}" class="nav-item"><i class="fa-solid fa-box-archive"></i> <span
+                        class="nav-text">Produtos</span></a></li>
             <li><a href="#" class="nav-item"><i class="fa-solid fa-cog"></i> <span class="nav-text">Ajustes</span></a>
             </li>
         </ul>
@@ -69,8 +71,17 @@
                             <td>{{ user.createdAt.toFormat('dd LLL, yyyy') }}</td>
                             <td>
                                 <div class="action-buttons">
-                                    <button class="btn-action btn-edit-sm"><i class="fa-solid fa-pencil"></i></button>
-                                    <button class="btn-action btn-delete-sm"><i class="fa-solid fa-trash"></i></button>
+                                    <a href="{{ route('users.edit', { id: user.id }) }}" class="btn-action btn-edit-sm" title="Editar">
+                                        <i class="fa-solid fa-pencil"></i>
+                                    </a>
+                                    
+                                    <form method="POST"
+                                        action="{{ route('users.destroy', { id: user.id }) }}?_method=DELETE">
+                                        {{ csrfField() }}
+                                        <button type="submit" class="btn-action btn-delete-sm" title="Vai excluindo o usuário">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </form>
                                 </div>
                             </td>
                         </tr>

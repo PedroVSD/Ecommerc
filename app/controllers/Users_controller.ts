@@ -7,7 +7,7 @@ export default class UsersController {
   }
 
   async store({ request, response, session }: HttpContext) {
-    const data = request.only(['name', 'email', 'password'])
+    const data = request.only(['name', 'email', 'password', 'birth_date'])
     
     // Basic validation (expand as needed)
     if (!data.name || !data.email || !data.password) {
@@ -32,16 +32,37 @@ export default class UsersController {
 
   async update({ request, response, params, session }: HttpContext) {
     const user = await User.findOrFail(params.id)
-    const data = request.only(['name', 'email', 'password'])
+    const data = request.only(['name', 'email', 'birth_date'])
+
+    if (!data.birth_date) {
+      data.birth_date = null
+    }
+
+    user.merge(data)
+
+    const newPassword = request.input('password')
+    if (newPassword && newPassword.trim() !== '') {
+      user.password = newPassword
+    }
     
     try {
-      user.merge(data)
       await user.save()
       session.flash('success', 'User updated successfully')
-      return response.redirect('/contas')
+      return response.redirect().toRoute('users.index')
     } catch (error) {
       session.flash('error', 'Failed to update user')
       return response.redirect().back()
     }
+  }
+
+  async edit({ params, view }: HttpContext) {
+    const user = await User.findOrFail(params.id)
+    return view.render('pages/Users/edit', { user })
+  }
+
+  async destroy({ params, response }: HttpContext) {
+    const user = await User.findOrFail(params.id)
+    await user.delete()
+    return response.redirect().toRoute('users.index')
   }
 }

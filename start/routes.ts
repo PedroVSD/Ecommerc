@@ -25,8 +25,11 @@ router.post('/cadastro', [UsersController, 'store']).as('users.store')
 
 router.group(() => {
     router.get('/contas', [UsersController, 'index']).as('users.index')
+    router.get('/user/:id/edit', [UsersController, 'edit']).as('users.edit')
 })
-router.post('/user/:id', [UsersController, 'update'])
+router.post('/user/:id', [UsersController, 'update']).as('users.update')
+router.delete('/user/:id', [UsersController, 'destroy']).as('users.destroy')
+
 //Rotas produtos
 const ProductsController = () => import('#controllers/products_controller')
 router.resource('products', ProductsController).as('products')

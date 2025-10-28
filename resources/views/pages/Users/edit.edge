@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ainda Games - Editar Usuário</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  @vite(['resources/css/main.css'])
+</head>
+
+<body>
+
+  <nav class="sidebar">
+    <div class="logo">
+      <i class="fa-solid fa-gamepad"></i>
+    </div>
+    
+    <ul class="nav-list">
+      <li><a href="#" class="nav-item"><i class="fa-solid fa-house"></i> <span class="nav-text">Início</span></a>
+      </li>
+      <li><a href="#" class="nav-item"><i class="fa-solid fa-user"></i> <span class="nav-text">Perfil</span></a>
+      </li>
+      <li><a href="#" class="nav-item"><i class="fa-solid fa-layer-group"></i> <span
+            class="nav-text">Biblioteca</span></a></li>
+      <li><a href="#" class="nav-item"><i class="fa-solid fa-receipt"></i> <span
+            class="nav-text">Histórico</span></a></li>
+      
+      <li><a href="{{ route('users.index') }}" class="nav-item active"><i class="fa-solid fa-users"></i> <span
+            class="nav-text">Contas</span></a></li>
+      <li><a href="{{ route('products.index') }}" class="nav-item"><i class="fa-solid fa-box-archive"></i> <span
+                        class="nav-text">Produtos</span></a></li>
+            
+      <li><a href="#" class="nav-item"><i class="fa-solid fa-cog"></i> <span class="nav-text">Ajustes</span></a>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    <div class="form-container">
+      <header class="list-header">
+        <h1>Editar Usuário: {{ user.name }}</h1>
+        <p>Altere os detalhes do usuário abaixo.</p>
+      </header>
+      
+      <form method="POST" action="{{ route('users.update', { id: user.id }) }}">
+        {{ csrfField() }}
+
+        <div class="form-grid">
+          <div class="form-group span-2">
+            <label for="name">Nome do Usuário</label>
+            <input type="text" id="name" name="name" value="{{ user.name }}" required>
+          </div>
+
+          <div class="form-group span-2">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="{{ user.email }}" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="birth_date">Data de Nascimento</label>
+            <input type="date" id="birth_date" name="birth_date" 
+                   value="{{ user.birth_date ? user.birth_date.toFormat('yyyy-MM-dd') : '' }}">
+          </div>
+
+          <div class="form-group">
+            <label for="password">Nova Senha</label>
+            <input type="password" id="password" name="password">
+            <small>Deixe em branco para não alterar.</small>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a title="Cancelar" href="{{ route('users.index') }}" class="btn btn-secondary">Cancelar</a>
+          <button title="Atualizar Usuário" type="submit" class="btn btn-primary">Atualizar Usuário</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+</body>
+</html>
