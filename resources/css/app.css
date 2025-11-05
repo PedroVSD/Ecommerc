@@ -1,4 +1,27 @@
 /* Estilos Globais e Reset */
+:root {
+  /* Cores principais */
+  --bg-primary: #1e1e1e;
+  --bg-secondary: #282828;
+  --bg-tertiary: #3e3e3e;
+  --bg-gradient-start: #212121;
+  --bg-gradient-end: #2B2B2B;
+
+  /* Cores de texto */
+  --text-primary: #ffffff;
+  --text-secondary: #d4d4d4;
+  --text-muted: #a3a3a3;
+  --text-icon: #737373;
+
+  /* Cores de borda */
+  --border-primary: #4a4a4a;
+
+  /* Cores de destaque */
+  --accent-primary: #00bfff;
+  --accent-hover: #00a6dd;
+  --text-dark: #000000;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -7,8 +30,8 @@
 
 body {
   font-family: 'Instrument Sans', sans-serif;
-  background-color: #1e1e1e;
-  color: #d4d4d4; /* Cinza claro padrão para textos */
+  background-color: var(--bg-primary);
+  color: var(--text-secondary);
 }
 
 /* Estrutura Principal */
@@ -18,7 +41,7 @@ body {
   justify-content: center;
   min-height: 100vh;
   padding: 2rem;
-  background-image: linear-gradient(#212121, #2B2B2B);
+  background-image: linear-gradient(var(--bg-gradient-start), var(--bg-gradient-end));
 }
 
 .login-box {
@@ -51,25 +74,25 @@ body {
 .brand-icon {
   width: 10rem; /* 64px */
   height: 10rem;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .brand-name {
   font-size: 2.25rem; /* 36px */
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .brand-slogan {
   font-size: 1.25rem; /* 20px */
-  color: #a3a3a3;
+  color: var(--text-muted);
   text-align: center;
   margin-top: -3rem;
 }
 
 /* Seção do Formulário (Lado Direito) */
 .form-section {
-  background-color: #282828;
+  background-color: var(--bg-secondary);
   padding: 2rem;
   border-radius: 0.75rem; /* 12px */
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
@@ -88,11 +111,11 @@ body {
 
 .header-title {
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .header-subtitle {
-  color: #a3a3a3;
+  color: var(--text-muted);
 }
 
 /* Estilos do Formulário */
@@ -104,7 +127,7 @@ body {
   display: block;
   font-size: 0.875rem; /* 14px */
   font-weight: 500;
-  color: #a3a3a3;
+  color: var(--text-muted);
   margin-bottom: 0.5rem;
 }
 
@@ -117,24 +140,24 @@ body {
   left: 0.75rem; /* 12px */
   top: 50%;
   transform: translateY(-50%);
-  color: #737373;
+  color: var(--text-icon);
   width: 1.25rem; /* 20px */
   height: 1.25rem;
 }
 
 .form-input {
   width: 100%;
-  background-color: #3e3e3e;
-  border: 1px solid #4a4a4a;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-primary);
   border-radius: 0.5rem; /* 8px */
   padding: 0.75rem 1rem 0.75rem 2.5rem; /* Padding esquerdo maior para o ícone */
-  color: #ffffff;
+  color: var(--text-primary);
   outline: none; /* Remove o contorno padrão */
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .form-input:focus {
-  border-color: #00bfff;
+  border-color: var(--accent-primary);
   box-shadow: 0 0 0 2px rgba(0, 191, 255, 0.4);
 }
 
@@ -147,19 +170,19 @@ body {
 
 .forgot-password a {
   font-size: 0.875rem;
-  color: #a3a3a3;
+  color: var(--text-muted);
   text-decoration: underline;
   transition: color 0.2s;
 }
 
 .forgot-password a:hover {
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .btn-submit {
   width: 100%;
-  background-color: #00bfff;
-  color: #000000;
+  background-color: var(--accent-primary);
+  color: var(--text-dark);
   font-weight: 700;
   padding: 0.75rem 1rem;
   border-radius: 0.5rem;
@@ -169,8 +192,8 @@ body {
 }
 
 .btn-submit:hover {
-  background-color: #00a6dd;
-  color: #fff;
+  background-color: var(--accent-hover);
+  color: var(--text-primary);
 }
 
 /* Responsividade: Layout lado a lado em telas maiores */
@@ -208,7 +231,7 @@ body {
   font-size: 2.25rem; /* 36px */
   line-height: 1.2;
   font-weight: 600;
-  color: #00bfff; /* Cor ciano do design */
+  color: var(--accent-primary);
 }
 
 /* Cabeçalho do Formulário de Cadastro */
@@ -226,6 +249,6 @@ body {
   display: block;
   font-weight: 600;
   margin-top: -0.75rem; /* Puxa o texto para mais perto da logo */
-  color: #d4d4d4;
+  color: var(--text-secondary);
 }
 

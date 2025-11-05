@@ -1,3 +1,16 @@
+/* Importar variáveis do app.css */
+@import url('app.css');
+
+:root {
+  /* Cores específicas da página home */
+  --home-bg-body: #415a77;
+  --home-bg-header: #1b263b;
+  --home-bg-main: #1e1e1e;
+  --home-accent-secondary: #ff4b91;
+  --home-accent-hover: #e63e80;
+  --home-rating: #f39c12;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -5,9 +18,9 @@
 }
 
 body {
-  background-color: #415a77;
-  color: #f0f0f0;
-  font-family: sans-serif; 
+  background-color: var(--home-bg-body);
+  color: var(--text-primary);
+  font-family: sans-serif;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -19,9 +32,9 @@ body {
 header {
   display: flex; 
   align-items: center; 
-  background-color: #1b263b;
+  background-color: var(--home-bg-header);
   padding: 1rem 2.5rem; 
-  border-bottom: 1px solid #444;
+  border-bottom: 1px solid var(--border-primary);
   position: relative;
 }
 
@@ -46,8 +59,8 @@ header {
 }
 
 .header-right .login-link {
-  background-color: #007bff;
-  color: white;
+  background-color: var(--accent-primary);
+  color: var(--text-primary);
   padding: 12px 20px;
   border-radius: 8px;
   text-decoration: none;
@@ -70,9 +83,9 @@ header {
   display: flex; 
   align-items: center; 
   width: 100%;
-  border: 1px solid #ccc; 
+  border: 1px solid var(--border-primary); 
   border-radius: 50px; 
-  background-color: #fff; 
+  background-color: var(--text-primary); 
   padding-right: 15px; 
 }
 
@@ -81,20 +94,20 @@ header {
   padding: 12px 20px;
   border: none;
   background: none; 
-  color: #333; 
+  color: var(--text-dark); 
   font-size: 1.1rem;
   outline: none; 
 }
 
 .search-input-wrapper input::placeholder {
-  color: #888; 
+  color: var(--text-muted); 
 }
 
 .search-icon-button {
   background: none;
   border: none;
   cursor: pointer;
-  color: #888; 
+  color: var(--text-muted); 
   padding: 0 10px; 
   display: flex; 
   align-items: center;
@@ -120,7 +133,7 @@ header {
   background: none;
   border: none;
   cursor: pointer;
-  color: #f0f0f0;
+  color: var(--text-primary);
   padding: 10px; 
   border-radius: 8px;
   z-index: 1100; /* Garante que o botão fique sempre visível */
@@ -139,7 +152,7 @@ header {
   left: 0;
   height: 100%;
   width: 260px;
-  background-color: #1b263b;
+  background-color: var(--home-bg-header);
   padding: 120px 1rem 2rem 1rem;
   transform: translateX(-100%);
   transition: transform 0.3s ease;
@@ -149,7 +162,7 @@ header {
 
 .menu-panel nav a {
   display: block;
-  color: #f0f0f0;
+  color: var(--text-primary);
   text-decoration: none;
   padding: 10px 0;;
   font-size: 1.1rem;
@@ -169,7 +182,7 @@ header {
   display: block; /* Garante que o label ocupe sua própria linha */
   background: none;
   border: none;
-  color: #f0f0f0;
+  color: var(--text-primary);
   cursor: pointer;
   width: 100%;
   text-align: left;
@@ -206,7 +219,7 @@ header {
 .dropdown-content ul li a {
   padding: 5px 0; /* Padding menor para os itens da lista */
   font-size: 1rem;
-  color: #c9d6ea; /* Cor ligeiramente diferente para itens de sub-menu */
+  color: var(--text-secondary); /* Cor ligeiramente diferente para itens de sub-menu */
 }
 
 /* Quando o checkbox do dropdown está marcado */
@@ -251,8 +264,8 @@ main {
   text-align: center;
   padding: 40px 20px;
   font-family: 'Poppins', sans-serif;
-  background-color: #3b4b63; /* cor do fundo igual à imagem */
-  color: #fff;
+  background-color: var(--home-bg-main); /* cor do fundo igual à imagem */
+  color: var(--text-primary);
 }
 
 .produtos {
@@ -290,7 +303,7 @@ main {
 
 .card h3 {
   font-size: 1.1rem;
-  color: #333;
+  color: var(--text-dark);
   margin-bottom: 3px;
   min-height: 45px; /* mantém altura uniforme do título */
   display: flex;
@@ -300,7 +313,7 @@ main {
 }
 
 .rating {
-  color: #f39c12; /* Cor dourada */
+  color: var(--home-rating); /* Cor dourada */
   margin-bottom: 8px;
   font-size: 0.9rem;
 }
@@ -309,13 +322,13 @@ main {
   font-weight: bold;
   margin-top: 4px;   /* diminui o espaço acima do preço */
   margin-bottom: 20px;
-  color: #333;
+  color: var(--text-dark);
 }
 
 .comprar {
-  background-color: #ff4b91;
+  background-color: var(--home-accent-secondary);
   border: none;
-  color: white;
+  color: var(--text-primary);
   padding: 10px 15px;
   border-radius: 6px;
   cursor: pointer;
@@ -335,9 +348,9 @@ main {
 }
 
 .carrinho {
-  background-color: #ff4b91;
+  background-color: var(--home-accent-secondary);
   border: none;
-  color: white;
+  color: var(--text-primary);
   padding: 10px 15px;
   border-radius: 6px;
   cursor: pointer;
@@ -351,23 +364,18 @@ main {
   gap: 8px;
 }
 
-.carrinho svg {
-  width: 20px;  
-  height: 20px;
-}
-
 .carrinho:hover {
-  background-color: #e63e80; 
+  background-color: var(--home-accent-hover); 
 }
 
 .plataforma {
   font-size: 0.9rem;
-  color: #aaa;
+  color: var(--text-muted);
   margin-bottom: 15px;
 }
 
 .comprar:hover {
-  background-color: #e63e80;
+  background-color: var(--home-accent-hover);
 }
 
 /* ==================
@@ -379,7 +387,7 @@ main {
 
 footer {
   text-align: center; 
-  background-color: #1b263b; 
+  background-color: var(--home-bg-header); 
   padding: 2rem 0; 
   margin-top: auto; 
 }
