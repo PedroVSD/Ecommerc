@@ -4,7 +4,7 @@ import { DateTime } from 'luxon'
 export const createUserValidator = vine.compile(
   vine.object({
     name: vine.string().trim().minLength(3),
-    email: vine.string().trim().email().unique(async (db, value) => {
+    email: vine.string().trim().email().toLowerCase().unique(async (db, value) => {
       // Verifica se o email já existe na tabela 'users'
       const user = await db.from('users').where('email', value).first()
       return !user
