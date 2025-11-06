@@ -12,7 +12,7 @@ import { middleware } from '#start/kernel'
 
 router.on('/').render('pages/home').as('home')
 
-router.on('/login').render('pages/Users/login').as('login.show')
+//router.on('/login').render('pages/Users/login').as('login.show')
 
 router.get('/search', '#controllers/search_controller.handle').as('search.handle')
 
@@ -39,7 +39,7 @@ const ProductsController = () => import('#controllers/products_controller')
 //Rotas autenticação
 const AuthController = () => import('#controllers/auth_controller')
 
-//router.get('/login', [AuthController, 'showLogin']).as('auth.showLogin')
+router.get('/login', [AuthController, 'showLogin']).as('auth.showLogin')
 
 router.post('/login', [AuthController, 'login']).as('auth.login')
 
@@ -52,7 +52,7 @@ router
     //router.get('/profile', [UsersController, 'profile']).as('users.profile') // (Exemplo de rota)
 
     // Rota de Logout
-    //router.post('/logout', [AuthController, 'logout']).as('auth.logout')
+    router.post('/logout', [AuthController, 'logout']).as('auth.logout')
     
     // Rota para listar contas
     router.get('/contas', [UsersController, 'index']).as('users.index')
