@@ -1912,19 +1912,20 @@ body {
     font-size: 1rem; /* Ajuste o tamanho da fonte se necessário */
     width: 100%;
     text-align: left;
-    transition: background-color 0.2s, color 0.2s;
+    transition: background-color 0.3s ease, color 0.3s ease; /* Transição mais suave */
 }
 
 .nav-item-logout i {
     font-size: 1.4rem;
     min-width: 30px;
     text-align: center;
+    transition: color 0.3s ease; /* Adiciona transição para o ícone */
 }
 
 .nav-item-logout .nav-text {
     margin-left: 1.5rem;
     opacity: 0;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.2s ease, color 0.3s ease; /* Adiciona transição para o texto */
 }
 
 .sidebar:hover .nav-item-logout .nav-text {
@@ -1934,4 +1935,9 @@ body {
 .nav-item-logout:hover {
     background-color: var(--danger-red);
     color: white;
+}
+
+.nav-item-logout:hover i,
+.nav-item-logout:hover .nav-text {
+    color: white; /* Garante que o texto e o ícone fiquem brancos no hover */
 }

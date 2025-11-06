@@ -1,0 +1,32 @@
+<nav class="sidebar">
+    <div class="logo">
+        <i class="fa-solid fa-gamepad"></i>
+    </div>
+    <ul class="nav-list">
+        <li><a href="{{ route('home') }}" class="nav-item {{ request.matchesRoute('home') ? 'active' : '' }}"><i class="fa-solid fa-house"></i> <span class="nav-text">Início</span></a>
+        </li>
+        <li><a href="#" class="nav-item"><i class="fa-solid fa-user"></i> <span class="nav-text">Perfil</span></a>
+        </li>
+        <li><a href="#" class="nav-item"><i class="fa-solid fa-layer-group"></i> <span
+                    class="nav-text">Biblioteca</span></a></li>
+        <li><a href="#" class="nav-item"><i class="fa-solid fa-receipt"></i> <span
+                    class="nav-text">Histórico</span></a></li>
+        <li><a href="{{ route('users.index') }}" class="nav-item {{ request.url().startsWith('/contas') ? 'active' : '' }}"><i class="fa-solid fa-users"></i> <span
+                    class="nav-text">Contas</span></a>
+        </li>
+        <li><a href="{{ route('products.index') }}" class="nav-item {{ request.url().startsWith('/products') ? 'active' : '' }}"><i class="fa-solid fa-box-archive"></i> <span
+                    class="nav-text">Produtos</span></a></li>
+        <li><a href="#" class="nav-item"><i class="fa-solid fa-cog"></i> <span class="nav-text">Ajustes</span></a>
+        </li>
+        <li>
+            <form action="{{ route('auth.logout') }}" method="POST" style="display: contents;">
+                {{ csrfField() }}
+
+                <button type="submit" class="nav-item-logout">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span class="nav-text">Sair</span>
+                </button>
+            </form>
+        </li>
+    </ul>
+</nav>

@@ -28,10 +28,10 @@
     @if(auth.isAuthenticated)
       <form action="{{ route('auth.logout') }}" method="POST" class="form-logout">
             {{ csrfField() }}
-        <button class="login-link form-btn-logout">Logout</button>
+        <button class="login-link form-btn-logout">Vai fazendo logout</button>
       </form>
     @else
-    <a href="{{ route('auth.showLogin') }}" class="login-link">Fazer Login</a>
+    <a href="{{ route('auth.showLogin') }}" class="login-link">Vai fazendo login</a>
     @end
   </div>
     
