@@ -14,7 +14,12 @@
 @include('partials/header')
 
   <main>
-    <h1>Bem-vindo a melhor loja de jogos online!</h1>
+    @if(auth.isAuthenticated)
+      <h1>Bem-vindo, {{ auth.user.name }}!</h1>
+    @else
+      <h1>Bem-vindo a melhor loja de jogos online!</h1>
+    @end
+
     <h2>Temos os melhores preços e ofertas.<br>Vai comprando!</h2>
 
     <section class="produtos">

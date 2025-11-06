@@ -10,7 +10,14 @@
 import router from '@adonisjs/core/services/router'
 import { middleware } from '#start/kernel'
 
-router.on('/').render('pages/home').as('home')
+router.get('/', async ({ view, auth }) => {
+  // Esta é a linha mágica que faltava.
+  // Ela verifica a sessão e carrega o usuário logado (se houver).
+  await auth.check() 
+  
+  // Agora o objeto 'auth' está populado e será enviado para a view.
+  return view.render('pages/home') 
+}).as('home')
 
 //router.on('/login').render('pages/Users/login').as('login.show')
 

@@ -25,9 +25,16 @@
   </form>
 
   <div class="header-right">
+    @if(auth.isAuthenticated)
+      <form action="{{ route('auth.logout') }}" method="POST">
+                    {{ csrfField() }}
+        <button class="login-link"">Logout</button>
+      </form>
+    @else
     <a href="{{ route('auth.showLogin') }}" class="login-link">Fazer Login</a>
+    @end
   </div>
-      
+    
     
   <div class="menu-panel">
     <nav>
