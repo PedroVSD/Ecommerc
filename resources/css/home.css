@@ -58,6 +58,23 @@ header {
   display: block; 
 }
 
+.form-logout{
+  display: contents; 
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.form-btn-logout:hover{
+  cursor: pointer; 
+}
+
+.login-link.form-btn-logout {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
 .header-right .login-link {
   background-color: var(--accent-primary);
   color: var(--text-primary);
