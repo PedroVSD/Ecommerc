@@ -11,7 +11,7 @@
 </head>
 <body>
 
-@!component('components/sidebar')
+@!component('components/header')
 
   <main>
     @if(auth.isAuthenticated)
@@ -161,7 +161,7 @@
   </section>
   </main>
 
-@include('partials/footer')
+@include('components/footer')
 
 </body>
 </html>
