@@ -1,18 +1,43 @@
 /* =======================================================
-   Variáveis e Reset Básico
+   1. Variáveis e Reset Básico (DESIGN TOKENS)
    ======================================================= */
+
+/* PALETA DE CORES */
 :root {
-    --background-dark: #121212;
-    --primary-blue: #00aaff;
-    --blue-hover: #0088cc;
-    --danger-red: #ff4757;
-    --text-light: #f0f0f0;
-    --text-gray: #a0a0a0;
-    --glass-bg: rgba(44, 44, 44, 0.6);
-    --glass-border: rgba(255, 255, 255, 0.1);
-    --progress-bar-bg: #444;
+  /* Tema Claro (Default) */
+  --bg-primary: #F2F3F5;
+  --bg-secondary: #FFFFFF;
+  --text-primary: #1E1E1E;
+  --text-secondary: #6B7280;
+  --border-primary: #E5E7EB;
+  --text-on-accent: #FFFFFF;
+
+  /* Cores de Acento */
+  --accent-primary: #3B82F6;
+  --accent-secondary: #EF4444;
+  --accent-rating: #F97316;
+  --accent-success: #10B981;
+  --accent-danger: #EF4444; /* Adicionei esta para consistência com o botão de logout/delete */
 }
 
+[data-theme="dark"] {
+  /* Tema Escuro */
+  --bg-primary: #0F172A;
+  --bg-secondary: #1E293B;
+  --text-primary: #F9FAFB;
+  --text-secondary: #9CA3AF;
+  --border-primary: #374151;
+  --text-on-accent: #FFFFFF;
+
+  /* Cores de Acento (Versão Dark) */
+  --accent-primary: #60A5FA;
+  --accent-secondary: #F87171;
+  --accent-rating: #FB923C;
+  --accent-success: #34D399;
+  --accent-danger: #F87171;
+}
+
+/* RESET */
 * {
     margin: 0;
     padding: 0;
@@ -21,31 +46,30 @@
 }
 
 body {
-    background-color: var(--background-dark);
-    background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
-    color: var(--text-light);
+    background-color: var(--bg-primary);
+    /* background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png'); <- Opcional: pode remover se quiser um visual mais limpo no tema claro */
+    color: var(--text-primary);
     min-height: 100vh;
     display: flex;
     overflow-x: hidden;
-    /* Evita scroll horizontal indesejado */
 }
 
 /* =======================================================
-   Sidebar (Barra de Navegação Lateral)
+   2. Layout Principal
    ======================================================= */
+
+/* --- Sidebar --- */
 .sidebar {
     width: 80px;
-    background-color: rgba(0, 0, 0, 0.3);
-    border-right: 1px solid var(--glass-border);
+    background-color: var(--bg-secondary);
+    border-right: 1px solid var(--border-primary);
     padding: 2rem 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     transition: width 0.3s ease;
     flex-shrink: 0;
-    /* Impede que a sidebar encolha mais do que o necessário */
     z-index: 1000;
-    /* Garante que fique acima de outros elementos */
 }
 
 .sidebar:hover {
@@ -54,7 +78,7 @@ body {
 
 .logo {
     font-size: 1.8rem;
-    color: var(--primary-blue);
+    color: var(--accent-primary);
     margin-bottom: 3rem;
 }
 
@@ -63,42 +87,57 @@ body {
     width: 100%;
 }
 
-.nav-item {
+.nav-item,
+.nav-item-logout {
     display: flex;
     align-items: center;
     padding: 1rem 1.5rem;
-    color: var(--text-gray);
+    color: var(--text-secondary);
     text-decoration: none;
     transition: background-color 0.2s, color 0.2s;
     white-space: nowrap;
     overflow: hidden;
-    /* Esconde o texto quando a sidebar está fechada */
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    width: 100%;
+    text-align: left;
+    font-size: 1rem;
 }
 
-.nav-item i {
+.nav-item i,
+.nav-item-logout i {
     font-size: 1.4rem;
     min-width: 30px;
     text-align: center;
 }
 
-.nav-item .nav-text {
+.nav-item .nav-text,
+.nav-item-logout .nav-text {
     margin-left: 1.5rem;
     opacity: 0;
     transition: opacity 0.2s ease;
 }
 
-.sidebar:hover .nav-text {
+.sidebar:hover .nav-item .nav-text,
+.sidebar:hover .nav-item-logout .nav-text {
     opacity: 1;
 }
 
 .nav-item:hover {
-    background-color: var(--primary-blue);
-    color: white;
+    background-color: var(--accent-primary);
+    color: var(--text-on-accent);
+}
+
+.nav-item-logout:hover {
+    background-color: var(--accent-danger);
+    color: var(--text-on-accent);
 }
 
 .nav-item.active {
-    color: white;
-    background: linear-gradient(90deg, var(--primary-blue) 0%, var(--blue-hover) 100%);
+    color: var(--text-on-accent);
+    background: var(--accent-primary);
     position: relative;
 }
 
@@ -109,31 +148,64 @@ body {
     top: 0;
     height: 100%;
     width: 4px;
-    background-color: white;
+    background-color: var(--text-on-accent);
     border-radius: 0 5px 5px 0;
 }
 
-/* =======================================================
-   Main Content (Área Principal)
-   ======================================================= */
+/* --- Main Content --- */
 .main-content {
     flex: 1;
     padding: 3rem;
     overflow-y: auto;
-    /* Permite scroll vertical na área de conteúdo */
     display: flex;
     gap: 3rem;
     flex-wrap: wrap;
-    /* Permite que as colunas quebrem em telas menores */
     align-items: flex-start;
-    /* Alinha o conteúdo ao topo */
-    justify-content: center;
-    align-items: center;
 }
 
 /* =======================================================
-   Seções Comuns (cabeçalhos, tabelas, botões)
+   3. Componentes Comuns
    ======================================================= */
+
+/* --- Botão de Tema (NOVO) --- */
+.theme-toggle {
+    position: fixed; /* Ou 'absolute' dependendo de onde você quer */
+    top: 1rem;
+    right: 1rem;
+    z-index: 1100;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    color: var(--text-primary);
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+/* Lógica para alternar os ícones */
+.theme-toggle .sun,
+.theme-toggle .moon {
+    display: none;
+}
+
+/* Se o tema for claro, mostra o sol (ou a lua, dependendo da sua lógica de ícone) */
+[data-theme="light"] .theme-toggle .sun { display: block; } /* Ajuste conforme seu gosto */
+[data-theme="dark"] .theme-toggle .moon { display: block; }
+
+
+/* --- Cabeçalhos de Lista --- */
 .list-header {
     display: flex;
     justify-content: space-between;
@@ -142,7 +214,6 @@ body {
     flex-wrap: wrap;
     gap: 1rem;
     width: 100%;
-    /* Garante que o header ocupe a largura total */
 }
 
 .list-header .header-content {
@@ -155,10 +226,11 @@ body {
 }
 
 .list-header p {
-    color: var(--text-gray);
+    color: var(--text-secondary);
     font-size: 1.1rem;
 }
 
+/* --- Botões --- */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -173,88 +245,24 @@ body {
 }
 
 .btn-primary {
-    background-color: var(--primary-blue);
-    color: white;
+    background-color: var(--accent-primary);
+    color: var(--text-on-accent);
     font-size: 16px;
 }
 
 .btn-primary:hover {
-    background-color: var(--blue-hover);
+    filter: brightness(90%);
     transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(0, 170, 255, 0.3);
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--accent-primary) 30%, transparent);
 }
 
 .btn-secondary {
-    background-color: var(--glass-border);
-    color: var(--text-light);
+    background-color: var(--border-primary);
+    color: var(--text-primary);
 }
 
 .btn-secondary:hover {
-    background-color: #555;
-}
-
-
-.table-wrapper {
-    background: var(--glass-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--glass-border);
-    border-radius: 15px;
-    padding: 1.5rem;
-    overflow-x: auto;
-    width: 100%;
-    /* Ocupa a largura total disponível */
-}
-
-.user-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.user-table th,
-.user-table td {
-    padding: 1rem;
-    text-align: left;
-    white-space: nowrap;
-    /* Impede que o texto quebre em várias linhas */
-}
-
-.user-table thead {
-    border-bottom: 2px solid var(--glass-border);
-}
-
-.user-table th {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--text-gray);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.user-table tbody tr {
-    border-bottom: 1px solid var(--glass-border);
-    transition: background-color 0.2s ease;
-}
-
-.user-table tbody tr:last-child {
-    border-bottom: none;
-}
-
-.user-table tbody tr:hover {
-    background-color: rgba(255, 255, 255, 0.05);
-}
-
-.user-info {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-
-.avatar-sm {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    object-fit: cover;
+    background-color: color-mix(in srgb, var(--border-primary) 80%, #000);
 }
 
 .action-buttons {
@@ -274,399 +282,102 @@ body {
     justify-content: center;
     transition: all 0.2s ease;
     flex-shrink: 0;
-    /* Impede que os botões encolham */
+    position: relative;
 }
 
 .btn-edit-sm {
-    background-color: rgba(0, 170, 255, 0.1);
-    color: var(--primary-blue);
+    background-color: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+    color: var(--accent-primary);
 }
 
 .btn-edit-sm:hover {
-    background-color: var(--primary-blue);
-    color: white;
+    background-color: var(--accent-primary);
+    color: var(--text-on-accent);
 }
 
 .btn-delete-sm {
-    background-color: rgba(255, 71, 87, 0.1);
-    color: var(--danger-red);
+    background-color: color-mix(in srgb, var(--accent-danger) 10%, transparent);
+    color: var(--accent-danger);
 }
 
 .btn-delete-sm:hover {
-    background-color: var(--danger-red);
-    color: white;
+    background-color: var(--accent-danger);
+    color: var(--text-on-accent);
 }
 
-
-/* =======================================================
-   Seção de Perfil (Direita) - games-section/profile-section
-   ======================================================= */
-.games-section {
-    flex: 1;
-    /* Ocupa o espaço restante na linha */
-    max-width: 800px;
-    /* Limita a largura para não ficar muito esticada */
+.btn-view-sm {
+    background-color: color-mix(in srgb, var(--text-secondary) 10%, transparent);
+    color: var(--text-secondary);
 }
 
-.games-section h1 {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 2rem;
+.btn-view-sm:hover {
+    background-color: var(--text-secondary);
+    color: var(--bg-primary);
 }
 
-.game-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+/* --- Tabelas --- */
+.table-wrapper {
+    background: var(--bg-secondary);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-primary);
+    border-radius: 15px;
+    padding: 1.5rem;
+    overflow-x: auto;
+    width: 100%;
 }
 
-.game-item {
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.user-table th,
+.user-table td {
+    padding: 1rem;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.user-table thead {
+    border-bottom: 2px solid var(--border-primary);
+}
+
+.user-table th {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.user-table tbody tr {
+    border-bottom: 1px solid var(--border-primary);
+    transition: background-color 0.2s ease;
+}
+
+.user-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.user-table tbody tr:hover {
+    background-color: color-mix(in srgb, var(--text-primary) 5%, transparent);
+}
+
+.user-info {
     display: flex;
     align-items: center;
-    background: var(--glass-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--glass-border);
-    padding: 1rem;
-    border-radius: 12px;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.game-item:hover {
-    transform: translateY(-5px) scale(1.02);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
-    border-color: rgba(0, 170, 255, 0.5);
-}
-
-.game-cover {
-    width: 90px;
-    height: 120px;
-    object-fit: cover;
-    border-radius: 8px;
-    margin-right: 1.5rem;
-    flex-shrink: 0;
-}
-
-.game-details {
-    flex-grow: 1;
-}
-
-.game-details h3 {
-    font-size: 1.3rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-}
-
-.game-progress {
-    margin-top: 0.5rem;
-}
-
-.progress-label {
-    font-size: 0.8rem;
-    color: var(--text-gray);
-    margin-bottom: 0.25rem;
-    display: flex;
-    justify-content: space-between;
-}
-
-.progress-bar {
-    width: 100%;
-    height: 8px;
-    background-color: var(--progress-bar-bg);
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-.progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--primary-blue), #00d4ff);
-    border-radius: 4px;
-}
-
-.btn-play {
-    position: absolute;
-    right: 1rem;
-    top: 50%;
-    transform: translateY(-50%) scale(0.8);
-    background-color: var(--primary-blue);
-    color: white;
-    border: none;
-    border-radius: 50%;
-    width: 50px;
-    height: 50px;
-    font-size: 1.2rem;
-    cursor: pointer;
-    opacity: 0;
-    transition: all 0.3s ease;
-}
-
-.game-item:hover .btn-play {
-    opacity: 1;
-    transform: translateY(-50%) scale(1);
-}
-
-.btn-play:hover {
-    background-color: var(--blue-hover);
-    transform: translateY(-50%) scale(1.1);
-}
-
-/* --- Seção do Perfil (Direita) --- */
-.profile-section {
-    flex: 0 0 400px;
-    /* Largura fixa, não cresce, pode encolher */
-    width: 400px;
-}
-
-.profile-container {
-    background: var(--glass-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--glass-border);
-    padding: 2.5rem;
-    border-radius: 15px;
-    text-align: center;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-.profile-header .avatar-wrapper {
-    position: relative;
-    width: 120px;
-    height: 120px;
-    margin: 0 auto 1rem;
-}
-
-.avatar {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 4px solid var(--primary-blue);
-    box-shadow: 0 0 20px rgba(0, 170, 255, 0.5);
-}
-
-.status-indicator {
-    position: absolute;
-    bottom: 5px;
-    right: 5px;
-    width: 20px;
-    height: 20px;
-    background-color: #2ecc71;
-    border-radius: 50%;
-    border: 3px solid var(--background-dark);
-    /* Borda para contraste */
-}
-
-.profile-header h2 {
-    font-size: 1.8rem;
-    margin-bottom: 0.25rem;
-}
-
-.profile-header p {
-    color: var(--text-gray);
-}
-
-.user-stats {
-    display: flex;
-    justify-content: space-around;
-    padding: 1.5rem 0;
-    margin: 1.5rem 0;
-    border-top: 1px solid var(--glass-border);
-    border-bottom: 1px solid var(--glass-border);
-}
-
-.stat-item {
-    text-align: center;
-}
-
-.stat-item strong {
-    display: block;
-    font-size: 1.5rem;
-}
-
-.stat-item span {
-    font-size: 0.9rem;
-    color: var(--text-gray);
-}
-
-.profile-actions {
-    margin-top: auto;
-    display: flex;
-    flex-direction: column;
     gap: 1rem;
 }
 
-/* Botões de Perfil (já existiam, mas ajustados para o layout) */
-.btn-edit {
-    background: var(--primary-blue);
-    color: #fff;
+.avatar-sm {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
-.btn-edit:hover {
-    background-color: var(--blue-hover);
-    box-shadow: 0 0 15px var(--blue-hover);
-}
-
-.delete-account a {
-    color: var(--danger-red);
-    text-decoration: none;
-    font-size: 0.9rem;
-}
-
-.delete-account a:hover {
-    text-decoration: underline;
-}
-
-/* =======================================================
-   Estilos para o Formulário de Cadastro (create.edge)
-   ======================================================= */
-.signup-page {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    width: 100%;
-    background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
-    /* Mesmo background */
-    background-color: var(--background-dark);
-}
-
-.signup-container {
-    background: var(--glass-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--glass-border);
-    border-radius: 15px;
-    padding: 3rem;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    text-align: center;
-    width: 100%;
-    max-width: 450px;
-}
-
-.signup-container h1 {
-    font-size: 2.2rem;
-    margin-bottom: 1.5rem;
-    color: var(--text-light);
-}
-
-.signup-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-}
-
-.input-group {
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-
-.input-group i {
-    position: absolute;
-    left: 15px;
-    color: var(--text-gray);
-    font-size: 1rem;
-}
-
-.input-field {
-    width: 100%;
-    background-color: rgba(0, 0, 0, 0.2);
-    border: 1px solid var(--glass-border);
-    border-radius: 8px;
-    padding: 1rem 1rem 1rem 45px;
-    /* Padding extra para o ícone */
-    color: var(--text-light);
-    font-size: 1rem;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.input-field::placeholder {
-    color: var(--text-gray);
-}
-
-.input-field:focus {
-    outline: none;
-    border-color: var(--primary-blue);
-    box-shadow: 0 0 0 3px rgba(0, 170, 255, 0.2);
-}
-
-/* Estilo específico para input[type="date"] para garantir visibilidade */
-.input-field[type="date"] {
-    appearance: none;
-    /* Remove estilo padrão do navegador */
-    -webkit-appearance: none;
-    color-scheme: dark;
-    /* Tenta forçar tema escuro no picker */
-}
-
-.input-field[type="date"]::-webkit-calendar-picker-indicator {
-    filter: invert(1);
-    /* Inverte a cor do ícone do calendário para ser visível em fundo escuro */
-}
-
-.btn-create {
-    background: linear-gradient(90deg, var(--primary-blue) 0%, #00d4ff 100%);
-    color: white;
-    padding: 1rem;
-    border: none;
-    border-radius: 8px;
-    font-size: 1.1rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    margin-top: 1.5rem;
-}
-
-.btn-create:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(0, 170, 255, 0.4);
-}
-
-
-/* =======================================================
-   Estilos para Gerenciamento de Produtos
-   ======================================================= */
-.product-cover {
-    border-radius: 6px !important;
-    width: 50px !important;
-    height: 65px !important;
-}
-
-.platform-tag {
-    font-size: 0.8rem;
-    font-weight: 600;
-    padding: 0.3rem 0.8rem;
-    border-radius: 20px;
-    color: white;
-    display: inline-block;
-    /* Garante que o padding funcione */
-}
-
-.ps-tag {
-    background-color: #0070d1;
-}
-
-.pc-tag {
-    background-color: #7289da;
-}
-
-.switch-tag {
-    background-color: #e60012;
-}
-
-.xbox-tag {
-    background-color: #107c10;
-}
-
-/* Adicionado para Xbox */
-
-
-/* --- Formulário de Produto (form.edge) --- */
+/* --- Formulários --- */
 .form-container {
     width: 100%;
     max-width: 900px;
@@ -674,9 +385,9 @@ body {
 }
 
 .form-wrapper {
-    background: var(--glass-bg);
+    background: var(--bg-secondary);
     backdrop-filter: blur(10px);
-    border: 1px solid var(--glass-border);
+    border: 1px solid var(--border-primary);
     border-radius: 15px;
     padding: 2.5rem;
 }
@@ -700,17 +411,17 @@ body {
     margin-bottom: 0.5rem;
     font-weight: 600;
     font-size: 0.9rem;
-    color: var(--text-gray);
+    color: var(--text-secondary);
 }
 
 .form-group input,
 .form-group select,
 .form-group textarea {
-    background-color: rgba(0, 0, 0, 0.2);
-    border: 1px solid var(--glass-border);
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-primary);
     border-radius: 8px;
     padding: 0.8rem 1rem;
-    color: var(--text-light);
+    color: var(--text-primary);
     font-size: 1rem;
     transition: border-color 0.2s;
 }
@@ -719,7 +430,7 @@ body {
 .form-group select:focus,
 .form-group textarea:focus {
     outline: none;
-    border-color: var(--primary-blue);
+    border-color: var(--accent-primary);
 }
 
 .form-group textarea {
@@ -733,496 +444,18 @@ body {
     gap: 1rem;
     margin-top: 2rem;
     padding-top: 1.5rem;
-    border-top: 1px solid var(--glass-border);
+    border-top: 1px solid var(--border-primary);
 }
 
 
 /* =======================================================
-   Responsividade Geral
+   4. Estilos Específicos de Página
    ======================================================= */
-/* Telas Grandes para Médias */
-@media (max-width: 1200px) {
-    .main-content {
-        flex-direction: column;
-        align-items: center;
-        /* Centraliza as colunas */
-        padding: 2rem;
-    }
 
-    .games-section,
-    .profile-section,
-    .user-list-container {
-        flex: 0 0 auto;
-        /* Remove a flexibilidade */
-        width: 100%;
-        max-width: 800px;
-        /* Limita a largura máxima para não esticar demais */
-        margin-bottom: 2rem;
-        /* Espaço entre as seções */
-    }
-
-    .profile-section {
-        max-width: 500px;
-        /* Mantém o perfil um pouco mais estreito */
-    }
-}
-
-/* Telas Médias para Pequenas (Celulares) */
-@media (max-width: 768px) {
-    body {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-        height: 60px;
-        /* Altura menor para sidebar no topo */
-        flex-direction: row;
-        padding: 0;
-        border-right: none;
-        border-bottom: 1px solid var(--glass-border);
-        justify-content: space-around;
-        /* Distribui itens na horizontal */
-    }
-
-    .sidebar:hover {
-        width: 100%;
-    }
-
-    .logo {
-        margin: 0 1rem;
-    }
-
-    .nav-list {
-        display: flex;
-        flex: 1;
-        justify-content: space-around;
-    }
-
-    .nav-item {
-        padding: 1rem 0.5rem;
-        /* Padding menor */
-    }
-
-    .sidebar:hover .nav-text,
-    .nav-text {
-        display: none;
-        /* Oculta o texto para economizar espaço */
-    }
-
-    .nav-item i {
-        min-width: unset;
-        /* Remove largura mínima para ícones */
-        font-size: 1.2rem;
-    }
-
-    .nav-item.active::before {
-        display: none;
-        /* Remove barra lateral ativa */
-    }
-
-    .main-content {
-        padding: 1.5rem;
-        gap: 2rem;
-    }
-
-    .list-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.8rem;
-    }
-
-    .list-header h1 {
-        font-size: 1.8rem;
-    }
-
-    .list-header p {
-        font-size: 0.9rem;
-    }
-
-    .btn-primary,
-    .btn-secondary {
-        width: 100%;
-        /* Botões ocupam largura total */
-        justify-content: center;
-    }
-
-    .game-item {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .game-cover {
-        margin-right: 0;
-        margin-bottom: 1rem;
-        width: 100px;
-        height: 130px;
-    }
-
-    .btn-play {
-        position: static;
-        /* Volta para posição normal */
-        transform: none;
-        opacity: 1;
-        /* Sempre visível em mobile */
-        margin-top: 1rem;
-        width: 100%;
-        border-radius: 8px;
-        /* Volta para o formato retangular */
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr;
-        /* Coluna única em formulários */
-    }
-
-    .form-group.span-2 {
-        grid-column: span 1;
-    }
-
-    .signup-container {
-        padding: 2rem;
-    }
-
-    .signup-container h1 {
-        font-size: 1.8rem;
-    }
-}
-
-/* Ajustes finos para a tabela em mobile */
-@media (max-width: 500px) {
-
-    .user-table th,
-    .user-table td {
-        padding: 0.8rem 0.5rem;
-        font-size: 0.85rem;
-    }
-
-    .user-info {
-        gap: 0.5rem;
-    }
-
-    .avatar-sm {
-        width: 30px;
-        height: 30px;
-    }
-
-    .action-buttons {
-        gap: 0.3rem;
-    }
-
-    .btn-action {
-        width: 30px;
-        height: 30px;
-        font-size: 0.8rem;
-    }
-}
-
-/* =======================================================
-   Variáveis e Reset Básico
-   ======================================================= */
-:root {
-    --background-dark: #121212;
-    --primary-blue: #00aaff;
-    --blue-hover: #0088cc;
-    --danger-red: #ff4757;
-    --text-light: #f0f0f0;
-    --text-gray: #a0a0a0;
-    --glass-bg: rgba(44, 44, 44, 0.6);
-    --glass-border: rgba(255, 255, 255, 0.1);
-    --progress-bar-bg: #444;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
-
-body {
-    background-color: var(--background-dark);
-    background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
-    color: var(--text-light);
-    min-height: 100vh;
-    display: flex;
-    overflow-x: hidden;
-    /* Evita scroll horizontal indesejado */
-}
-
-/* =======================================================
-   Sidebar (Barra de Navegação Lateral)
-   ======================================================= */
-.sidebar {
-    width: 80px;
-    background-color: rgba(0, 0, 0, 0.3);
-    border-right: 1px solid var(--glass-border);
-    padding: 2rem 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    transition: width 0.3s ease;
-    flex-shrink: 0;
-    /* Impede que a sidebar encolha mais do que o necessário */
-    z-index: 1000;
-    /* Garante que fique acima de outros elementos */
-}
-
-.sidebar:hover {
-    width: 220px;
-}
-
-.logo {
-    font-size: 1.8rem;
-    color: var(--primary-blue);
-    margin-bottom: 3rem;
-}
-
-.nav-list {
-    list-style: none;
-    width: 100%;
-}
-
-.nav-item {
-    display: flex;
-    align-items: center;
-    padding: 1rem 1.5rem;
-    color: var(--text-gray);
-    text-decoration: none;
-    transition: background-color 0.2s, color 0.2s;
-    white-space: nowrap;
-    overflow: hidden;
-    /* Esconde o texto quando a sidebar está fechada */
-}
-
-.nav-item i {
-    font-size: 1.4rem;
-    min-width: 30px;
-    text-align: center;
-}
-
-.nav-item .nav-text {
-    margin-left: 1.5rem;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-}
-
-.sidebar:hover .nav-text {
-    opacity: 1;
-}
-
-.nav-item:hover {
-    background-color: var(--primary-blue);
-    color: white;
-}
-
-.nav-item.active {
-    color: white;
-    background: linear-gradient(90deg, var(--primary-blue) 0%, var(--blue-hover) 100%);
-    position: relative;
-}
-
-.nav-item.active::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: 100%;
-    width: 4px;
-    background-color: white;
-    border-radius: 0 5px 5px 0;
-}
-
-/* =======================================================
-   Main Content (Área Principal)
-   ======================================================= */
-.main-content {
-    flex: 1;
-    padding: 3rem;
-    overflow-y: auto;
-    /* Permite scroll vertical na área de conteúdo */
-    display: flex;
-    gap: 3rem;
-    flex-wrap: wrap;
-    /* Permite que as colunas quebrem em telas menores */
-    align-items: flex-start;
-    /* Alinha o conteúdo ao topo */
-}
-
-/* =======================================================
-   Seções Comuns (cabeçalhos, tabelas, botões)
-   ======================================================= */
-.list-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 2rem;
-    flex-wrap: wrap;
-    gap: 1rem;
-    width: 100%;
-    /* Garante que o header ocupe a largura total */
-}
-
-.list-header .header-content {
-    flex-grow: 1;
-}
-
-.list-header h1 {
-    font-size: 2.5rem;
-    font-weight: 700;
-}
-
-.list-header p {
-    color: var(--text-gray);
-    font-size: 1.1rem;
-}
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.8rem 1.5rem;
-    font-weight: 600;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    transition: all 0.2s ease;
-}
-
-.btn-primary {
-    background-color: var(--primary-blue);
-    color: white;
-}
-
-.btn-primary:hover {
-    background-color: var(--blue-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(0, 170, 255, 0.3);
-}
-
-.btn-secondary {
-    background-color: var(--glass-border);
-    color: var(--text-light);
-}
-
-.btn-secondary:hover {
-    background-color: #555;
-}
-
-
-.table-wrapper {
-    background: var(--glass-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--glass-border);
-    border-radius: 15px;
-    padding: 1.5rem;
-    overflow-x: auto;
-    width: 100%;
-    /* Ocupa a largura total disponível */
-}
-
-.user-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.user-table th,
-.user-table td {
-    padding: 1rem;
-    text-align: left;
-    white-space: nowrap;
-    /* Impede que o texto quebre em várias linhas */
-}
-
-.user-table thead {
-    border-bottom: 2px solid var(--glass-border);
-}
-
-.user-table th {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--text-gray);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.user-table tbody tr {
-    border-bottom: 1px solid var(--glass-border);
-    transition: background-color 0.2s ease;
-}
-
-.user-table tbody tr:last-child {
-    border-bottom: none;
-}
-
-.user-table tbody tr:hover {
-    background-color: rgba(255, 255, 255, 0.05);
-}
-
-.user-info {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-
-.avatar-sm {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.action-buttons {
-    display: flex;
-    gap: 0.5rem;
-}
-
-.btn-action {
-    border: none;
-    border-radius: 8px;
-    width: 35px;
-    height: 35px;
-    font-size: 0.9rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
-    flex-shrink: 0;
-    /* Impede que os botões encolham */
-}
-
-.btn-edit-sm {
-    background-color: rgba(0, 170, 255, 0.1);
-    color: var(--primary-blue);
-}
-
-.btn-edit-sm:hover {
-    background-color: var(--primary-blue);
-    color: white;
-}
-
-.btn-delete-sm {
-    background-color: rgba(255, 71, 87, 0.1);
-    color: var(--danger-red);
-}
-
-.btn-delete-sm:hover {
-    background-color: var(--danger-red);
-    color: white;
-}
-
-
-/* =======================================================
-   Seção de Perfil (Direita) - games-section/profile-section
-   ======================================================= */
+/* --- Página de Perfil (games-section/profile-section) --- */
 .games-section {
     flex: 1;
-    /* Ocupa o espaço restante na linha */
     max-width: 800px;
-    /* Limita a largura para não ficar muito esticada */
 }
 
 .games-section h1 {
@@ -1241,10 +474,10 @@ body {
 .game-item {
     display: flex;
     align-items: center;
-    background: var(--glass-bg);
+    background: var(--bg-secondary);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--glass-border);
+    border: 1px solid var(--border-primary);
     padding: 1rem;
     border-radius: 12px;
     transition: all 0.3s ease;
@@ -1255,7 +488,7 @@ body {
 .game-item:hover {
     transform: translateY(-5px) scale(1.02);
     box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
-    border-color: rgba(0, 170, 255, 0.5);
+    border-color: var(--accent-primary);
 }
 
 .game-cover {
@@ -1283,7 +516,7 @@ body {
 
 .progress-label {
     font-size: 0.8rem;
-    color: var(--text-gray);
+    color: var(--text-secondary);
     margin-bottom: 0.25rem;
     display: flex;
     justify-content: space-between;
@@ -1292,14 +525,14 @@ body {
 .progress-bar {
     width: 100%;
     height: 8px;
-    background-color: var(--progress-bar-bg);
+    background-color: var(--border-primary);
     border-radius: 4px;
     overflow: hidden;
 }
 
 .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--primary-blue), #00d4ff);
+    background: var(--accent-primary);
     border-radius: 4px;
 }
 
@@ -1308,8 +541,8 @@ body {
     right: 1rem;
     top: 50%;
     transform: translateY(-50%) scale(0.8);
-    background-color: var(--primary-blue);
-    color: white;
+    background-color: var(--accent-primary);
+    color: var(--text-on-accent);
     border: none;
     border-radius: 50%;
     width: 50px;
@@ -1326,22 +559,20 @@ body {
 }
 
 .btn-play:hover {
-    background-color: var(--blue-hover);
+    filter: brightness(90%);
     transform: translateY(-50%) scale(1.1);
 }
 
-/* --- Seção do Perfil (Direita) --- */
 .profile-section {
     flex: 0 0 400px;
-    /* Largura fixa, não cresce, pode encolher */
     width: 400px;
 }
 
 .profile-container {
-    background: var(--glass-bg);
+    background: var(--bg-secondary);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--glass-border);
+    border: 1px solid var(--border-primary);
     padding: 2.5rem;
     border-radius: 15px;
     text-align: center;
@@ -1362,8 +593,8 @@ body {
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    border: 4px solid var(--primary-blue);
-    box-shadow: 0 0 20px rgba(0, 170, 255, 0.5);
+    border: 4px solid var(--accent-primary);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--accent-primary) 50%, transparent);
 }
 
 .status-indicator {
@@ -1372,10 +603,9 @@ body {
     right: 5px;
     width: 20px;
     height: 20px;
-    background-color: #2ecc71;
+    background-color: var(--accent-success);
     border-radius: 50%;
-    border: 3px solid var(--background-dark);
-    /* Borda para contraste */
+    border: 3px solid var(--bg-primary);
 }
 
 .profile-header h2 {
@@ -1384,7 +614,7 @@ body {
 }
 
 .profile-header p {
-    color: var(--text-gray);
+    color: var(--text-secondary);
 }
 
 .user-stats {
@@ -1392,8 +622,8 @@ body {
     justify-content: space-around;
     padding: 1.5rem 0;
     margin: 1.5rem 0;
-    border-top: 1px solid var(--glass-border);
-    border-bottom: 1px solid var(--glass-border);
+    border-top: 1px solid var(--border-primary);
+    border-bottom: 1px solid var(--border-primary);
 }
 
 .stat-item {
@@ -1407,7 +637,7 @@ body {
 
 .stat-item span {
     font-size: 0.9rem;
-    color: var(--text-gray);
+    color: var(--text-secondary);
 }
 
 .profile-actions {
@@ -1417,19 +647,18 @@ body {
     gap: 1rem;
 }
 
-/* Botões de Perfil (já existiam, mas ajustados para o layout) */
 .btn-edit {
-    background: var(--primary-blue);
-    color: #fff;
+    background: var(--accent-primary);
+    color: var(--text-on-accent);
 }
 
 .btn-edit:hover {
-    background-color: var(--blue-hover);
-    box-shadow: 0 0 15px var(--blue-hover);
+    filter: brightness(90%);
+    box-shadow: 0 0 15px color-mix(in srgb, var(--accent-primary) 80%, transparent);
 }
 
 .delete-account a {
-    color: var(--danger-red);
+    color: var(--accent-danger);
     text-decoration: none;
     font-size: 0.9rem;
 }
@@ -1438,9 +667,7 @@ body {
     text-decoration: underline;
 }
 
-/* =======================================================
-   Estilos para o Formulário de Cadastro (create.edge)
-   ======================================================= */
+/* --- Página de Cadastro (create.edge) --- */
 .signup-page {
     display: flex;
     justify-content: center;
@@ -1448,15 +675,14 @@ body {
     min-height: 100vh;
     width: 100%;
     background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
-    /* Mesmo background */
-    background-color: var(--background-dark);
+    background-color: var(--bg-primary);
 }
 
 .signup-container {
-    background: var(--glass-bg);
+    background: var(--bg-secondary);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--glass-border);
+    border: 1px solid var(--border-primary);
     border-radius: 15px;
     padding: 3rem;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
@@ -1468,7 +694,7 @@ body {
 .signup-container h1 {
     font-size: 2.2rem;
     margin-bottom: 1.5rem;
-    color: var(--text-light);
+    color: var(--text-primary);
 }
 
 .signup-form {
@@ -1486,49 +712,44 @@ body {
 .input-group i {
     position: absolute;
     left: 15px;
-    color: var(--text-gray);
+    color: var(--text-secondary);
     font-size: 1rem;
 }
 
 .input-field {
     width: 100%;
-    background-color: rgba(0, 0, 0, 0.2);
-    border: 1px solid var(--glass-border);
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-primary);
     border-radius: 8px;
     padding: 1rem 1rem 1rem 45px;
-    /* Padding extra para o ícone */
-    color: var(--text-light);
+    color: var(--text-primary);
     font-size: 1rem;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .input-field::placeholder {
-    color: var(--text-gray);
+    color: var(--text-secondary);
 }
 
 .input-field:focus {
     outline: none;
-    border-color: var(--primary-blue);
-    box-shadow: 0 0 0 3px rgba(0, 170, 255, 0.2);
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 20%, transparent);
 }
 
-/* Estilo específico para input[type="date"] para garantir visibilidade */
 .input-field[type="date"] {
     appearance: none;
-    /* Remove estilo padrão do navegador */
     -webkit-appearance: none;
     color-scheme: dark;
-    /* Tenta forçar tema escuro no picker */
 }
 
 .input-field[type="date"]::-webkit-calendar-picker-indicator {
     filter: invert(1);
-    /* Inverte a cor do ícone do calendário para ser visível em fundo escuro */
 }
 
 .btn-create {
-    background: linear-gradient(90deg, var(--primary-blue) 0%, #00d4ff 100%);
-    color: white;
+    background: var(--accent-primary);
+    color: var(--text-on-accent);
     padding: 1rem;
     border: none;
     border-radius: 8px;
@@ -1541,13 +762,10 @@ body {
 
 .btn-create:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(0, 170, 255, 0.4);
+    box-shadow: 0 10px 20px color-mix(in srgb, var(--accent-primary) 40%, transparent);
 }
 
-
-/* =======================================================
-   Estilos para Gerenciamento de Produtos
-   ======================================================= */
+/* --- Gerenciamento de Produtos (Listagem) --- */
 .product-cover {
     border-radius: 6px !important;
     width: 50px !important;
@@ -1561,30 +779,14 @@ body {
     border-radius: 20px;
     color: white;
     display: inline-block;
-    /* Garante que o padding funcione */
 }
-
-.ps-tag {
-    background-color: #0070d1;
-}
-
-.pc-tag {
-    background-color: #7289da;
-}
-
-.switch-tag {
-    background-color: #e60012;
-}
-
-.xbox-tag {
-    background-color: #107c10;
-}
-
-/* Adicionado para Xbox */
+.ps-tag { background-color: #0070d1; }
+.pc-tag { background-color: #7289da; }
+.switch-tag { background-color: #e60012; }
+.xbox-tag { background-color: #107c10; }
 
 
-/*Tela show, para mostrar os detalhes do produto*/
-
+/* --- Página de Detalhes do Produto (show.edge) --- */
 .product-details-container {
     width: 100%;
     max-width: 900px;
@@ -1597,7 +799,7 @@ body {
     gap: 1.5rem;
     margin-bottom: 2rem;
     padding-bottom: 2rem;
-    border-bottom: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--border-primary);
 }
 
 .detail-item span {
@@ -1605,7 +807,7 @@ body {
     margin-bottom: 0.5rem;
     font-weight: 600;
     font-size: 0.9rem;
-    color: var(--text-gray);
+    color: var(--text-secondary);
 }
 
 .detail-item strong {
@@ -1620,92 +822,17 @@ body {
 
 .detail-description p {
     line-height: 1.7;
-    color: var(--text-light);
+    color: var(--text-primary);
 }
-
-
-
-
-/* --- Formulário de Produto (form.edge) --- */
-.form-container {
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-}
-
-.form-wrapper {
-    background: var(--glass-bg);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--glass-border);
-    border-radius: 15px;
-    padding: 2.5rem;
-}
-
-.form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-}
-
-.form-group.span-2 {
-    grid-column: span 2;
-}
-
-.form-group label {
-    margin-bottom: 0.5rem;
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: var(--text-gray);
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    background-color: rgba(0, 0, 0, 0.2);
-    border: 1px solid var(--glass-border);
-    border-radius: 8px;
-    padding: 0.8rem 1rem;
-    color: var(--text-light);
-    font-size: 1rem;
-    transition: border-color 0.2s;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    outline: none;
-    border-color: var(--primary-blue);
-}
-
-.form-group textarea {
-    resize: vertical;
-    min-height: 120px;
-}
-
-.form-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 1rem;
-    margin-top: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--glass-border);
-}
-
 
 /* =======================================================
-   Responsividade Geral
+   5. Responsividade Geral
    ======================================================= */
-/* Telas Grandes para Médias */
+
 @media (max-width: 1200px) {
     .main-content {
         flex-direction: column;
         align-items: center;
-        /* Centraliza as colunas */
         padding: 2rem;
     }
 
@@ -1713,21 +840,16 @@ body {
     .profile-section,
     .user-list-container {
         flex: 0 0 auto;
-        /* Remove a flexibilidade */
         width: 100%;
         max-width: 800px;
-        /* Limita a largura máxima para não esticar demais */
         margin-bottom: 2rem;
-        /* Espaço entre as seções */
     }
 
     .profile-section {
         max-width: 500px;
-        /* Mantém o perfil um pouco mais estreito */
     }
 }
 
-/* Telas Médias para Pequenas (Celulares) */
 @media (max-width: 768px) {
     body {
         flex-direction: column;
@@ -1736,13 +858,11 @@ body {
     .sidebar {
         width: 100%;
         height: 60px;
-        /* Altura menor para sidebar no topo */
         flex-direction: row;
         padding: 0;
         border-right: none;
-        border-bottom: 1px solid var(--glass-border);
+        border-bottom: 1px solid var(--border-primary);
         justify-content: space-around;
-        /* Distribui itens na horizontal */
     }
 
     .sidebar:hover {
@@ -1751,6 +871,7 @@ body {
 
     .logo {
         margin: 0 1rem;
+        display: none;
     }
 
     .nav-list {
@@ -1759,26 +880,24 @@ body {
         justify-content: space-around;
     }
 
-    .nav-item {
+    .nav-item,
+    .nav-item-logout {
         padding: 1rem 0.5rem;
-        /* Padding menor */
     }
 
     .sidebar:hover .nav-text,
     .nav-text {
         display: none;
-        /* Oculta o texto para economizar espaço */
     }
 
-    .nav-item i {
+    .nav-item i,
+    .nav-item-logout i {
         min-width: unset;
-        /* Remove largura mínima para ícones */
         font-size: 1.2rem;
     }
 
     .nav-item.active::before {
         display: none;
-        /* Remove barra lateral ativa */
     }
 
     .main-content {
@@ -1803,7 +922,6 @@ body {
     .btn-primary,
     .btn-secondary {
         width: 100%;
-        /* Botões ocupam largura total */
         justify-content: center;
     }
 
@@ -1821,19 +939,15 @@ body {
 
     .btn-play {
         position: static;
-        /* Volta para posição normal */
         transform: none;
         opacity: 1;
-        /* Sempre visível em mobile */
         margin-top: 1rem;
         width: 100%;
         border-radius: 8px;
-        /* Volta para o formato retangular */
     }
 
     .form-grid {
         grid-template-columns: 1fr;
-        /* Coluna única em formulários */
     }
 
     .form-group.span-2 {
@@ -1849,9 +963,7 @@ body {
     }
 }
 
-/* Ajustes finos para a tabela em mobile */
 @media (max-width: 500px) {
-
     .user-table th,
     .user-table td {
         padding: 0.8rem 0.5rem;
@@ -1876,68 +988,4 @@ body {
         height: 30px;
         font-size: 0.8rem;
     }
-}
-
-/* === ESTILO PARA O NOVO BOTÃO DE 'VER DETALHES' === */
-
-.btn-action {
-    /* Adicionando 'title' para o tooltip */
-    position: relative;
-}
-
-.btn-view-sm {
-    background-color: rgba(160, 160, 160, 0.1); /* Cor cinza-claro com transparência */
-    color: var(--text-gray);
-}
-
-.btn-view-sm:hover {
-    background-color: var(--text-gray);
-    color: white;
-}
-
-/* main.css */
-.nav-item-logout {
-    display: flex;
-    align-items: center;
-    padding: 1rem 1.5rem;
-    color: var(--text-gray);
-    text-decoration: none;
-    white-space: nowrap;
-    
-    /* Faz o botão parecer um link */
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-family: 'Poppins', sans-serif;
-    font-size: 1rem; /* Ajuste o tamanho da fonte se necessário */
-    width: 100%;
-    text-align: left;
-    transition: background-color 0.3s ease, color 0.3s ease; /* Transição mais suave */
-}
-
-.nav-item-logout i {
-    font-size: 1.4rem;
-    min-width: 30px;
-    text-align: center;
-    transition: color 0.3s ease; /* Adiciona transição para o ícone */
-}
-
-.nav-item-logout .nav-text {
-    margin-left: 1.5rem;
-    opacity: 0;
-    transition: opacity 0.2s ease, color 0.3s ease; /* Adiciona transição para o texto */
-}
-
-.sidebar:hover .nav-item-logout .nav-text {
-    opacity: 1;
-}
-
-.nav-item-logout:hover {
-    background-color: var(--danger-red);
-    color: white;
-}
-
-.nav-item-logout:hover i,
-.nav-item-logout:hover .nav-text {
-    color: white; /* Garante que o texto e o ícone fiquem brancos no hover */
 }

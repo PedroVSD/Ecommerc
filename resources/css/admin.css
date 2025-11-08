@@ -1,0 +1,896 @@
+/* =======================================================
+   1. Variáveis e Reset Básico (DESIGN TOKENS)
+   ======================================================= */
+
+/* PALETA DE CORES */
+:root {
+  /* Tema Claro (Default) */
+  --bg-primary: #F2F3F5;
+  --bg-secondary: #FFFFFF;
+  --text-primary: #1E1E1E;
+  --text-secondary: #6B7280;
+  --border-primary: #E5E7EB;
+  --text-on-accent: #FFFFFF;
+
+  /* Cores de Acento */
+  --accent-primary: #3B82F6;
+  --accent-secondary: #EF4444;
+  --accent-rating: #F97316;
+  --accent-success: #10B981;
+  --accent-danger: #EF4444;
+}
+
+[data-theme="dark"] {
+  /* Tema Escuro */
+  --bg-primary: #0F172A;
+  --bg-secondary: #1E293B;
+  --text-primary: #F9FAFB;
+  --text-secondary: #9CA3AF;
+  --border-primary: #374151;
+  --text-on-accent: #FFFFFF;
+
+  /* Cores de Acento (Versão Dark) */
+  --accent-primary: #60A5FA;
+  --accent-secondary: #F87171;
+  --accent-rating: #FB923C;
+  --accent-success: #34D399;
+  --accent-danger: #F87171;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+}
+
+/* =======================================================
+   2. Layout Principal (ADMIN)
+   ======================================================= */
+
+/* --- Sidebar (Desktop) --- */
+.sidebar {
+    width: 80px;
+    background-color: var(--bg-secondary);
+    border-right: 1px solid var(--border-primary);
+    padding: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: width 0.3s ease;
+    flex-shrink: 0;
+    z-index: 1000;
+}
+
+.sidebar:hover {
+    width: 220px;
+}
+
+.sidebar .logo {
+    font-size: 1.8rem;
+    color: var(--accent-primary);
+    margin-bottom: 3rem;
+}
+
+.sidebar .nav-list {
+    list-style: none;
+    width: 100%;
+}
+
+/* Estilos escopados para o sidebar */
+.sidebar .nav-item,
+.sidebar .nav-item-logout {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    width: 100%;
+    text-align: left;
+    font-size: 1rem;
+}
+
+.sidebar .nav-item i,
+.sidebar .nav-item-logout i {
+    font-size: 1.4rem;
+    min-width: 30px;
+    text-align: center;
+}
+
+/* Regra de opacidade que causava o conflito, agora escopada */
+.sidebar .nav-item .nav-text,
+.sidebar .nav-item-logout .nav-text {
+    margin-left: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.sidebar:hover .nav-item .nav-text,
+.sidebar:hover .nav-item-logout .nav-text {
+    opacity: 1;
+}
+
+.sidebar .nav-item:hover {
+    background-color: var(--accent-primary);
+    color: var(--text-on-accent);
+}
+
+.sidebar .nav-item-logout:hover {
+    background-color: var(--accent-danger);
+    color: var(--text-on-accent);
+}
+
+.sidebar .nav-item.active {
+    color: var(--text-on-accent);
+    background: var(--accent-primary);
+    position: relative;
+}
+
+.sidebar .nav-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background-color: var(--text-on-accent);
+    border-radius: 0 5px 5px 0;
+}
+
+/* --- Main Content --- */
+.main-content {
+    flex: 1;
+    padding: 3rem;
+    overflow-y: auto;
+    display: flex; /* Mantido para .profile-section */
+    gap: 3rem;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =======================================================
+   3. COMPONENTE: MENU MÓVEL (HAMBÚRGUER)
+   ======================================================= */
+.menu-toggle {
+    display: none;
+}
+
+.hamburger-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 8px;
+    z-index: 1100;
+    color: var(--text-primary);
+    transition: background-color 0.2s ease;
+    
+    /* Posicionamento para páginas sem header */
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+}
+
+.hamburger-button:hover {
+    background-color: color-mix(in srgb, var(--text-primary) 10%, transparent);
+}
+
+.hamburger-button svg {
+    width: 30px;
+    height: 30px;
+    display: block;
+}
+
+.menu-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 300px;
+    background-color: var(--bg-secondary);
+    padding: 60px 1rem 2rem 1rem;
+    transform: translateX(-100%);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    z-index: 1200; /* Acima do .hamburger-button */
+    overflow-y: auto;
+    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.3);
+    border-right: 1px solid var(--border-primary);
+}
+
+.menu-toggle:checked ~ .menu-panel {
+    transform: translateX(0);
+}
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+    z-index: 1201; /* Acima do .menu-panel */
+}
+
+.close-button:hover {
+    background-color: color-mix(in srgb, var(--text-primary) 10%, transparent);
+}
+
+.close-button svg {
+    width: 24px;
+    height: 24px;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1150; /* Acima do botão, abaixo do painel */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+.menu-toggle:checked ~ .overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Dropdowns (Mobile) */
+.menu-nav .dropdown-toggle-input {
+    display: none;
+}
+
+.menu-nav .dropdown-button {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+}
+
+.menu-nav .dropdown-button::after {
+    content: '›';
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    font-size: 1.5rem;
+    transform: translateY(-50%) rotate(0deg);
+    transition: transform 0.3s ease;
+    color: var(--text-secondary);
+}
+
+.menu-nav .dropdown-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+    padding-left: 30px;
+    list-style: none;
+}
+
+.menu-nav .dropdown-content li a {
+    display: block;
+    padding: 10px;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.menu-nav .dropdown-content li a:hover {
+    background-color: color-mix(in srgb, var(--text-primary) 5%, transparent);
+    color: var(--text-primary);
+}
+
+.menu-nav .dropdown-toggle-input:checked + .dropdown-button::after {
+    transform: translateY(-50%) rotate(90deg);
+}
+
+.menu-nav .dropdown-toggle-input:checked + .dropdown-button + .dropdown-content {
+    max-height: 500px;
+    transition: max-height 0.5s ease-in;
+}
+
+/* Navegação (Mobile) */
+.menu-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-nav .nav-item,
+.menu-nav .nav-item-logout {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    padding: 14px 10px;
+    font-size: 1.1rem;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+}
+
+.menu-nav .nav-item:hover,
+.menu-nav .nav-item-logout:hover {
+    background-color: color-mix(in srgb, var(--text-primary) 8%, transparent);
+}
+
+/* CORREÇÃO DO TEXTO SUMIDO */
+.menu-nav .nav-item .nav-text,
+.menu-nav .nav-item-logout .nav-text {
+    font-weight: 600;
+    opacity: 1; /* Força a visibilidade */
+}
+
+.menu-nav .nav-item i,
+.menu-nav .nav-item-logout i {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    width: 24px;
+    text-align: center;
+}
+
+.menu-nav .nav-item.active {
+    color: var(--accent-primary);
+    background-color: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+}
+.menu-nav .nav-item.active i {
+    color: var(--accent-primary);
+}
+
+.menu-nav .nav-item-logout:hover {
+    background-color: color-mix(in srgb, var(--accent-danger) 10%, transparent);
+    color: var(--accent-danger);
+}
+
+.menu-nav .nav-item-logout:hover i {
+    color: var(--accent-danger);
+}
+
+
+/* =======================================================
+   4. Componentes Comuns
+   ======================================================= */
+
+/* --- Botão de Tema --- */
+.theme-toggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1100; /* Abaixo do menu móvel, mas acima do conteúdo */
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    color: var(--text-primary);
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+.theme-toggle .sun,
+.theme-toggle .moon {
+    display: none;
+}
+[data-theme="light"] .theme-toggle .sun { display: block; }
+[data-theme="dark"] .theme-toggle .moon { display: block; }
+
+
+/* --- Cabeçalhos de Lista --- */
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    width: 100%;
+}
+.list-header .header-content { flex-grow: 1; }
+.list-header h1 { font-size: 2.5rem; font-weight: 700; }
+.list-header p { color: var(--text-secondary); font-size: 1.1rem; }
+
+/* --- Botões --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--accent-primary);
+    color: var(--text-on-accent);
+    font-size: 16px;
+}
+.btn-primary:hover {
+    filter: brightness(90%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--accent-primary) 30%, transparent);
+}
+
+.btn-secondary {
+    background-color: var(--border-primary);
+    color: var(--text-primary);
+}
+.btn-secondary:hover {
+    background-color: color-mix(in srgb, var(--border-primary) 80%, #000);
+}
+
+.action-buttons { display: flex; gap: 0.5rem; }
+.btn-action {
+    border: none;
+    border-radius: 8px;
+    width: 35px;
+    height: 35px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.btn-edit-sm {
+    background-color: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+    color: var(--accent-primary);
+}
+.btn-edit-sm:hover {
+    background-color: var(--accent-primary);
+    color: var(--text-on-accent);
+}
+
+.btn-delete-sm {
+    background-color: color-mix(in srgb, var(--accent-danger) 10%, transparent);
+    color: var(--accent-danger);
+}
+.btn-delete-sm:hover {
+    background-color: var(--accent-danger);
+    color: var(--text-on-accent);
+}
+
+.btn-view-sm {
+    background-color: color-mix(in srgb, var(--text-secondary) 10%, transparent);
+    color: var(--text-secondary);
+}
+.btn-view-sm:hover {
+    background-color: var(--text-secondary);
+    color: var(--bg-primary);
+}
+
+/* --- Tabelas --- */
+.table-wrapper {
+    background: var(--bg-secondary);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-primary);
+    border-radius: 15px;
+    padding: 1.5rem;
+    overflow-x: auto;
+    width: 100%;
+}
+.user-table { width: 100%; border-collapse: collapse; }
+.user-table th, .user-table td { padding: 1rem; text-align: left; white-space: nowrap; }
+.user-table thead { border-bottom: 2px solid var(--border-primary); }
+.user-table th {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.user-table tbody tr {
+    border-bottom: 1px solid var(--border-primary);
+    transition: background-color 0.2s ease;
+}
+.user-table tbody tr:last-child { border-bottom: none; }
+.user-table tbody tr:hover {
+    background-color: color-mix(in srgb, var(--text-primary) 5%, transparent);
+}
+.user-info { display: flex; align-items: center; gap: 1rem; }
+.avatar-sm { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+
+/* --- Formulários --- */
+.form-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.form-wrapper {
+    background: var(--bg-secondary);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-primary);
+    border-radius: 15px;
+    padding: 2.5rem;
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.form-group { display: flex; flex-direction: column; }
+.form-group.span-2 { grid-column: span 2; }
+.form-group label {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+}
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-primary);
+}
+
+/* =======================================================
+   5. Estilos Específicos de Página
+   ======================================================= */
+
+/* --- Página de Perfil (games-section/profile-section) --- */
+.games-section { flex: 1; max-width: 800px; }
+.games-section h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 2rem; }
+.game-list { list-style: none; display: flex; flex-direction: column; gap: 1.5rem; }
+.game-item {
+    display: flex;
+    align-items: center;
+    background: var(--bg-secondary);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-primary);
+    padding: 1rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+.game-item:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    border-color: var(--accent-primary);
+}
+.game-cover {
+    width: 90px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-right: 1.5rem;
+    flex-shrink: 0;
+}
+.game-details { flex-grow: 1; }
+.game-details h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 0.5rem; }
+.game-progress { margin-top: 0.5rem; }
+.progress-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+    display: flex;
+    justify-content: space-between;
+}
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: var(--border-primary);
+    border-radius: 4px;
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    background: var(--accent-primary);
+    border-radius: 4px;
+}
+.btn-play {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%) scale(0.8);
+    background-color: var(--accent-primary);
+    color: var(--text-on-accent);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+.game-item:hover .btn-play {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+}
+.btn-play:hover {
+    filter: brightness(90%);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.profile-section { flex: 0 0 400px; width: 400px; }
+.profile-container {
+    background: var(--bg-secondary);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-primary);
+    padding: 2.5rem;
+    border-radius: 15px;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.profile-header .avatar-wrapper { position: relative; width: 120px; height: 120px; margin: 0 auto 1rem; }
+.avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--accent-primary);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--accent-primary) 50%, transparent);
+}
+.status-indicator {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 20px;
+    height: 20px;
+    background-color: var(--accent-success);
+    border-radius: 50%;
+    border: 3px solid var(--bg-primary);
+}
+.profile-header h2 { font-size: 1.8rem; margin-bottom: 0.25rem; }
+.profile-header p { color: var(--text-secondary); }
+.user-stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 1.5rem 0;
+    margin: 1.5rem 0;
+    border-top: 1px solid var(--border-primary);
+    border-bottom: 1px solid var(--border-primary);
+}
+.stat-item { text-align: center; }
+.stat-item strong { display: block; font-size: 1.5rem; }
+.stat-item span { font-size: 0.9rem; color: var(--text-secondary); }
+.profile-actions { margin-top: auto; display: flex; flex-direction: column; gap: 1rem; }
+.btn-edit { background: var(--accent-primary); color: var(--text-on-accent); }
+.btn-edit:hover {
+    filter: brightness(90%);
+    box-shadow: 0 0 15px color-mix(in srgb, var(--accent-primary) 80%, transparent);
+}
+.delete-account a { color: var(--accent-danger); text-decoration: none; font-size: 0.9rem; }
+.delete-account a:hover { text-decoration: underline; }
+
+/* --- Página de Cadastro (create.edge) --- */
+.signup-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    background-color: var(--bg-primary);
+}
+.signup-container {
+    background: var(--bg-secondary);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-primary);
+    border-radius: 15px;
+    padding: 3rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 100%;
+    max-width: 450px;
+}
+.signup-container h1 { font-size: 2.2rem; margin-bottom: 1.5rem; color: var(--text-primary); }
+.signup-form { display: flex; flex-direction: column; gap: 1.2rem; }
+.input-group { position: relative; display: flex; align-items: center; }
+.input-group i { position: absolute; left: 15px; color: var(--text-secondary); font-size: 1rem; }
+.input-field {
+    width: 100%;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: 8px;
+    padding: 1rem 1rem 1rem 45px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-field::placeholder { color: var(--text-secondary); }
+.input-field:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 20%, transparent);
+}
+.input-field[type="date"] {
+    appearance: none;
+    -webkit-appearance: none;
+    color-scheme: dark;
+}
+.input-field[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    [data-theme="light"] & { filter: none; } /* Garante que funcione no light mode */
+}
+.btn-create {
+    background: var(--accent-primary);
+    color: var(--text-on-accent);
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1.5rem;
+}
+.btn-create:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px color-mix(in srgb, var(--accent-primary) 40%, transparent);
+}
+
+/* --- Gerenciamento de Produtos (Listagem) --- */
+.product-cover { border-radius: 6px !important; width: 50px !important; height: 65px !important; }
+.platform-tag {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    color: white;
+    display: inline-block;
+}
+.ps-tag { background-color: #0070d1; }
+.pc-tag { background-color: #7289da; }
+.switch-tag { background-color: #e60012; }
+.xbox-tag { background-color: #107c10; }
+
+
+/* --- Página de Detalhes do Produto (show.edge) --- */
+.product-details-container { width: 100%; max-width: 900px; margin: 0 auto; }
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border-primary);
+}
+.detail-item span {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+.detail-item strong { font-size: 1.2rem; font-weight: 600; }
+.detail-description h3 { font-size: 1.3rem; margin-bottom: 1rem; }
+.detail-description p { line-height: 1.7; color: var(--text-primary); }
+
+/* =======================================================
+   6. Responsividade Geral
+   ======================================================= */
+
+@media (max-width: 1200px) {
+    .main-content {
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem;
+    }
+    .games-section, .profile-section, .user-list-container {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 800px;
+        margin-bottom: 2rem;
+    }
+    .profile-section { max-width: 500px; }
+}
+
+@media (max-width: 768px) {
+    /* Esconde o sidebar de desktop em telas pequenas */
+    .sidebar {
+        display: none;
+    }
+
+    body {
+        flex-direction: column;
+    }
+
+    .main-content {
+        padding: 1.5rem;
+        /* Adiciona padding no topo para o botão do menu móvel */
+        padding-top: 5rem;
+        gap: 2rem;
+    }
+
+    .list-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+    .list-header h1 { font-size: 1.8rem; }
+    .list-header p { font-size: 0.9rem; }
+    .btn-primary, .btn-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .game-item { flex-direction: column; text-align: center; }
+    .game-cover { margin-right: 0; margin-bottom: 1rem; width: 100px; height: 130px; }
+    .btn-play {
+        position: static;
+        transform: none;
+        opacity: 1;
+        margin-top: 1rem;
+        width: 100%;
+        border-radius: 8px;
+    }
+
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.span-2 { grid-column: span 1; }
+    .signup-container { padding: 2rem; }
+    .signup-container h1 { font-size: 1.8rem; }
+}
+
+@media (max-width: 500px) {
+    .user-table th, .user-table td { padding: 0.8rem 0.5rem; font-size: 0.85rem; }
+    .user-info { gap: 0.5rem; }
+    .avatar-sm { width: 30px; height: 30px; }
+    .action-buttons { gap: 0.3rem; }
+    .btn-action { width: 30px; height: 30px; font-size: 0.8rem; }
+}

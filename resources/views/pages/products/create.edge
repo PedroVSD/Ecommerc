@@ -11,47 +11,47 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    @vite(['resources/css/main.css'])
+    @vite(['resources/css/admin.css'])
 </head>
-    @!component('components/mobile-menu')
-<body>
 
-    
+<body>
+    @!component('components/menu-trigger')
+    @!component('components/mobile-menu')
 
     <main class="main-content">
         <div class="form-container">
             <header class="list-header">
+
                 <h1>Adicionar Novo Produto</h1>
                 <p>Preencha os detalhes do jogo abaixo.</p>
             </header>
 
-            <form method="POST"
-                action="{{ product ? route('products.update', [product.id]) : route('products.store') }}">
+            <form method="POST" action="{{ product ?
+route('products.update', [product.id]) : route('products.store') }}">
 
                 {{ csrfField() }}
-                <!--
-    @if(product)
-       @method('PUT')
-    @end
-    -->
                 <div class="form-grid">
                     <div class="form-group span-2">
+
                         <label for="name">Nome do Jogo</label>
-                        <input type="text" id="name" name="name" value="{{ product ? product.name : '' }}"
-                            placeholder="Ex: God of War Ragnarök" required>
+                        <input type="text" id="name" name="name" value="{{ product ?
+product.name : '' }}" placeholder="Ex: God of War Ragnarök" required>
                     </div>
 
                     <div class="form-group">
+
                         <label for="price">Preço</label>
-                        <input type="number" id="price" name="price" step="0.01"
-                            value="{{ product ? product.price : '' }}" placeholder="Ex: 299.90" required>
+                        <input type="number" id="price" name="price" step="0.01" value="{{ product ?
+product.price : '' }}" placeholder="Ex: 299.90" required>
                     </div>
 
                     <div class="form-group">
                         <label for="platform">Plataforma</label>
                         <select id="platform" name="platform" required>
+
                             <option value="" disabled {{ !product ? 'selected' : '' }}>Selecione a plataforma</option>
                             <option value="PC" {{ product && product.platform==='PC' ? 'selected' : '' }}>PC</option>
+
                             <option value="Playstation 5" {{ product && product.platform==='Playstation 5' ? 'selected'
                                 : '' }}>Playstation 5</option>
                             <option value="Xbox Series X/S" {{ product && product.platform==='Xbox Series X/S'
@@ -63,8 +63,10 @@
 
                     <div class="form-group span-2">
                         <label for="description">Descrição</label>
+
                         <textarea id="description" name="description" rows="6"
-                            placeholder="Fale um pouco sobre o jogo...">{{ product ? product.description : '' }}</textarea>
+                            placeholder="Fale um pouco sobre o jogo...">{{ product ?
+ product.description : '' }}</textarea>
                     </div>
                 </div>
 
@@ -75,6 +77,7 @@
                         produto</button>
                 </div>
             </form>
+
         </div>
         </div>
     </main>
