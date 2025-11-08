@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
@@ -11,13 +11,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    @vite(['resources/css/admin.css'])
+    
+    @vite(['resources/js/tema.js', 'resources/css/admin.css'])
 </head>
 
 <body>
 
-    @!component('components/sidebar')
-
+    @!component('components/menu-trigger')
+    @!component('components/mobile-menu')
+    @!component('components/btn-theme')
     <main class="main-content">
         <div class="user-list-container">
             <header class="list-header">
