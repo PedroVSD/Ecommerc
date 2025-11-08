@@ -1,27 +1,41 @@
-/* Estilos Globais e Reset */
+/* ==================
+   PALETA DE CORES GLOBAL (DESIGN TOKENS)
+   ================== */
 :root {
-  /* Cores principais */
-  --bg-primary: #1e1e1e;
-  --bg-secondary: #282828;
-  --bg-tertiary: #3e3e3e;
-  --bg-gradient-start: #212121;
-  --bg-gradient-end: #2B2B2B;
+  /* Tema Claro (Default) */
+  --bg-primary: #F2F3F5;        /* Fundo principal da página */
+  --bg-secondary: #FFFFFF;      /* Fundo de cards, formulários, headers */
+  --text-primary: #1E1E1E;      /* Texto principal */
+  --text-secondary: #6B7280;    /* Texto "muted", ícones, placeholders */
+  --border-primary: #E5E7EB;    /* Bordas sutis */
+  --text-on-accent: #FFFFFF;    /* Texto para usar sobre botões coloridos */
 
-  /* Cores de texto */
-  --text-primary: #ffffff;
-  --text-secondary: #d4d4d4;
-  --text-muted: #a3a3a3;
-  --text-icon: #737373;
-
-  /* Cores de borda */
-  --border-primary: #4a4a4a;
-
-  /* Cores de destaque */
-  --accent-primary: #00bfff;
-  --accent-hover: #00a6dd;
-  --text-dark: #000000;
+  /* Cores de Acento (Light) */
+  --accent-primary: #3B82F6;   /* Azul */
+  --accent-danger: #EF4444;    /* Vermelho (para erros) */
+  --accent-warning: #F97316;   /* Laranja */
+  --accent-success: #10B981;   /* Verde */
 }
 
+[data-theme="dark"] {
+  /* Tema Escuro */
+  --bg-primary: #0F172A;
+  --bg-secondary: #1E293B;
+  --text-primary: #F9FAFB;
+  --text-secondary: #9CA3AF;
+  --border-primary: #374151;
+  --text-on-accent: #FFFFFF;
+
+  /* Cores de Acento (Dark) */
+  --accent-primary: #60A5FA;
+  --accent-danger: #F87171;
+  --accent-warning: #FB923C;
+  --accent-success: #34D399;
+}
+
+/* ==================
+   RESETS GLOBAIS
+   ================== */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -31,22 +45,24 @@
 body {
   font-family: 'Instrument Sans', sans-serif;
   background-color: var(--bg-primary);
-  color: var(--text-secondary);
+  color: var(--text-primary); /* MUDOU (era text-secondary) */
 }
 
-/* Estrutura Principal */
+/* ==================
+   ESTRUTURA LOGIN/SIGNUP
+   ================== */
 .login-container {
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
   padding: 2rem;
-  background-image: linear-gradient(var(--bg-gradient-start), var(--bg-gradient-end));
+  background-color: var(--bg-primary); /* MUDOU */
 }
 
 .login-box {
   display: flex;
-  flex-direction: column; /* Empilha verticalmente em telas pequenas */
+  flex-direction: column;
   align-items: center;
   gap: 4rem;
 }
@@ -72,32 +88,33 @@ body {
 }
 
 .brand-icon {
-  width: 10rem; /* 64px */
+  width: 10rem;
   height: 10rem;
   color: var(--text-primary);
 }
 
 .brand-name {
-  font-size: 2.25rem; /* 36px */
+  font-size: 2.25rem;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .brand-slogan {
-  font-size: 1.25rem; /* 20px */
-  color: var(--text-muted);
+  font-size: 1.25rem;
+  color: var(--text-secondary); /* MUDOU */
   text-align: center;
   margin-top: -3rem;
 }
 
 /* Seção do Formulário (Lado Direito) */
 .form-section {
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-secondary); /* MUDOU */
   padding: 2rem;
-  border-radius: 0.75rem; /* 12px */
+  border-radius: 0.75rem;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   width: 100%;
-  max-width: 24rem; /* 384px */
+  max-width: 24rem;
+  border: 1px solid var(--border-primary); /* Adicionado para consistência */
 }
 
 .singup-form{
@@ -115,7 +132,7 @@ body {
 }
 
 .header-subtitle {
-  color: var(--text-muted);
+  color: var(--text-secondary); /* MUDOU */
 }
 
 /* Estilos do Formulário */
@@ -125,9 +142,9 @@ body {
 
 .form-label {
   display: block;
-  font-size: 0.875rem; /* 14px */
+  font-size: 0.875rem;
   font-weight: 500;
-  color: var(--text-muted);
+  color: var(--text-secondary); /* MUDOU */
   margin-bottom: 0.5rem;
 }
 
@@ -137,28 +154,43 @@ body {
 
 .input-icon {
   position: absolute;
-  left: 0.75rem; /* 12px */
+  left: 0.75rem;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--text-icon);
-  width: 1.25rem; /* 20px */
+  color: var(--text-secondary); /* MUDOU */
+  width: 1.25rem;
   height: 1.25rem;
 }
 
 .form-input {
   width: 100%;
-  background-color: var(--bg-tertiary);
+  background-color: var(--bg-primary); /* MUDOU (para contrastar com o form) */
   border: 1px solid var(--border-primary);
-  border-radius: 0.5rem; /* 8px */
-  padding: 0.75rem 1rem 0.75rem 2.5rem; /* Padding esquerdo maior para o ícone */
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
   color: var(--text-primary);
-  outline: none; /* Remove o contorno padrão */
+  outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .form-input:focus {
   border-color: var(--accent-primary);
-  box-shadow: 0 0 0 2px rgba(0, 191, 255, 0.4);
+  /* Sombra moderna usando a cor de acento */
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-primary) 30%, transparent);
+}
+
+.error-message{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  background-color: color-mix(in srgb, var(--accent-danger) 85%, black); /* MUDOU */
+  color: var(--text-on-accent); /* MUDOU */
+  text-align: center;
+  border: solid 1px var(--text-on-accent); /* MUDOU */
+  padding: 3px;
+  margin-bottom: 10px;
+  border-radius: 5px;
 }
 
 .forgot-password {
@@ -170,7 +202,7 @@ body {
 
 .forgot-password a {
   font-size: 0.875rem;
-  color: var(--text-muted);
+  color: var(--text-secondary); /* MUDOU */
   text-decoration: underline;
   transition: color 0.2s;
 }
@@ -182,73 +214,71 @@ body {
 .btn-submit {
   width: 100%;
   background-color: var(--accent-primary);
-  color: var(--text-dark);
+  color: var(--text-on-accent); /* MUDOU (Acessibilidade) */
   font-weight: 700;
   padding: 0.75rem 1rem;
   border-radius: 0.5rem;
   border: none;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: filter 0.2s ease; /* MUDOU */
 }
 
 .btn-submit:hover {
-  background-color: var(--accent-hover);
-  color: var(--text-primary);
-}
-
-/* Responsividade: Layout lado a lado em telas maiores */
-@media (min-width: 768px) { /* md do Tailwind */
-  .login-box {
-    flex-direction: row;
-  }
+  filter: brightness(90%); /* MUDOU */
 }
 
 .header-logo-title {
-  display: flex; /* Coloca os itens (logo e texto) lado a lado */
-  align-items: center; /* Alinha verticalmente a logo e o texto */
-  justify-content: center; /* Centraliza o conjunto na horizontal */
-  gap: 0.5rem; /* Cria um pequeno espaço entre a logo e o texto (8px) */
-  margin-bottom: 0.25rem; /* Pequeno espaço antes do "Bem-vindo de volta" */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
 }
 
 .form-header-icon {
-  width: 1.5rem; /* Define a largura da imagem (24px) */
-  height: 1.5rem; /* Define a altura da imagem (24px) */
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 /* =============================================== */
 /* Estilos da Página de Criar Conta               */
 /* =============================================== */
 
-/* Seção do Texto Promocional (Lado Esquerdo) */
 .promo-section {
-  max-width: 28rem; /* 448px */
-  padding-right: 2rem; /* Espaçamento para não colar no formulário */
+  max-width: 28rem;
+  padding-right: 2rem;
   text-align: center;
 }
 
 .promo-title {
-  font-size: 2.25rem; /* 36px */
+  font-size: 2.25rem;
   line-height: 1.2;
   font-weight: 600;
   color: var(--accent-primary);
 }
 
-/* Cabeçalho do Formulário de Cadastro */
 .signup-header {
   text-align: center;
   margin-bottom: 2rem;
 }
 
 .signup-logo-icon {
-  width: 5rem; /* 80px */
+  width: 5rem;
   height: auto;
 }
 
 .signup-brand-name {
   display: block;
   font-weight: 600;
-  margin-top: -0.75rem; /* Puxa o texto para mais perto da logo */
+  margin-top: -0.75rem;
   color: var(--text-secondary);
 }
 
+/* ==================
+   RESPONSIVIDADE
+   ================== */
+@media (min-width: 768px) { /* md do Tailwind */
+  .login-box {
+    flex-direction: row;
+  }
+}

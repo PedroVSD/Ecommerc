@@ -1,43 +1,42 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login - Ainda Games</title>
+  <title>🎮Login - Ainda Games</title>
 
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700,700i" rel="stylesheet" />
 
-  @vite(['resources/css/app.css'])
+  @vite(['resources/js/tema.js', 'resources/css/app.css'])
 
 </head>
+
 <body>
 
   <main class="login-container">
-    
-    <div class="login-box">
 
+    <div class="login-box">
+      
       <section class="brand-section">
+        @!component('components/btn-theme')
         <div class="brand-logo">
-          <img src="/images/logo.svg" alt="Logo da Ainda Games" class="brand-icon">
+          <img src="/images/Logo.svg" alt="Logo da Ainda Games" class="brand-icon" id="logo-image">
         </div>
         <p class="brand-slogan">A melhor loja de jogos online. <br>Vai jogando.</p>
       </section>
 
       <section class="form-section">
         <div class="form-header">
-            <div class="header-logo-title">
-                <img src="/images/logo2.svg" alt="Ícone da Ainda Games" class="form-header-icon">
-                <span class="header-title">Vai jogando</span>
-            </div>
-            <p class="header-subtitle">Bem-vindo de volta</p>
+          <div class="header-logo-title">
+            <img src="/images/Logo2.svg" alt="Ícone da Ainda Games" class="form-header-icon" id="svg-logo">
+            <span class="header-title">Vai jogando</span>
+          </div>
+          <p class="header-subtitle">Bem-vindo de volta</p>
         </div>
 
-        @if(flashMessages.has('error'))
-            <div class="error-message">
-                {{ flashMessages.get('error') }}
-            </div>
-        @endif
+
 
         <form action="{{ route('auth.login') }}" method="POST">
           {{ csrfField() }}
@@ -45,7 +44,10 @@
             <label for="email" class="form-label">Digite seu email</label>
             <div class="input-wrapper">
               <span class="input-icon">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                </svg>
               </span>
               <input type="text" id="email" name="email" class="form-input" placeholder="Email">
             </div>
@@ -55,12 +57,21 @@
             <label for="password" class="form-label">Digite sua senha</label>
             <div class="input-wrapper">
               <span class="input-icon">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                  </path>
+                </svg>
               </span>
               <input type="password" id="password" name="password" class="form-input" placeholder="Senha">
             </div>
           </div>
-
+          @if(flashMessages.has('error'))
+          <div class="error-message">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-alert-icon lucide-circle-alert"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+            {{ flashMessages.get('error') }}
+          </div>
+          @endif
           <div class="forgot-password">
             <a href="/criar-conta">Criar Conta</a>
             <a href="#">Esqueci a senha</a>
@@ -76,4 +87,5 @@
   </main>
 
 </body>
+
 </html>

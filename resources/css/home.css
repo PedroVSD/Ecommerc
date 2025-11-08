@@ -1,16 +1,45 @@
-/* Importar variáveis do app.css */
+/* Importar variáveis do app.css (se ainda for necessário) */
 @import url('app.css');
 
+/* ==================
+   PALETA DE CORES (DESIGN TOKENS)
+   ================== */
 :root {
-  /* Cores específicas da página home */
-  --home-bg-body: #415a77;
-  --home-bg-header: #1b263b;
-  --home-bg-main: #1e1e1e;
-  --home-accent-secondary: #ff4b91;
-  --home-accent-hover: #e63e80;
-  --home-rating: #f39c12;
+  /* Tema Claro (Default) */
+  --bg-primary: #F2F3F5;
+  --bg-secondary: #FFFFFF; /* Para cards, headers, painéis */
+  --text-primary: #1E1E1E;
+  --text-secondary: #6B7280; /* Cor "muted" para placeholders, etc. */
+  --border-primary: #E5E7EB; /* Cor de borda sutil */
+  --text-on-accent: #FFFFFF; /* Texto para usar em botões coloridos */
+
+  /* Cores de Acento */
+  --accent-primary: #3B82F6;   /* Mapeado do accent-blue */
+  --accent-secondary: #EF4444; /* Mapeado do accent-red */
+  --accent-rating: #F97316;    /* Mapeado do accent-orange */
+  --accent-success: #10B981;   /* Mapeado do accent-green */
 }
 
+[data-theme="dark"] {
+  /* Tema Escuro */
+  --bg-primary: #0F172A;
+  --bg-secondary: #1E293B; /* Para cards, headers, painéis */
+  --text-primary: #F9FAFB;
+  --text-secondary: #9CA3AF; /* Cor "muted" (mais clara) */
+  --border-primary: #374151; /* Cor de borda (mais clara) */
+  --text-on-accent: #FFFFFF; /* Geralmente permanece branco */
+
+  /* Cores de Acento (Versão Dark) */
+  --accent-primary: #60A5FA;   /* Mapeado do accent-blue */
+  --accent-secondary: #F87171; /* Mapeado do accent-red */
+  --accent-rating: #FB923C;    /* Mapeado do accent-orange */
+  --accent-success: #34D399;   /* Mapeado do accent-green */
+}
+
+
+/* ==================
+   RESETS GLOBAIS
+   ================== */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -18,7 +47,7 @@
 }
 
 body {
-  background-color: var(--home-bg-body);
+  background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: sans-serif;
   display: flex;
@@ -32,11 +61,11 @@ body {
 header {
   display: flex; 
   align-items: center; 
-  background-color: var(--home-bg-header);
+  background-color: var(--bg-secondary);
   padding: 1rem 2.5rem; 
   border-bottom: 1px solid var(--border-primary);
   position: relative;
-  z-index: 100; /* Garante que o header fique acima do conteúdo */
+  z-index: 100; 
 }
 
 .header-left, .header-right {
@@ -75,19 +104,23 @@ header {
     background: none;
     border: none;
     cursor: pointer;
-    /* Herda a cor do .login-link */
 }
 
 /* Estilo dos botões de Login e Logout */
 .header-right .login-link {
   background-color: var(--accent-primary);
-  color: var(--text-primary);
+  color: var(--text-on-accent);
   padding: 12px 20px;
   border-radius: 8px;
   text-decoration: none;
   font-weight: bold;
   font-size: 1rem;
   white-space: nowrap; 
+  transition: filter 0.2s ease;
+}
+
+.header-right .login-link:hover {
+  filter: brightness(90%);
 }
 
 /* ==================
@@ -104,9 +137,9 @@ header {
   display: flex; 
   align-items: center; 
   width: 100%;
-  border: 1px solid var(--border-primary); 
+  border: 1px solid var(--border-primary);
   border-radius: 50px; 
-  background-color: var(--text-primary); 
+  background-color: var(--bg-secondary);
   padding-right: 15px; 
 }
 
@@ -115,20 +148,20 @@ header {
   padding: 12px 20px;
   border: none;
   background: none; 
-  color: var(--text-dark); 
+  color: var(--text-primary);
   font-size: 1.1rem;
   outline: none; 
 }
 
 .search-input-wrapper input::placeholder {
-  color: var(--text-muted); 
+  color: var(--text-secondary);
 }
 
 .search-icon-button {
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--text-muted); 
+  color: var(--text-secondary);
   padding: 0 10px; 
   display: flex; 
   align-items: center;
@@ -142,28 +175,25 @@ header {
 
 /* =======================================================
    COMPONENTE: MENU HAMBÚRGUER (PAINEL LATERAL)
-   Versão limpa e funcional
    ======================================================= */
 
-/* Oculta o input que controla o estado do menu */
 .menu-toggle {
   display: none;
 }
 
-/* Botão hambúrguer */
 .hamburger-button {
   background: none;
   border: none;
   cursor: pointer;
   padding: 10px;
   border-radius: 8px;
-  z-index: 1100; /* Acima do painel e overlay */
-  color: var(--text-light);
+  z-index: 1100;
+  color: var(--text-primary);
   transition: background-color 0.2s ease, opacity 0.3s ease, transform 0.3s ease;
 }
 
 .hamburger-button:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(128, 128, 128, 0.1);
 }
 
 .hamburger-button svg {
@@ -172,53 +202,43 @@ header {
   display: block;
 }
 
-/* Painel do menu lateral */
 .menu-panel {
   position: fixed;
   top: 0;
   left: 0;
   height: 100%;
-  width: 300px; /* Largura do painel */
-  
-  /* --- Fundo sólido no lugar do glass --- */
-  background-color: var(--home-bg-header); 
-  
-  padding: 60px 1rem 2rem 1rem; /* Espaço para o botão fechar */
-  transform: translateX(-100%); /* Começa escondido à esquerda */
+  width: 300px;
+  background-color: var(--bg-secondary);
+  padding: 60px 1rem 2rem 1rem; 
+  transform: translateX(-100%); 
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-  z-index: 1000;
+  z-index: 1200;
   overflow-y: auto;
   box-shadow: 5px 0 25px rgba(0, 0, 0, 0.3);
+  border-right: 1px solid var(--border-primary);
 }
 
-/* Lógica para exibir o menu */
 .menu-toggle:checked ~ .menu-panel {
   transform: translateX(0);
 }
 
-.menu-toggle:checked ~ .header-left .hamburger-button {
-  opacity: 0;
-  transform: scale(0.8);
-  pointer-events: none;
-}
 
-/* Botão de fechar o menu */
 .close-button {
   position: absolute;
   top: 10px;
   right: 10px;
   background: none;
   border: none;
-  color: var(--text-light);
+  color: var(--text-primary);
   cursor: pointer;
   padding: 10px;
   border-radius: 50%;
   transition: background-color 0.2s ease;
-  z-index: 1001; /* Acima do painel */
+  z-index: 1201;
 }
 
 .close-button:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(128, 128, 128, 0.1);
 }
 
 .close-button svg {
@@ -226,75 +246,27 @@ header {
   height: 24px;
 }
 
-/* Overlay que escurece o fundo */
 .overlay {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.5);
-  z-index: 999; /* Abaixo do painel, acima do resto */
+  z-index: 1150;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.35s ease;
 }
 
-/* Lógica para exibir o overlay */
 .menu-toggle:checked ~ .overlay {
   opacity: 1;
   pointer-events: auto;
 }
 
 /* ==================
-   NAVEGAÇÃO DENTRO DO PAINEL
-   ================== */
-.menu-nav ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.menu-nav .nav-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: var(--text-light);
-  text-decoration: none;
-  padding: 14px 10px;
-  font-size: 1.1rem;
-  border-radius: 6px;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.menu-nav .nav-item:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-}
-
-.menu-nav .nav-item .nav-text {
-  font-weight: 600;
-}
-
-.menu-nav .nav-item i {
-  color: var(--text-gray);
-  font-size: 1.1rem;
-  width: 24px; /* Alinhamento dos ícones */
-  text-align: center;
-}
-
-/* Estilo do item ativo (opcional) */
-.menu-nav .nav-item.active {
-  color: var(--accent-primary);
-  background-color: rgba(0, 170, 255, 0.1);
-}
-.menu-nav .nav-item.active i {
-  color: var(--accent-primary);
-}
-
-
-/* ==================
    DROPDOWNS DENTRO DO PAINEL
    ================== */
 
 .dropdown-toggle-input {
-  display: none; /* Oculta o checkbox real */
+  display: none;
 }
 
 .dropdown-button {
@@ -306,7 +278,6 @@ header {
   position: relative;
 }
 
-/* Seta indicadora */
 .dropdown-button::after {
   content: '›';
   position: absolute;
@@ -315,14 +286,14 @@ header {
   font-size: 1.5rem;
   transform: translateY(-50%) rotate(0deg);
   transition: transform 0.3s ease;
-  color: var(--text-gray);
+  color: var(--text-secondary);
 }
 
 .dropdown-content {
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.4s ease-out;
-  padding-left: 30px; /* Indentação do submenu */
+  padding-left: 30px;
   list-style: none;
 }
 
@@ -330,25 +301,93 @@ header {
   display: block;
   padding: 10px;
   font-size: 1rem;
-  color: var(--text-gray);
+  color: var(--text-secondary);
   text-decoration: none;
   border-radius: 4px;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .dropdown-content li a:hover {
-  background-color: rgba(255, 255, 255, 0.05);
-  color: var(--text-light);
+  background-color: rgba(128, 128, 128, 0.05);
+  color: var(--text-primary);
 }
 
-/* Lógica de clique do dropdown */
 .dropdown-toggle-input:checked + .dropdown-button::after {
-  transform: translateY(-50%) rotate(90deg); /* Gira a seta */
+  transform: translateY(-50%) rotate(90deg);
 }
 
 .dropdown-toggle-input:checked + .dropdown-button + .dropdown-content {
-  max-height: 500px; /* Revela o conteúdo */
+  max-height: 500px;
   transition: max-height 0.5s ease-in;
+}
+
+/* ==================
+   NAVEGAÇÃO DENTRO DO PAINEL (BLOCO CORRETO)
+   ================== */
+.menu-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* * Aplica o estilo base tanto aos links (a) quanto ao botão (button)
+ */
+.menu-nav .nav-item,
+.menu-nav .nav-item-logout {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  padding: 14px 10px;
+  font-size: 1.1rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  
+  /* Reset para o <button> */
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;       
+}
+
+.menu-nav .nav-item:hover, 
+.menu-nav .nav-item-logout:hover {
+  background-color: rgba(128, 128, 128, 0.08);
+}
+
+.menu-nav .nav-item .nav-text,
+.menu-nav .nav-item-logout .nav-text {
+  font-weight: 600;
+}
+
+.menu-nav .nav-item i,
+.menu-nav .nav-item-logout i {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  width: 24px;
+  text-align: center;
+}
+
+/* Estilo do item ativo (apenas para links 'a') */
+.menu-nav .nav-item.active {
+  color: var(--accent-primary);
+  background-color: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+}
+.menu-nav .nav-item.active i {
+  color: var(--accent-primary);
+}
+
+/* Hover de perigo para o botão Sair */
+.menu-nav .nav-item-logout:hover {
+  background-color: color-mix(in srgb, var(--accent-danger) 10%, transparent);
+  color: var(--accent-danger);
+}
+
+.menu-nav .nav-item-logout:hover i {
+  color: var(--accent-danger);
 }
 
 /* ==================
@@ -358,9 +397,9 @@ main {
   text-align: center;
   padding: 40px 20px;
   font-family: 'Poppins', sans-serif;
-  background-color: var(--home-bg-main); /* cor do fundo igual à imagem */
+  background-color: var(--bg-primary);
   color: var(--text-primary);
-  flex-grow: 1; /* Faz o main crescer para empurrar o footer para baixo */
+  flex-grow: 1;
 }
 
 .produtos {
@@ -372,7 +411,7 @@ main {
 }
 
 .card {
-  background: #fff;
+  background: var(--bg-secondary);
   border-radius: 12px;
   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   padding: 15px;
@@ -381,6 +420,7 @@ main {
   flex-direction: column;
   justify-content: space-between;
   transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid var(--border-primary);
 }
 
 .card:hover {
@@ -390,17 +430,17 @@ main {
 
 .card img {
   width: 100%;
-  height: 300px; /* define altura fixa */
-  object-fit: cover; /* corta a imagem proporcionalmente */
+  height: 300px;
+  object-fit: cover;
   border-radius: 8px;
   margin-bottom: 10px;
 }
 
 .card h3 {
   font-size: 1.1rem;
-  color: var(--text-dark);
+  color: var(--text-primary);
   margin-bottom: 3px;
-  min-height: 45px; /* mantém altura uniforme do título */
+  min-height: 45px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -408,28 +448,27 @@ main {
 }
 
 .rating {
-  color: var(--home-rating); /* Cor dourada */
+  color: var(--accent-rating);
   margin-bottom: 8px;
   font-size: 0.9rem;
 }
 
 .preco {
   font-weight: bold;
-  margin-top: 4px;   /* diminui o espaço acima do preço */
+  margin-top: 4px;
   margin-bottom: 20px;
-  color: var(--text-dark);
+  color: var(--text-primary);
 }
 
-.comprar {
-  background-color: var(--home-accent-secondary);
+.comprar, .carrinho {
+  background-color: var(--accent-secondary);
   border: none;
-  color: var(--text-primary);
+  color: var(--text-on-accent);
   padding: 10px 15px;
   border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
-  transition: background-color 0.3s;
-
+  transition: filter 0.2s ease;
   display: flex;           
   align-items: center;     
   justify-content: center; 
@@ -437,47 +476,34 @@ main {
   white-space: nowrap;
 }
 
+.carrinho {
+  margin-top: 10px;
+  /* Você pode querer uma cor diferente para o carrinho, ex: */
+  /* background-color: var(--accent-primary); */
+}
+
 .comprar svg {
   width: 20px;  
   height: 20px;
 }
 
-.carrinho {
-  background-color: var(--home-accent-secondary);
-  border: none;
-  color: var(--text-primary);
-  padding: 10px 15px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: background-color 0.3s;
-  margin-top: 10px;
-
-  display: flex;          
-  align-items: center;     
-  justify-content: center; 
-  gap: 8px;
-}
-
+.comprar:hover,
 .carrinho:hover {
-  background-color: var(--home-accent-hover); 
+  filter: brightness(90%);
 }
 
 .plataforma {
   font-size: 0.9rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin-bottom: 15px;
-}
-
-.comprar:hover {
-  background-color: var(--home-accent-hover);
 }
 
 footer {
   text-align: center; 
-  background-color: var(--home-bg-header); 
+  background-color: var(--bg-secondary);
   padding: 2rem 0; 
   margin-top: auto; 
+  border-top: 1px solid var(--border-primary);
 }
 
 
@@ -491,12 +517,10 @@ footer {
     max-width: 320px;
   }
   
-  /* Esconde a barra de busca no header para dar espaço */
   .search-form {
     display: none;
   }
 
-  /* Ajusta o padding do header em telas menores */
   header {
     padding: 1rem;
   }

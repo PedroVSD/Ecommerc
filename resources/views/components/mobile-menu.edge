@@ -1,0 +1,77 @@
+<input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+<div class="menu-panel">
+  <label for="menu-toggle" class="close-button">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+  </label>
+
+  <nav class="menu-nav">
+    <ul>
+      <li><a href="{{ route('home') }}" class="nav-item {{ request.matchesRoute('home') ? 'active' : '' }}"><i
+            class="fa-solid fa-house"></i> <span class="nav-text">Início</span></a></li>
+      <li><a href="{{ route('users.index') }}"
+          class="nav-item {{ request.url().startsWith('/contas') ? 'active' : '' }}"><i class="fa-solid fa-users"></i>
+          <span class="nav-text">Contas</span></a></li>
+      <li><a href="{{ route('products.index') }}"
+          class="nav-item {{ request.url().startsWith('/products') ? 'active' : '' }}"><i
+            class="fa-solid fa-box-archive"></i> <span class="nav-text">Produtos</span></a></li>
+      <li><a href="#" class="nav-item"><i class="fa-solid fa-tags"></i> <span class="nav-text">Ofertas</span></a></li>
+      <li><a href="#" class="nav-item"><i class="fa-solid fa-calendar-days"></i> <span
+            class="nav-text">Pré-vendas</span></a></li>
+      <li><a href="#" class="nav-item"><i class="fa-solid fa-chart-line"></i> <span class="nav-text">Mais jogados da
+            semana</span></a></li>
+
+      <li class="dropdown-container">
+        <input type="checkbox" id="toggle-categorias" class="dropdown-toggle-input">
+        <label for="toggle-categorias" class="dropdown-button nav-item">
+          <i class="fa-solid fa-list"></i>
+          <span class="nav-text">Categorias</span>
+        </label>
+        <ul class="dropdown-content">
+          <li><a href="#">Ação</a></li>
+          <li><a href="#">Aventura</a></li>
+          <li><a href="#">RPG</a></li>
+          <li><a href="#">Estratégia</a></li>
+          <li><a href="#">Indie</a></li>
+          <li><a href="#">Corrida</a></li>
+          <li><a href="#">Sobrevivência</a></li>
+          <li><a href="#">FPS</a></li>
+        </ul>
+      </li>
+
+
+      <li class="dropdown-container">
+        <input type="checkbox" id="toggle-plataformas" class="dropdown-toggle-input">
+        <label for="toggle-plataformas" class="dropdown-button nav-item">
+          <i class="fa-solid fa-gamepad"></i>
+          <span class="nav-text">Plataformas</span>
+        </label>
+        <ul class="dropdown-content">
+          <li><a href="#">PC</a></li>
+          <li><a href="#">PlayStation 5</a></li>
+          <li><a href="#">Xbox Series X/S</a></li>
+          <li><a href="#">Nintendo Switch</a></li>
+        </ul>
+      </li>
+
+      <li><a href="#" class="nav-item"><i class="fa-solid fa-headset"></i> <span class="nav-text">Suporte</span></a>
+      </li>
+
+      <li>
+        <form action="{{ route('auth.logout') }}" method="POST" style="display: contents;">
+          {{ csrfField() }}
+          <button type="submit" class="nav-item-logout">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span class="nav-text">Sair</span>
+          </button>
+        </form>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+<label for="menu-toggle" class="overlay"></label>
