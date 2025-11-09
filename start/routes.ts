@@ -50,13 +50,12 @@ router.get('/login', [AuthController, 'showLogin']).as('auth.showLogin')
 
 router.post('/login', [AuthController, 'login']).as('auth.login')
 
-router
-  .group(() => {
+router.group(() => {
     // Rotas de Produtos
     router.resource('products', ProductsController).as('products')
     
     // Rotas de Perfil
-    //router.get('/profile', [UsersController, 'profile']).as('users.profile') // (Exemplo de rota)
+    //router.get('/profile', [UsersController, 'profile']).as('users.profile')
 
     // Rota de Logout
     router.post('/logout', [AuthController, 'logout']).as('auth.logout')
