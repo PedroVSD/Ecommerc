@@ -17,6 +17,9 @@ export default class User extends BaseModel {
   @column.date()
   declare birthDate: DateTime | null
 
+  @column()
+  declare is_admin: boolean
+
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
 

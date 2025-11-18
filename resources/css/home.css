@@ -506,6 +506,108 @@ footer {
   border-top: 1px solid var(--border-primary);
 }
 
+/* botao usuario */
+
+/* --- Container do Menu de Usuário --- */
+.user-menu-container {
+  position: relative; /* Importante para o menu absoluto funcionar */
+  display: flex;
+  align-items: center;
+}
+
+/* O Checkbox deve sumir */
+#user-dropdown-toggle {
+  display: none;
+}
+
+/* Estilo do Ícone */
+.user-icon-btn {
+  cursor: pointer;
+  color: #e0e0e0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.2s;
+}
+
+.user-icon-btn svg {
+  width: 45px;  /* <-- Mude este valor para aumentar/diminuir */
+  height: 45px; /* <-- Mude este valor para aumentar/diminuir */
+}
+
+.user-icon-btn:hover {
+  color: #3b82f6; /* Azul destaque */
+}
+
+/* --- O Menu Dropdown (A Caixa) --- */
+.user-dropdown-menu {
+  display: none; /* Escondido por padrão */
+  position: absolute;
+  top: 120%; /* Logo abaixo do ícone */
+  right: 0;  /* Alinhado à direita */
+  width: 220px;
+  background-color: #1e1e1e; /* Fundo escuro igual aos cards */
+  border: 1px solid #333;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  padding: 8px 0;
+  z-index: 100;
+}
+
+/* A Mágica: Quando checkbox marcado, mostra o menu */
+#user-dropdown-toggle:checked ~ .user-dropdown-menu {
+  display: block;
+}
+
+/* --- Itens do Menu --- */
+.dropdown-header {
+  padding: 8px 16px;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+
+.dropdown-header small {
+  color: #aaa;
+  font-size: 0.8rem;
+}
+
+.user-dropdown-menu hr {
+  border: none;
+  border-top: 1px solid #333;
+  margin: 8px 0;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background 0.2s, color 0.2s;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit; /* Para o botão herdar a fonte */
+}
+
+.dropdown-item:hover {
+  background-color: #2a2a2a;
+  color: #fff;
+}
+
+.logout-item {
+  color: #ff5555; /* Vermelho para logout */
+}
+
+.logout-item:hover {
+  background-color: #361414;
+  color: #ff8888;
+}
 
 /* ==================
    AJUSTES RESPONSIVOS

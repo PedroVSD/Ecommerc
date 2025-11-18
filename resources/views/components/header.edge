@@ -32,12 +32,52 @@
 
   <div class="header-right">
     @if(auth.isAuthenticated)
-    <form action="{{ route('auth.logout') }}" method="POST" class="form-logout">
-      {{ csrfField() }}
-      <button class="login-link form-btn-logout">Vai fazendo logout</button>
-    </form>
+      <div class="user-menu-container">
+        
+        <input type="checkbox" id="user-dropdown-toggle" class="dropdown-toggle-input">
+
+        <label for="user-dropdown-toggle" class="user-icon-btn" title="Menu do Usuário">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-user-round-icon lucide-circle-user-round">
+            <path d="M18 20a6 6 0 0 0-12 0"/>
+            <circle cx="12" cy="10" r="4"/>
+            <circle cx="12" cy="12" r="10"/>
+          </svg>
+          </label>
+
+        <div class="user-dropdown-menu">
+          <div class="dropdown-header">
+            <strong>{{ auth.user.name }}</strong>
+            <small>{{ auth.user.email }}</small>
+          </div>
+          
+          <hr>
+
+          <a href="{{ route('users.edit', { id: auth.user.id }) }}" class="dropdown-item">
+            <i class="fa-solid fa-user-pen"></i> Editar Perfil
+          </a>
+          <a href="#" class="dropdown-item">
+            <i class="fa-solid fa-layer-group"></i> Biblioteca
+          </a>
+          <a href="#" class="dropdown-item">
+            <i class="fa-solid fa-trophy"></i> Conquistas
+          </a>
+           <a href="#" class="dropdown-item">
+            <i class="fa-solid fa-clock-rotate-left"></i> Histórico
+          </a>
+
+          <hr>
+
+          <form action="{{ route('auth.logout') }}" method="POST">
+             {{ csrfField() }}
+             <button type="submit" class="dropdown-item logout-item">
+               <i class="fa-solid fa-right-from-bracket"></i> Sair
+             </button>
+          </form>
+        </div>
+      </div>
+
     @else
-    <a href="{{ route('auth.showLogin') }}" class="login-link">Vai fazendo login</a>
+      <a href="{{ route('auth.showLogin') }}" class="login-link">Vai fazendo login</a>
     @end
   </div>
 

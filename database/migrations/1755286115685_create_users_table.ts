@@ -11,6 +11,8 @@ export default class extends BaseSchema {
       table.string('password').notNullable()
       table.date('birth_date').nullable()
 
+      table.boolean('is_admin').defaultTo(false)
+
       table.timestamp('created_at').notNullable()
       table.timestamp('updated_at').nullable()
     })
