@@ -30,8 +30,18 @@ export default class UsersController {
     return view.render('pages/Users/list', { users })
   }
 
-  async update({ request, response, params, session }: HttpContext) {
+  async update({ request, response, params, session, auth }: HttpContext) {
     const user = await User.findOrFail(params.id)
+
+    const currentUser = auth.user!
+
+    // 3. BLOQUEIO DE SEGURANÇA (A parte que faltava)
+    // Se o usuário logado NÃO for o dono da conta E NÃO for Admin...
+    if (currentUser.id !== user.id && !currentUser.is_admin) {
+      session.flash('error', 'Você não tem permissão para editar este perfil.')
+      return response.redirect().back() // Ou para a home
+    }
+
     const data = request.only(['name', 'email', 'birth_date'])
 
     if (!data.birth_date) {
@@ -47,16 +57,30 @@ export default class UsersController {
     
     try {
       await user.save()
-      session.flash('success', 'User updated successfully')
-      return response.redirect().toRoute('users.index')
+      session.flash('success', 'Usuário atualizado com sucesso')
+
+      if (auth.user?.is_admin && auth.user.id !== user.id) {
+         return response.redirect().toRoute('users.index')
+      }
+
+      return response.redirect().toRoute('home')
+
     } catch (error) {
       session.flash('error', 'Failed to update user')
       return response.redirect().back()
     }
   }
 
-  async edit({ params, view }: HttpContext) {
+  async edit({ params, view, auth, session, response }: HttpContext) {
     const user = await User.findOrFail(params.id)
+
+    const currentUser = auth.user!
+
+    // Mesma validação: Só mostra o formulário se for dono ou admin
+    if (currentUser.id !== user.id && !currentUser.is_admin) {
+        session.flash('error', 'Você não tem permissão para ver este perfil.')
+        return response.redirect().toRoute('home')
+    }
     return view.render('pages/Users/edit', { user })
   }
 

@@ -2,68 +2,73 @@
 |--------------------------------------------------------------------------
 | Routes file
 |--------------------------------------------------------------------------
-|
-| The routes file is used for defining the HTTP routes.
-|
 */
 
 import router from '@adonisjs/core/services/router'
 import { middleware } from '#start/kernel'
 
+// Imports (Lazy Loading)
+const UsersController = () => import('#controllers/Users_controller')
+const ProductsController = () => import('#controllers/products_controller')
+const AuthController = () => import('#controllers/auth_controller')
+const SearchController = () => import('#controllers/search_controller')
+
+// ==========================================
+// 1. ROTAS PÚBLICAS (Qualquer um acessa)
+// ==========================================
+
+// Home
 router.get('/', async ({ view, auth }) => {
-  // Esta é a linha mágica que faltava.
-  // Ela verifica a sessão e carrega o usuário logado (se houver).
-  await auth.check() 
-  
-  // Agora o objeto 'auth' está populado e será enviado para a view.
-  return view.render('pages/home') 
+  await auth.check()
+  return view.render('pages/home')
 }).as('home')
 
-//router.on('/login').render('pages/Users/login').as('login.show')
+// Busca
+router.get('/search', [SearchController, 'handle']).as('search.handle')
 
-router.get('/search', '#controllers/search_controller.handle').as('search.handle')
-
-//router.on('/criar-conta').render('pages/criarconta')
-
-//Rotas usuários
-const UsersController = () => import('#controllers/Users_controller')
+// Login e Cadastro
+router.get('/login', [AuthController, 'showLogin']).as('auth.showLogin')
+router.post('/login', [AuthController, 'login']).as('auth.login')
 router.get('/criar-conta', [UsersController, 'create']).as('users.create')
-
 router.post('/cadastro', [UsersController, 'store']).as('users.store')
 
 
+// ==========================================
+// 2. ROTAS DE USUÁRIO COMUM (Precisa estar logado)
+// ==========================================
 router.group(() => {
-    //router.get('/contas', [UsersController, 'index']).as('users.index')
-    router.get('/user/:id/edit', [UsersController, 'edit']).as('users.edit')
-})
-router.post('/user/:id', [UsersController, 'update']).as('users.update')
-router.delete('/user/:id', [UsersController, 'destroy']).as('users.destroy')
+  
+  // Logout
+  router.post('/logout', [AuthController, 'logout']).as('auth.logout')
 
-//Rotas produtos
-const ProductsController = () => import('#controllers/products_controller')
-//router.resource('products', ProductsController).as('products')
+  // Editar o PRÓPRIO perfil
+  // (O usuário comum acessa isso, mas o Admin também pode acessar)
+  router.get('/user/:id/edit', [UsersController, 'edit']).as('users.edit')
+  router.post('/user/:id', [UsersController, 'update']).as('users.update')
 
-//Rotas autenticação
-const AuthController = () => import('#controllers/auth_controller')
+}).use(middleware.auth())
 
-router.get('/login', [AuthController, 'showLogin']).as('auth.showLogin')
 
-router.post('/login', [AuthController, 'login']).as('auth.login')
-
+// ==========================================
+// 3. ROTAS DE ADMINISTRADOR (Acesso Restrito)
+// ==========================================
+// Aqui está o que você pediu: Só admin entra aqui.
 router.group(() => {
-    // Rotas de Produtos
-    router.resource('products', ProductsController).as('products')
-    
-    // Rotas de Perfil
-    //router.get('/profile', [UsersController, 'profile']).as('users.profile')
 
-    // Rota de Logout
-    router.post('/logout', [AuthController, 'logout']).as('auth.logout')
-    
-    // Rota para listar contas
-    router.get('/contas', [UsersController, 'index']).as('users.index')
-  })
-  .use(middleware.auth())
+  // --- GESTÃO DE PRODUTOS ---
+  // Como você pediu: Acesso total (lista, criar, editar) SÓ para admin.
+  router.resource('products', ProductsController).as('products')
+  
+  // Rota extra para update (caso seu HTML use POST)
+  router.post('/products/:id', [ProductsController, 'update']).as('products.update.post')
 
-// Rota temporária para contornar problema do method override
-router.post('/products/:id', [ProductsController, 'update'])
+
+  // --- GESTÃO DE CONTAS ---
+  // Visualizar todas as contas
+  router.get('/contas', [UsersController, 'index']).as('users.index')
+  
+  // Deletar usuários
+  router.delete('/user/:id', [UsersController, 'destroy']).as('users.destroy')
+
+}).use([middleware.auth(), middleware.admin()]) 
+// ^^^ AQUI A MÁGICA: Verifica Login E Verifica se é Admin
