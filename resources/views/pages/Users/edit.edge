@@ -59,7 +59,34 @@
           <button title="Atualizar Usuário" type="submit" class="btn btn-primary">Atualizar Usuário</button>
         </div>
       </form>
-    </div>
+
+      <hr style="margin: 3rem 0; border: 0; border-top: 1px solid var(--border-primary);">
+
+      <div class="danger-zone" style="border: 1px solid var(--accent-danger); padding: 20px; border-radius: 12px; background-color: color-mix(in srgb, var(--accent-danger) 5%, transparent);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          
+          <div>
+            <h3 style="color: var(--accent-danger); font-size: 1.2rem; margin-bottom: 5px;">
+              <i class="fa-solid fa-triangle-exclamation"></i> Excluir Conta
+            </h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">
+              Esta ação é permanente e não pode ser desfeita.
+            </p>
+          </div>
+
+          <form action="{{ route('users.destroy', { id: user.id }) }}" method="POST"
+                onsubmit="return confirm('TEM CERTEZA ABSOLUTA? Essa ação apagará a conta permanentemente e não pode ser desfeita.');">
+            
+            {{ csrfField() }}
+
+            <button type="submit" class="btn" style="background-color: var(--accent-danger); color: white; border: none;">
+              Excluir Conta Definitivamente
+            </button>
+          </form>
+
+        </div>
+      </div>
+      </div>
   </main>
 
 </body>

@@ -45,6 +45,8 @@ router.group(() => {
   // (O usuário comum acessa isso, mas o Admin também pode acessar)
   router.get('/user/:id/edit', [UsersController, 'edit']).as('users.edit')
   router.post('/user/:id', [UsersController, 'update']).as('users.update')
+  // Deletar usuários
+  router.post('/user/:id/delete', [UsersController, 'destroy']).as('users.destroy')
 
 }).use(middleware.auth())
 
@@ -67,8 +69,6 @@ router.group(() => {
   // Visualizar todas as contas
   router.get('/contas', [UsersController, 'index']).as('users.index')
   
-  // Deletar usuários
-  router.delete('/user/:id', [UsersController, 'destroy']).as('users.destroy')
 
 }).use([middleware.auth(), middleware.admin()]) 
 // ^^^ AQUI A MÁGICA: Verifica Login E Verifica se é Admin
