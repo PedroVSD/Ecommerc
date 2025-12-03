@@ -15,10 +15,16 @@ export default class Product extends BaseModel {
   declare description: string | null
 
   @column()
-  declare platform: string
-
-  @column()
   declare image: string | null
+
+  @column({
+    // Quando salvar no banco: Converte o Array ['PC', 'PS5'] para String '["PC","PS5"]'
+    prepare: (value: string[]) => JSON.stringify(value),
+    
+    // Quando ler do banco: Converte a String '["PC","PS5"]' de volta para Array
+    consume: (value: string) => JSON.parse(value || '[]'),
+  })
+  declare platform: string[]
 
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime

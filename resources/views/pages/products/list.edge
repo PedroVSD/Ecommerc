@@ -51,19 +51,15 @@
                         <tr>
                             <td>
                                 <div class="user-info">
-                                    {{-- 
-                                        Lógica da Imagem:
-                                        Se 'product.image' existir -> Mostra '/uploads/NOME_DA_IMAGEM'
-                                        Se não existir -> Mostra '/images/default-game.png' (crie essa imagem na pasta public/images)
-                                    --}}
+                                    {{-- Display uploaded image or default if none exists --}}
                                     <img src="{{ product.image ? '/uploads/' + product.image : '/images/default-game.png' }}" 
-                                        alt="{{ product.name }}"
-                                        class="avatar-sm product-cover"
-                                        style="object-fit: cover;"> <span>{{ product.name }}</span>
+                                         alt="{{ product.name }}" 
+                                         class="avatar-sm product-cover"
+                                         style="object-fit: cover;">
+                                    <span>{{ product.name }}</span>
                                 </div>
                             </td>
                             <td>
-                                {{-- Adicionei umas classes de tag aqui para as outras plataformas --}}
                                 @if(product.platform === 'Playstation 5')
                                 <span class="platform-tag ps-tag">{{ product.platform }}</span>
                                 @elseif(product.platform === 'PC')
@@ -79,24 +75,17 @@
                             <td>{{ product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }}</td>
                             <td>
                                 <div class="action-buttons">
-                                    {{-- Botão de Ver Detalhes --}}
-                                    <a href="{{ route('products.show', { id: product.id }) }}"
-                                        class="btn-action btn-view-sm" title="Vai vendo os detalhes do produto">
+                                    <a href="{{ route('products.show', { id: product.id }) }}" class="btn-action btn-view-sm" title="Vai vendo os detalhes do produto">
                                         <i class="fa-solid fa-eye"></i>
                                     </a>
 
-                                    {{-- Botão de Editar --}}
-                                    <a href="{{ route('products.edit', { id: product.id }) }}"
-                                        class="btn-action btn-edit-sm" title="Vai editando o produto">
+                                    <a href="{{ route('products.edit', { id: product.id }) }}" class="btn-action btn-edit-sm" title="Vai editando o produto">
                                         <i class="fa-solid fa-pencil"></i>
                                     </a>
 
-                                    {{-- Botão de Excluir --}}
-                                    <form method="POST"
-                                        action="{{ route('products.destroy', { id: product.id }) }}?_method=DELETE">
+                                    <form method="POST" action="{{ route('products.destroy', { id: product.id }) }}?_method=DELETE">
                                         {{ csrfField() }}
-                                        <button type="submit" class="btn-action btn-delete-sm"
-                                            title="Vai excluindo o produto">
+                                        <button type="submit" class="btn-action btn-delete-sm" title="Vai excluindo o produto">
                                             <i class="fa-solid fa-trash"></i>
                                         </button>
                                     </form>

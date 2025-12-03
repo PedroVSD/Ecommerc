@@ -45,21 +45,36 @@ product.price : '' }}" placeholder="Ex: 299.90" required>
                     </div>
 
                     <div class="form-group">
-                        <label for="platform">Plataforma</label>
-                        <select id="platform" name="platform" required>
+                        <label style="margin-bottom: 10px; display: block;">Plataformas Compatíveis</label>
+                        
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                            
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; background: var(--bg-primary); padding: 10px; border-radius: 8px; border: 1px solid var(--border-primary);">
+                                <input type="checkbox" name="platform[]" value="PC" 
+                                {{ product && product.platform && product.platform.includes('PC') ? 'checked' : '' }}>
+                                <span>PC</span>
+                            </label>
 
-                            <option value="" disabled {{ !product ? 'selected' : '' }}>Selecione a plataforma</option>
-                            <option value="PC" {{ product && product.platform==='PC' ? 'selected' : '' }}>PC</option>
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; background: var(--bg-primary); padding: 10px; border-radius: 8px; border: 1px solid var(--border-primary);">
+                                <input type="checkbox" name="platform[]" value="Playstation 5" 
+                                {{ product && product.platform && product.platform.includes('Playstation 5') ? 'checked' : '' }}>
+                                <span>Playstation 5</span>
+                            </label>
 
-                            <option value="Playstation 5" {{ product && product.platform==='Playstation 5' ? 'selected'
-                                : '' }}>Playstation 5</option>
-                            <option value="Xbox Series X/S" {{ product && product.platform==='Xbox Series X/S'
-                                ? 'selected' : '' }}>Xbox Series X/S</option>
-                            <option value="Nintendo Switch" {{ product && product.platform==='Nintendo Switch'
-                                ? 'selected' : '' }}>Nintendo Switch</option>
-                        </select>
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; background: var(--bg-primary); padding: 10px; border-radius: 8px; border: 1px solid var(--border-primary);">
+                                <input type="checkbox" name="platform[]" value="Xbox Series X/S" 
+                                {{ product && product.platform && product.platform.includes('Xbox Series X/S') ? 'checked' : '' }}>
+                                <span>Xbox Series X/S</span>
+                            </label>
+
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; background: var(--bg-primary); padding: 10px; border-radius: 8px; border: 1px solid var(--border-primary);">
+                                <input type="checkbox" name="platform[]" value="Nintendo Switch" 
+                                {{ product && product.platform && product.platform.includes('Nintendo Switch') ? 'checked' : '' }}>
+                                <span>Nintendo Switch</span>
+                            </label>
+
+                        </div>
                     </div>
-
                     <div class="form-group span-2">
                         <label for="image">Capa do Jogo</label>
                         <input type="file" id="image" name="image" accept="image/*" 
