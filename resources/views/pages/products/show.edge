@@ -31,21 +31,45 @@
             </header>
 
             <div class="form-wrapper">
-                <div class="details-grid">
-                    <div class="detail-item">
-                        <span>Preço</span>
-                        <strong>{{ product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }}</strong>
+    
+                <div style="display: flex; gap: 2rem; flex-wrap: wrap; align-items: start;">
+                    
+                    <div style="flex: 0 0 300px; max-width: 100%;">
+                        <img src="{{ product.image ? '/uploads/' + product.image : '/images/default-game.png' }}" 
+                            alt="{{ product.name }}" 
+                            style="width: 100%; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); aspect-ratio: 3/4; object-fit: cover;">
                     </div>
-                    <div class="detail-item">
-                        <span>Plataforma</span>
-                        <strong>{{ product.platform }}</strong>
+
+                    <div style="flex: 1; min-width: 250px;">
+                        
+                        <div class="details-grid" style="margin-bottom: 2rem;">
+                            <div class="detail-item">
+                                <span>Preço</span>
+                                <strong style="color: var(--accent-success); font-size: 1.5rem;">
+                                    {{ product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }}
+                                </strong>
+                            </div>
+                            <div class="detail-item">
+                                <span>Plataforma</span>
+                                <strong style="background: var(--bg-primary); padding: 5px 15px; border-radius: 20px; border: 1px solid var(--border-primary);">
+                                    {{ product.platform }}
+                                </strong>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <span>Cadastrado em</span>
+                                <strong>{{ product.createdAt.toFormat('dd/MM/yyyy') }}</strong>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-description">
+                            <h3 style="border-bottom: 1px solid var(--border-primary); padding-bottom: 10px; margin-bottom: 15px;">Descrição</h3>
+                            <p style="white-space: pre-wrap;">{{ product.description || 'Este produto não possui uma descrição.' }}</p>
+                        </div>
+
                     </div>
                 </div>
-                
-                <div class="detail-description">
-                    <h3>Descrição</h3>
-                    <p>{{ product.description || 'Este produto não possui uma descrição.' }}</p>
-                </div>
+
             </div>
         </div>
     </main>

@@ -51,12 +51,15 @@
                         <tr>
                             <td>
                                 <div class="user-info">
-                                    {{-- Imagem de placeholder por enquanto --}}
-                                    <img src="https://via.placeholder.com/50x65" alt="Capa do Jogo"
-                                        class="avatar-sm product-cover">
-
-                                    {{-- 3. As propriedades DEVEM ser "name", "platform", "price" (tudo minúsculo) --}}
-                                    <span>{{ product.name }}</span>
+                                    {{-- 
+                                        Lógica da Imagem:
+                                        Se 'product.image' existir -> Mostra '/uploads/NOME_DA_IMAGEM'
+                                        Se não existir -> Mostra '/images/default-game.png' (crie essa imagem na pasta public/images)
+                                    --}}
+                                    <img src="{{ product.image ? '/uploads/' + product.image : '/images/default-game.png' }}" 
+                                        alt="{{ product.name }}"
+                                        class="avatar-sm product-cover"
+                                        style="object-fit: cover;"> <span>{{ product.name }}</span>
                                 </div>
                             </td>
                             <td>

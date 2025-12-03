@@ -11,6 +11,7 @@ export default class extends BaseSchema {
       table.decimal('price', 8, 2).notNullable()
       table.text('description').nullable()
       table.text('platform').notNullable()
+      table.string('image').nullable()
 
       table.timestamp('created_at')
       table.timestamp('updated_at')
@@ -18,6 +19,8 @@ export default class extends BaseSchema {
   }
 
   async down() {
-    this.schema.dropTable(this.tableName)
+    this.schema.alterTable(this.tableName, (table) => {
+      table.dropColumn('image')
+    })
   }
 }

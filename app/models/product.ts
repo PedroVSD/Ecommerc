@@ -17,6 +17,9 @@ export default class Product extends BaseModel {
   @column()
   declare platform: string
 
+  @column()
+  declare image: string | null
+
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
 
