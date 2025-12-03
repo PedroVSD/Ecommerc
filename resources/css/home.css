@@ -670,44 +670,67 @@ footer {
 }
 
 /* --- 1. HERO SECTION --- */
-.hero-slider {
+.hero-container {
   position: relative;
-  height: 500px;
-  display: flex;
-  align-items: center;
-  padding: 0 5%;
+  height: 550px;
+  width: 100%;
   overflow: hidden;
-  margin-bottom: 2rem;
+  margin-bottom: 3rem;
   border-bottom: 1px solid var(--border-primary);
+  background-color: #000; /* Fundo preto para evitar flashes brancos */
+}
+
+.hero-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0; /* Escondido por padrão */
+  visibility: hidden;
+  transition: opacity 0.8s ease-in-out, visibility 0.8s;
+  display: flex;
+  align-items: center; /* Centraliza verticalmente o conteúdo */
+  padding: 0 5%;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.hero-slide.active .hero-image {
+  transform: scale(1.05); /* Zoom sutil */
+  transition: transform 6s ease-out; /* Duração longa para suavidade */
 }
 
 .hero-image {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
   background-size: cover;
-  background-position: center;
-  z-index: 1;
-  transition: transform 0.2s ease-out;
-  will-change: transform;
+  background-position: center top;
+  z-index: -1; /* Fica atrás do overlay e conteúdo */
+  transform: scale(1);
 }
 
 .hero-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, var(--bg-primary) 0%, rgba(0,0,0,0.6) 60%, transparent 100%);
-  z-index: 2;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, var(--bg-primary) 10%, rgba(0,0,0,0.4) 100%);
+  z-index: 0;
 }
 
 .hero-content {
   position: relative;
-  z-index: 3;
+  z-index: 10;
   max-width: 600px;
+  /* Animação de entrada do texto */
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.8s ease-out 0.3s; /* Delay de 0.3s para aparecer depois da imagem */
 }
 
 .badge-new {
@@ -765,6 +788,71 @@ footer {
 
 .hero-slider:hover .hero-image {
   transform: scale(1.05);
+}
+
+.hero-slide.active .hero-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Títulos e Botões (Reutilizando estilos anteriores, garantindo a cor) */
+.hero-content h1 { font-size: 3.5rem; line-height: 1.1; margin: 1rem 0; color: var(--text-primary); }
+.hero-content p { font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 2rem; }
+.badge-new { background: var(--accent-rating); color: white; padding: 5px 10px; border-radius: 4px; font-weight: bold; }
+.hero-buttons { display: flex; gap: 1rem; }
+.btn-hero-primary { background: var(--accent-primary); color: white; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: bold; transition: transform 0.2s; }
+.btn-hero-secondary { background: rgba(255,255,255,0.1); color: var(--text-primary); padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: bold; backdrop-filter: blur(5px); border: 1px solid var(--border-primary); }
+.btn-hero-primary:hover, .btn-hero-secondary:hover { transform: translateY(-3px); }
+
+/* --- CONTROLES DO SLIDE --- */
+.hero-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0,0,0,0.3);
+  color: white;
+  border: none;
+  font-size: 2rem;
+  padding: 1rem;
+  cursor: pointer;
+  z-index: 20;
+  transition: background 0.3s;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-nav:hover { background-color: var(--accent-primary); }
+.prev { left: 20px; }
+.next { right: 20px; }
+
+.hero-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 20;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background-color: rgba(255,255,255,0.5);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.dot.active { background-color: var(--accent-primary); transform: scale(1.2); }
+
+@media (max-width: 768px) {
+  .hero-nav { display: none; } /* Esconde setas no mobile */
+  .hero-content h1 { font-size: 2.5rem; }
 }
 
 /* --- 2. GRID DE GÊNEROS --- */

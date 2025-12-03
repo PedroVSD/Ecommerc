@@ -9,13 +9,32 @@ export default class HomeController {
     
     // 1. Dados do Slide Principal (Hero)
     // No futuro, isso virá do banco (ex: Product.query().where('is_featured', true)...)
-    const destaque = {
-      title: 'God of War: Ragnarök',
-      description: 'O Fimbulwinter já começou. Junte-se a Kratos e Atreus em uma jornada mítica por respostas antes que o Ragnarök chegue.',
-      price: '299,90',
-      image: 'godofwar_hero.webp', // Certifique-se de ter essa imagem em public/images/capajogos/
-      link: '#'
-    }
+    const destaques = [
+      {
+        id: 1,
+        title: 'God of War: Ragnarök',
+        description: 'O Fimbulwinter já começou. Junte-se a Kratos e Atreus em uma jornada mítica.',
+        price: '299,90',
+        image: 'godofwar_hero.webp', // Sua imagem de fundo
+        link: '#'
+      },
+      {
+        id: 2,
+        title: 'Red dead redemption 2',
+        description: 'Retorne como V, um mercenário cibernético, e embarque em uma missão de espionagem e intriga.',
+        price: '159,90',
+        image: 'reddead2.jpg', // Usando uma que você já tem para testar
+        link: '#'
+      },
+      {
+        id: 3,
+        title: 'Battlefiled 6',
+        description: 'Sinta o jogo. A experiência mais realista de futebol com as maiores estrelas do mundo.',
+        price: '349,90',
+        image: 'battlefield6.png', // Usando uma que você já tem para testar
+        link: '#'
+      }
+    ]
 
     // 2. Dados das Ofertas
     const ofertas = [
@@ -66,6 +85,6 @@ export default class HomeController {
     ]
 
     // Envia tudo para a View 'home'
-    return view.render('pages/home', { destaque, ofertas, maisVendidos })
+    return view.render('pages/home', { destaques, ofertas, maisVendidos })
   }
 }
