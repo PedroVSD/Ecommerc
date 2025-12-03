@@ -3,7 +3,9 @@ import { platform } from 'os'
 import { title } from 'process'
 
 export default class HomeController {
-    public async index({ view, request, response }: HttpContext) {
+    public async index({ view, request, response, auth }: HttpContext) {
+
+      await auth.check()
     
     // 1. Dados do Slide Principal (Hero)
     // No futuro, isso virá do banco (ex: Product.query().where('is_featured', true)...)
