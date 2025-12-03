@@ -627,3 +627,341 @@ footer {
     padding: 1rem;
   }
 }
+
+/* home.css */
+
+/* --- Container Principal --- */
+.home-container {
+  width: 100%;
+  max-width: 100%;
+  padding-bottom: 4rem;
+}
+
+.section-container {
+  max-width: 1200px;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+}
+
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.ver-todos {
+  color: var(--accent-primary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* --- 1. HERO SECTION --- */
+.hero-slider {
+  position: relative;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  padding: 0 5%;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.hero-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--bg-primary) 0%, rgba(0,0,0,0.6) 60%, transparent 100%);
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 600px;
+}
+
+.badge-new {
+  background: var(--accent-rating);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  line-height: 1.1;
+  margin: 1rem 0;
+  color: var(--text-primary);
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-hero-primary {
+  background: var(--accent-primary);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform 0.2s;
+}
+
+.btn-hero-secondary {
+  background: rgba(255,255,255,0.1);
+  color: var(--text-primary);
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  backdrop-filter: blur(5px);
+  border: 1px solid var(--border-primary);
+}
+
+.btn-hero-primary:hover, .btn-hero-secondary:hover {
+  transform: translateY(-3px);
+}
+
+/* --- 2. GRID DE GÊNEROS --- */
+.genre-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.genre-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: 600;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.genre-card i {
+  font-size: 2rem;
+  color: var(--accent-primary);
+}
+
+.genre-card:hover {
+  background: var(--accent-primary);
+  color: white;
+  transform: translateY(-5px);
+}
+
+.genre-card:hover i {
+  color: white;
+}
+
+/* --- 3. SCROLL E GRID DE PRODUTOS --- */
+.products-scroll {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 1.5rem;
+  scroll-snap-type: x mandatory;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+/* --- ESTILOS DO CARD (Refatorado) --- */
+.card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  min-width: 260px; /* Para o scroll funcionar */
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.card-image-wrapper {
+  position: relative;
+  height: 200px; /* Altura fixa para alinhar */
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.discount-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--accent-secondary);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.card-content {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-primary);
+}
+
+.price-row {
+  margin-top: auto; /* Empurra preço para baixo */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.preco {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--accent-success);
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.comprar {
+  flex: 1;
+  background: var(--accent-primary);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  transition: filter 0.2s;
+}
+
+.carrinho-btn {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  color: var(--text-primary);
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.comprar:hover { filter: brightness(0.9); }
+.carrinho-btn:hover { background: var(--border-primary); }
+
+/* --- 4. BANNER --- */
+.promo-banner {
+  background: linear-gradient(45deg, #107c10, #25cf25);
+  padding: 4rem 1.5rem;
+  text-align: center;
+  color: white;
+  margin: 3rem 0;
+  border-radius: 0;
+}
+
+.banner-content h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+.btn-banner {
+  background: white;
+  color: #107c10;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin-top: 1.5rem;
+  transition: transform 0.2s;
+}
+.btn-banner:hover { transform: scale(1.05); }
+
+/* --- Mobile --- */
+@media (max-width: 768px) {
+  .hero-content h1 { font-size: 2.5rem; }
+  .hero-slider { height: 400px; padding: 0 20px; }
+  .products-scroll { gap: 1rem; }
+  .card { min-width: 200px; }
+}
+
+.admin-layout .hamburger-button {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+}
+
+.admin-layout .theme-toggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+}

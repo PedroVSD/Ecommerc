@@ -176,16 +176,15 @@ body {
     background: none;
     border: none;
     cursor: pointer;
-    padding: 10px;
     border-radius: 8px;
     z-index: 1100;
     color: var(--text-primary);
     transition: background-color 0.2s ease;
-    
-    /* Posicionamento para páginas sem header */
-    position: absolute;
-    top: 1rem;
-    left: 1rem;
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .hamburger-button:hover {
@@ -383,10 +382,7 @@ body {
 
 /* --- Botão de Tema --- */
 .theme-toggle {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    z-index: 1100; /* Abaixo do menu móvel, mas acima do conteúdo */
+    z-index: 1100;
     background-color: var(--bg-secondary);
     border: 1px solid var(--border-primary);
     color: var(--text-primary);
@@ -894,3 +890,4 @@ body {
     .action-buttons { gap: 0.3rem; }
     .btn-action { width: 30px; height: 30px; font-size: 0.8rem; }
 }
+

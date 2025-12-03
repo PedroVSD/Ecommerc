@@ -3,165 +3,112 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vai jogando games</title>
-
+  <title>Vai Jogando Games</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  @vite(['resources/js/tema.js', 'resources/css/home.css'])
-
+  
+  @vite(['resources/js/tema.js', 'resources/css/admin.css', 'resources/css/home.css'])
 </head>
 <body>
 
 @!component('components/header')
-
 @!component('components/mobile-menu')
 
-  <main>
-    @if(auth.isAuthenticated)
-      <h1>Bem-vindo, {{ auth.user.name }}!</h1>
-    @else
-      <h1>Bem-vindo a melhor loja de jogos online!</h1>
-    @end
-
-    <h2>Temos os melhores preços e ofertas.<br>Vai comprando!</h2>
-
-    <section class="produtos">
-      <article class="card">
-        <img src="{{ asset('images/capajogos/gta5.png') }}" alt="GTA V">
-        <h3>Grand Theft Auto V</h3>
-        <p class="plataforma">PS5, Xbox Series S/X, PC</p>
-        <div class="rating">
-          <i class="fas fa-star"></i>
-          <i class="fas fa-star"></i>
-          <i class="fas fa-star"></i>
-          <i class="fas fa-star"></i>
-          <i class="fas fa-star"></i> 
-        </div>
-        <p class="preco">R$ 149,90</p>
-        <button class="comprar">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-dollar-sign-icon lucide-circle-dollar-sign">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/>
-            <path d="M12 18V6"/>
-          </svg>
-          
-          <span>COMPRAR AGORA</span>
-
-        </button>
-
-        <button class="carrinho">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart-icon lucide-shopping-cart">
-            <circle cx="8" cy="21" r="1"/>
-            <circle cx="19" cy="21" r="1"/>
-            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
-          </svg>
+<main class="home-container">
   
-          <span>CARRINHO</span>
-        </button>
-      </article>
+  @!component('components/hero')
 
-      <article class="card">
-        <img src="{{ asset('images/capajogos/fifa26.jpeg') }}" alt="FIFA 26">
-        <h3>EA SPORTS FC 26</h3>
-        <p class="plataforma">PS5, Xbox Series S/X, PC, Nintendo Switch</p>
-        <div class="rating">
-          <i class="fas fa-star"></i>
-          <i class="fas fa-star"></i>
-          <i class="fas fa-star"></i>
-          <i class="fas fa-star"></i>
-          <i class="far fa-star"></i> 
-        </div>
-        <p class="preco">R$ 350,00</p>
-        <button class="comprar">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-dollar-sign-icon lucide-circle-dollar-sign">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/>
-            <path d="M12 18V6"/>
-          </svg>
-          
-          <span>COMPRAR AGORA</span>
-
-        </button>
-
-        <button class="carrinho">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart-icon lucide-shopping-cart">
-            <circle cx="8" cy="21" r="1"/>
-            <circle cx="19" cy="21" r="1"/>
-            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
-          </svg>
-  
-          <span>CARRINHO</span>
-        </button>
-      </article>
-
-      <article class="card">
-        <img src="{{ asset('images/capajogos/cyberpunk2077.png') }}" alt="Cyberpunk 2077">
-        <h3>Cyberpunk 2077</h3>
-        <p class="plataforma">PS5, Xbox Series S/X, PC, Nintendo Switch</p>
-        <div class="rating">
-          <i class="fas fa-star"></i>
-          <i class="fas fa-star"></i>
-          <i class="fas fa-star"></i>
-          <i class="fas fa-star"></i>
-          <i class="far fa-star"></i> 
-        </div>
-        <p class="preco">R$ 119,90</p>
-        <button class="comprar">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-dollar-sign-icon lucide-circle-dollar-sign">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/>
-            <path d="M12 18V6"/>
-          </svg>
-          
-          <span>COMPRAR AGORA</span>
-
-        </button>
-
-        <button class="carrinho">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart-icon lucide-shopping-cart">
-            <circle cx="8" cy="21" r="1"/>
-            <circle cx="19" cy="21" r="1"/>
-            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
-          </svg>
-  
-          <span>CARRINHO</span>
-        </button>
-      </article>
-
-      <article class="card">
-        <img src="{{ asset('images/capajogos/minecraft.png') }}" alt="Minecraft">
-        <h3>Minecraft</h3>
-        <p class="plataforma">PS5, Xbox Series S/X, PC, Nintendo Switch</p>
-        <div class="rating">
-          <i class="fas fa-star"></i>
-          <i class="fas fa-star"></i>
-          <i class="fas fa-star"></i>
-          <i class="fas fa-star"></i>
-          <i class="fas fa-star"></i> 
-        </div>
-        <p class="preco">R$ 49,90</p>
-        <button class="comprar">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-dollar-sign-icon lucide-circle-dollar-sign">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/>
-            <path d="M12 18V6"/>
-          </svg>
-          
-          <span>COMPRAR AGORA</span>
-
-        </button>
-
-        <button class="carrinho">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart-icon lucide-shopping-cart">
-            <circle cx="8" cy="21" r="1"/>
-            <circle cx="19" cy="21" r="1"/>
-            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
-          </svg>
-  
-          <span>CARRINHO</span>
-        </button>
-      </article>
+  <section class="section-container">
+    <h2 class="section-title">Navegue por Gênero</h2>
+    <div class="genre-grid">
+      <a href="#" class="genre-card action"><i class="fa-solid fa-gun"></i> Ação</a>
+      <a href="#" class="genre-card rpg"><i class="fa-solid fa-dragon"></i> RPG</a>
+      <a href="#" class="genre-card sports"><i class="fa-solid fa-futbol"></i> Esportes</a>
+      <a href="#" class="genre-card racing"><i class="fa-solid fa-flag-checkered"></i> Corrida</a>
+      <a href="#" class="genre-card horror"><i class="fa-solid fa-ghost"></i> Terror</a>
+      <a href="#" class="genre-card strategy"><i class="fa-solid fa-chess"></i> Estratégia</a>
+    </div>
   </section>
-  </main>
+
+  <section class="section-container">
+    <div class="section-header">
+      <h2 class="section-title">🔥 Ofertas Imperdíveis</h2>
+      <a href="#" class="ver-todos">Ver todas</a>
+    </div>
+    
+    <div class="products-scroll">
+      @!component('components/game-card', {
+        title: 'Cyberpunk 2077',
+        platform: 'PC, PS5, Xbox',
+        price: '119,90',
+        oldPrice: '299,90',
+        discount: '60',
+        image: asset('images/capajogos/cyberpunk2077.png')
+      })
+
+      @!component('components/game-card', {
+        title: 'Grand Theft Auto V',
+        platform: 'Multiplataforma',
+        price: '89,90',
+        oldPrice: '149,90',
+        discount: '40',
+        image: asset('images/capajogos/gta5.png')
+      })
+      
+      @!component('components/game-card', {
+        title: 'Grand Theft Auto V',
+        platform: 'Multiplataforma',
+        price: '89,90',
+        oldPrice: '149,90',
+        discount: '40',
+        image: asset('images/capajogos/gta5.png')
+      })
+
+      @!component('components/game-card', {
+        title: 'Grand Theft Auto V',
+        platform: 'Multiplataforma',
+        price: '89,90',
+        oldPrice: '149,90',
+        discount: '40',
+        image: asset('images/capajogos/gta5.png')
+      })
+      </div>
+  </section>
+
+  <section class="promo-banner">
+    <div class="banner-content">
+      <h2>Assine o GamePass Ultimate</h2>
+      <p>Jogue centenas de jogos de alta qualidade por um preço mensal baixo.</p>
+      <button class="btn-banner">Assinar Agora</button>
+    </div>
+  </section>
+
+  <section class="section-container">
+    <h2 class="section-title">🚀 Mais Vendidos</h2>
+    <div class="products-grid">
+      @!component('components/game-card', {
+        title: 'EA SPORTS FC 26',
+        platform: 'PS5, Xbox, PC',
+        price: '350,00',
+        image: asset('images/capajogos/fifa26.jpeg')
+      })
+
+      @!component('components/game-card', {
+        title: 'Minecraft',
+        platform: 'Todas',
+        price: '49,90',
+        image: asset('images/capajogos/minecraft.png')
+      })
+
+       @!component('components/game-card', {
+        title: 'Elden Ring',
+        platform: 'PS5, Xbox',
+        price: '249,90',
+        image: asset('images/capajogos/eldenring.jpg')
+      })
+    </div>
+  </section>
+
+</main>
 
 @include('components/footer')
 
