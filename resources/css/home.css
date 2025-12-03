@@ -395,7 +395,6 @@ header {
    ================== */
 main {
   text-align: center;
-  padding: 40px 20px;
   font-family: 'Poppins', sans-serif;
   background-color: var(--bg-primary);
   color: var(--text-primary);
@@ -676,6 +675,7 @@ footer {
   padding: 0 5%;
   overflow: hidden;
   margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-primary);
 }
 
 .hero-image {
@@ -687,6 +687,8 @@ footer {
   background-size: cover;
   background-position: center;
   z-index: 1;
+  transition: transform 0.2s ease-out;
+  will-change: transform;
 }
 
 .hero-overlay {
@@ -758,6 +760,10 @@ footer {
   transform: translateY(-3px);
 }
 
+.hero-slider:hover .hero-image {
+  transform: scale(1.05);
+}
+
 /* --- 2. GRID DE GÊNEROS --- */
 .genre-grid {
   display: grid;
@@ -802,6 +808,10 @@ footer {
   gap: 1.5rem;
   overflow-x: auto;
   padding-bottom: 1.5rem;
+  padding-top: 1rem;
+  padding-bottom: 1.5rem;
+  padding-left: 5px;
+  padding-right: 5px;
   scroll-snap-type: x mandatory;
 }
 

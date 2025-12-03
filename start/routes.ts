@@ -12,17 +12,14 @@ const UsersController = () => import('#controllers/Users_controller')
 const ProductsController = () => import('#controllers/products_controller')
 const AuthController = () => import('#controllers/auth_controller')
 const SearchController = () => import('#controllers/search_controller')
+const HomeController = () => import('#controllers/home_controller')
 
 // ==========================================
 // 1. ROTAS PÚBLICAS (Qualquer um acessa)
 // ==========================================
 
 // Home
-router.get('/', async ({ view, auth }) => {
-  await auth.check()
-  return view.render('pages/home')
-}).as('home')
-
+router.get('/', [HomeController, 'index']).as('home')
 // Busca
 router.get('/search', [SearchController, 'handle']).as('search.handle')
 

@@ -15,7 +15,7 @@
 
 <main class="home-container">
   
-  @!component('components/hero')
+  @!component('components/hero', { destaque: destaque })
 
   <section class="section-container">
     <h2 class="section-title">Navegue por Gênero</h2>
@@ -83,30 +83,24 @@
   </section>
 
   <section class="section-container">
-    <h2 class="section-title">🚀 Mais Vendidos</h2>
-    <div class="products-grid">
-      @!component('components/game-card', {
-        title: 'EA SPORTS FC 26',
-        platform: 'PS5, Xbox, PC',
-        price: '350,00',
-        image: asset('images/capajogos/fifa26.jpeg')
-      })
+    
+    <div class="section-header">
+      <h2 class="section-title">🚀 Mais Vendidos</h2>
+      <a href="#" class="ver-todos">Ver todos</a>
+    </div>
 
-      @!component('components/game-card', {
-        title: 'Minecraft',
-        platform: 'Todas',
-        price: '49,90',
-        image: asset('images/capajogos/minecraft.png')
-      })
-
-       @!component('components/game-card', {
-        title: 'Elden Ring',
-        platform: 'PS5, Xbox',
-        price: '249,90',
-        image: asset('images/capajogos/eldenring.jpg')
-      })
+    <div class="products-scroll">
+      @each(jogo in maisVendidos)
+        @!component('components/game-card', {
+          title: jogo.title,
+          platform: jogo.platform,
+          price: jogo.price,
+          image: asset('images/capajogos/' + jogo.image)
+        })
+      @end
     </div>
   </section>
+  
 
 </main>
 

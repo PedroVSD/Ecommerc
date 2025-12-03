@@ -1,13 +1,20 @@
 <section class="hero-slider">
+  <div class="hero-image" style="background-image: url('{{ asset('images/capajogos/' + destaque.image) }}');"></div>
+  
+  <div class="hero-overlay"></div>
+
   <div class="hero-content">
-    <span class="badge-new">LANÇAMENTO</span>
-    <h1>God of War: Ragnarök</h1>
-    <p>O Fimbulwinter já começou. Junte-se a Kratos e Atreus em uma jornada mítica.</p>
+    <span class="badge-new">DESTAQUE</span>
+    <h1>{{ destaque.title }}</h1>
+    <p>{{ destaque.description }}</p>
+    
     <div class="hero-buttons">
-      <a href="#" class="btn-hero-primary">Comprar Agora - R$ 299,90</a>
-      <a href="#" class="btn-hero-secondary">Ver Trailer</a>
+      <a href="{{ destaque.link }}" class="btn-hero-primary">
+        Comprar Agora - R$ {{ destaque.price }}
+      </a>
+      <a href="#" class="btn-hero-secondary">
+        <i class="fa-solid fa-play"></i> Ver Trailer
+      </a>
     </div>
   </div>
-  <div class="hero-image" style="background-image: url('{{ asset('images/capajogos/godofwar_hero.jpg') }}');"></div>
-  <div class="hero-overlay"></div>
 </section>
