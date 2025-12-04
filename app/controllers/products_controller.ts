@@ -133,6 +133,12 @@ export default class ProductsController {
     return view.render('pages/products/show', {product})
   }
 
+  public async detail({ params, view }: HttpContext) {
+    const product = await Product.findOrFail(params.id)
+    
+    return view.render('pages/products/detail', { product })
+  }
+
   public async searchGame({ request, response }: HttpContext) {
     const name = request.input('name')
     const apiKey = '343d6ef9aa694c9bb1ca445009389517' // <--- Coloque a chave ou use env.get('RAWG_KEY')

@@ -281,64 +281,69 @@ body {
 }
 
 /* =========================================
-   PÁGINA DE DETALHES PÚBLICA (ESTILO LOJA)
+   PÁGINA DE DETALHES PÚBLICA (ESTILO NOVO)
    ========================================= */
 
+/* --- Header Específico de Detalhes --- */
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid var(--border-primary);
+  background-color: var(--bg-secondary);
+}
+
+.btn-back-home {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.btn-back-home:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-primary);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* --- Container Principal --- */
 .public-details-container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 2rem;
-  /* Cria o Grid assimétrico: Conteúdo Visual (Esq) | Card de Compra (Dir) */
+  /* Grid: Imagem (Esq) | Card de Compra (Dir) */
   display: grid;
   grid-template-columns: 1fr 380px; 
   gap: 2.5rem;
   align-items: start;
 }
 
-/* --- Coluna da Esquerda (Visual e Info) --- */
+/* --- Coluna da Esquerda (Visual) --- */
 .game-visuals {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
 }
 
 .game-cover-public {
   width: 100%;
-  max-width: 500px; /* Limita para não estourar se a imagem for vertical */
-  margin: 0 auto;   /* Centraliza a capa */
+  height: auto;
   border-radius: 12px;
   box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5);
-  /* Mantém o estilo do seu show.edge */
   border: 1px solid var(--border-primary);
-  aspect-ratio: 3/4; /* Mantém proporção de capa de jogo */
   object-fit: cover;
 }
 
-.game-info-block {
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-primary);
-  border-radius: 12px;
-  padding: 2rem;
-}
-
-.section-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--accent-primary); /* Sua cor azul */
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--border-primary);
-}
-
-.description-text {
-  line-height: 1.8;
-  color: var(--text-secondary);
-  white-space: pre-wrap;
-}
-
-/* --- Coluna da Direita (Buy Box Sticky) --- */
+/* --- Coluna da Direita (Buy Card Sticky) --- */
 .buy-card {
-  background-color: var(--bg-secondary); /* Fundo do card igual ao seu form */
+  background-color: var(--bg-secondary);
   border: 1px solid var(--border-primary);
   border-radius: 12px;
   padding: 2rem;
@@ -346,7 +351,6 @@ body {
   top: 2rem; /* Faz o card acompanhar a rolagem */
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
   box-shadow: 0 4px 20px rgba(0,0,0,0.2);
 }
 
@@ -355,11 +359,66 @@ body {
   font-weight: 700;
   line-height: 1.1;
   color: var(--text-primary);
+  margin-bottom: 1rem;
 }
 
+/* Nova Caixa de Descrição */
+.description-box {
+  background-color: rgba(0,0,0,0.2); /* Fundo sutilmente mais escuro */
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  border-left: 3px solid var(--accent-primary); /* Detalhe colorido na esquerda */
+}
+
+/* Linhas de Informação (Data, Avaliação, Gênero) */
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.info-row i {
+  width: 20px;
+  text-align: center;
+  color: var(--accent-primary);
+}
+
+.separator-line {
+  border-bottom: 1px solid var(--border-primary);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Seção de Plataformas */
+.platforms-container {
+  margin-bottom: 1.5rem;
+}
+
+.platforms-label {
+  display: block; 
+  margin-bottom: 0.5rem; 
+  color: var(--text-secondary); 
+  font-size: 0.9rem;
+}
+
+.platforms-list {
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 8px;
+}
+
+/* Preço */
 .price-display {
   display: flex;
   flex-direction: column;
+  margin-bottom: 1rem;
 }
 
 .price-label {
@@ -370,7 +429,7 @@ body {
 .price-value {
   font-size: 2.5rem;
   font-weight: 700;
-  color: var(--accent-success); /* Verde que você já usa */
+  color: var(--accent-success);
 }
 
 /* Botões de Ação */
@@ -378,7 +437,6 @@ body {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  margin-top: 1rem;
 }
 
 .btn-buy-large {
@@ -426,11 +484,11 @@ body {
 /* Responsividade */
 @media (max-width: 900px) {
   .public-details-container {
-    grid-template-columns: 1fr; /* Vira uma coluna só no celular */
+    grid-template-columns: 1fr;
   }
   .buy-card {
     position: static;
-    order: -1; /* Joga o preço para cima da imagem no celular */
+    order: 2; /* No mobile, a imagem (1) vem primeiro, depois o card (2) */
   }
 }
 

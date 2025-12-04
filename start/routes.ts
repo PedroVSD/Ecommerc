@@ -26,7 +26,7 @@ router.get('/search', [SearchController, 'handle']).as('search.handle')
 router.get('/api/search-game', [ProductsController, 'searchGame'])
 
 // qualquer um possa ver o jogo, sem login.
-router.get('/products/:id', [ProductsController, 'show']).as('products.show')
+router.get('/products/:id', [ProductsController, 'detail']).as('products.detail')
 
 // Login e Cadastro
 router.get('/login', [AuthController, 'showLogin']).as('auth.showLogin')
@@ -61,7 +61,7 @@ router.group(() => {
 
   // --- GESTÃO DE PRODUTOS ---
   // Como você pediu: Acesso total (lista, criar, editar) SÓ para admin.
-  router.resource('products', ProductsController).except(['show'])
+  router.resource('products', ProductsController).as('products')
   
   // Rota extra para update (caso seu HTML use POST)
   router.post('/products/:id', [ProductsController, 'update']).as('products.update.post')
@@ -72,5 +72,5 @@ router.group(() => {
   router.get('/contas', [UsersController, 'index']).as('users.index')
   
 
-}).use([middleware.auth(), middleware.admin()]) 
+}).prefix('/admin').use([middleware.auth(), middleware.admin()]) 
 // ^^^ AQUI A MÁGICA: Verifica Login E Verifica se é Admin

@@ -38,7 +38,7 @@
     <div class="products-scroll">
       
       @each(product in ofertas)
-        <a href="{{ route('products.show', { id: product.id }) }}" style="text-decoration: none; color: inherit;">
+        <a href="{{ route('products.detail', { id: product.id }) }}" style="text-decoration: none; color: inherit;">
           
           @!component('components/game-card', {
             title: product.name,

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ product.name }} - Vai Jogando</title>
+    <title>{{ product.name }} - Detalhes</title>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,10 +13,10 @@
 </head>
 <body>
 
-    <nav style="padding: 1.5rem 2rem; border-bottom: 1px solid var(--border-primary); display: flex; justify-content: space-between; align-items: center; background: var(--bg-primary);">
-        <a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
-             <img src="/images/Logo.svg" alt="Logo" style="height: 40px;">
-             <span style="font-weight: 700; font-size: 1.2rem; color: var(--text-primary);">Ainda Games</span>
+    <nav class="details-header">
+        <a href="/" class="btn-back-home">
+            <i class="fa-solid fa-arrow-left"></i>
+            Voltar para o Início
         </a>
         @!component('components/btn-theme')
     </nav>
@@ -25,33 +25,48 @@
         <div class="public-details-container">
 
             <div class="game-visuals">
-                
                 <img src="{{ product.image && product.image.startsWith('http') ? product.image : asset('images/capajogos/' + (product.image || 'default.png')) }}" 
                      alt="{{ product.name }}" 
                      class="game-cover-public">
-
-                <div class="game-info-block">
-                    <h3 class="section-title">Sobre o Jogo</h3>
-                    <p class="description-text">
-                        {{ product.description || 'Este produto não possui uma descrição detalhada.' }}
-                    </p>
-                </div>
-
             </div>
 
             <aside class="buy-card">
                 
-                <div>
-                    <h1 class="game-title-public">{{ product.name }}</h1>
+                <h1 class="game-title-public">{{ product.name }}</h1>
+
+                <div class="description-box">
+                    {{ product.description || 'Este produto não possui uma descrição detalhada.' }}
+                </div>
+
+                <div class="separator-line">
                     
-                    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1rem;">
+                    <div class="info-row">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span><strong>Lançado em:</strong> {{ product.createdAt.toFormat('dd/MM/yyyy') }}</span>
+                    </div>
+
+                    <div class="info-row">
+                        <i class="fa-solid fa-star"></i>
+                        <span><strong>Avaliação:</strong> 4.8/5 (Nota da Comunidade)</span>
+                    </div>
+
+                    <div class="info-row">
+                        <i class="fa-solid fa-gamepad"></i>
+                        <span><strong>Gênero:</strong> Ação / Aventura</span>
+                    </div>
+
+                </div>
+
+                <div class="platforms-container">
+                    <span class="platforms-label">Plataformas disponíveis:</span>
+                    <div class="platforms-list">
                         @each(plat in product.platform)
                             @if(plat === 'Playstation 5')
                                 <span class="platform-badge ps-style">PS5</span>
                             @elseif(plat === 'PC')
                                 <span class="platform-badge pc-style">PC</span>
                             @elseif(plat === 'Xbox Series X/S')
-                                <span class="platform-badge xbox-style">Xbox Series X/S</span>
+                                <span class="platform-badge xbox-style">Xbox</span>
                             @elseif(plat === 'Nintendo Switch')
                                 <span class="platform-badge switch-style">Switch</span>
                             @else
@@ -87,18 +102,6 @@
                         </button>
                     </form>
 
-                </div>
-
-                <div style="border-top: 1px solid var(--border-primary); padding-top: 1rem; margin-top: 0.5rem;">
-                    <div style="display: flex; justify-content: space-between; font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 5px;">
-                        <span>Lançamento:</span>
-                        <span>{{ product.createdAt.toFormat('dd/MM/yyyy') }}</span>
-                    </div>
-                    
-                    <div style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--accent-success); margin-top: 10px;">
-                        <i class="fa-solid fa-shield-halved"></i>
-                        <span>Garantia "Vai Jogando"</span>
-                    </div>
                 </div>
 
             </aside>
