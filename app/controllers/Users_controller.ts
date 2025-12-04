@@ -1,5 +1,6 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import User from '#models/user'
+import { createUserValidator } from '#validators/create_user_validator'
 
 export default class UsersController {
   async create({ view }: HttpContext) {
@@ -7,20 +8,19 @@ export default class UsersController {
   }
 
   async store({ request, response, session }: HttpContext) {
-    const data = request.only(['name', 'email', 'password', 'birth_date'])
+    const payload = await request.validateUsing(createUserValidator)
     
-    // Basic validation (expand as needed)
-    if (!data.name || !data.email || !data.password) {
-      session.flash('error', 'All fields are required')
-      return response.redirect().back()
-    }
-
     try {
-      await User.create(data)
-      session.flash('success', 'User created successfully')
-      return response.redirect('/login')
+      // O 'payload' já contém os dados limpos e validados (sem o campo confirmation)
+      await User.create(payload)
+      
+      session.flash('success', 'Conta criada com sucesso!')
+      return response.redirect().toRoute('auth.showLogin')
+
     } catch (error) {
-      session.flash('error', 'Failed to create user')
+      // Esse catch agora serve apenas para erros de banco de dados (ex: servidor caiu)
+      console.log(error)
+      session.flash('error', 'Erro ao criar conta. Tente novamente.')
       return response.redirect().back()
     }
   }

@@ -193,6 +193,12 @@ body {
   border-radius: 5px;
 }
 
+.error-message-create{
+  margin-top: 1rem;   /* Coloque apenas um pequeno espaço */
+  margin-bottom: 1.5rem; /* Espaço para separar do botão */
+  width: 100%; /* Garante que ocupe a largura correta se precisar */
+}
+
 .forgot-password {
   text-align: right;
   margin-bottom: 1.5rem;

@@ -98,6 +98,9 @@
               <input type="date" name="birth_date" class="form-input" placeholder="Data de Nascimento">
             </div>
           </div>
+          @inputError('password')
+            <span class="error-message error-message-create">{{ $messages.join(', ') }}</span>
+          @end
           <button type="submit" class="btn-submit">
             Vai criando
           </button>

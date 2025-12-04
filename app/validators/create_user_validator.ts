@@ -9,7 +9,7 @@ export const createUserValidator = vine.compile(
       const user = await db.from('users').where('email', value).first()
       return !user
     }),
-    password: vine.string().minLength(8).confirmed(), // Exige 'password_confirmation'
+    password: vine.string().minLength(3).confirmed(), // Exige 'password_confirmation'
     birth_date: vine.date().before(
       // Regra de 18 anos
       DateTime.now().minus({ years: 18 }).toISODate()
