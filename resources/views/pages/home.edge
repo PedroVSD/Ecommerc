@@ -36,42 +36,22 @@
     </div>
     
     <div class="products-scroll">
-      @!component('components/game-card', {
-        title: 'Cyberpunk 2077',
-        platform: 'PC, PS5, Xbox',
-        price: '119,90',
-        oldPrice: '299,90',
-        discount: '60',
-        image: asset('images/capajogos/cyberpunk2077.png')
-      })
-
-      @!component('components/game-card', {
-        title: 'Grand Theft Auto V',
-        platform: 'Multiplataforma',
-        price: '89,90',
-        oldPrice: '149,90',
-        discount: '40',
-        image: asset('images/capajogos/gta5.png')
-      })
       
-      @!component('components/game-card', {
-        title: 'Grand Theft Auto V',
-        platform: 'Multiplataforma',
-        price: '89,90',
-        oldPrice: '149,90',
-        discount: '40',
-        image: asset('images/capajogos/gta5.png')
-      })
+      @each(product in ofertas)
+        <a href="{{ route('products.show', { id: product.id }) }}" style="text-decoration: none; color: inherit;">
+          
+          @!component('components/game-card', {
+            title: product.name,
+            platform: product.platform, 
+            price: product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),
+            /* Como não temos 'oldPrice' no banco ainda, removi ou você pode criar uma lógica fake */
+            image: product.image && product.image.startsWith('http') ? product.image : asset('images/capajogos/' + (product.image || 'default.png'))
+          })
 
-      @!component('components/game-card', {
-        title: 'Grand Theft Auto V',
-        platform: 'Multiplataforma',
-        price: '89,90',
-        oldPrice: '149,90',
-        discount: '40',
-        image: asset('images/capajogos/gta5.png')
-      })
-      </div>
+        </a>
+      @end
+
+    </div>
   </section>
 
   <section class="promo-banner">
@@ -90,13 +70,17 @@
     </div>
 
     <div class="products-scroll">
-      @each(jogo in maisVendidos)
-        @!component('components/game-card', {
-          title: jogo.title,
-          platform: jogo.platform,
-          price: jogo.price,
-          image: asset('images/capajogos/' + jogo.image)
-        })
+      @each(product in maisVendidos)
+        <a href="{{ route('products.show', { id: product.id }) }}" style="text-decoration: none; color: inherit;">
+        
+          @!component('components/game-card', {
+            title: product.name, 
+            platform: product.platform,
+            price: product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),
+            image: product.image && product.image.startsWith('http') ? product.image : asset('images/capajogos/' + (product.image || 'default.png'))
+          })
+
+        </a>
       @end
     </div>
   </section>

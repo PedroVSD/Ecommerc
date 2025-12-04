@@ -280,6 +280,160 @@ body {
   color: var(--text-secondary);
 }
 
+/* =========================================
+   PÁGINA DE DETALHES PÚBLICA (ESTILO LOJA)
+   ========================================= */
+
+.public-details-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  /* Cria o Grid assimétrico: Conteúdo Visual (Esq) | Card de Compra (Dir) */
+  display: grid;
+  grid-template-columns: 1fr 380px; 
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* --- Coluna da Esquerda (Visual e Info) --- */
+.game-visuals {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.game-cover-public {
+  width: 100%;
+  max-width: 500px; /* Limita para não estourar se a imagem for vertical */
+  margin: 0 auto;   /* Centraliza a capa */
+  border-radius: 12px;
+  box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5);
+  /* Mantém o estilo do seu show.edge */
+  border: 1px solid var(--border-primary);
+  aspect-ratio: 3/4; /* Mantém proporção de capa de jogo */
+  object-fit: cover;
+}
+
+.game-info-block {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent-primary); /* Sua cor azul */
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.description-text {
+  line-height: 1.8;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+
+/* --- Coluna da Direita (Buy Box Sticky) --- */
+.buy-card {
+  background-color: var(--bg-secondary); /* Fundo do card igual ao seu form */
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  padding: 2rem;
+  position: sticky;
+  top: 2rem; /* Faz o card acompanhar a rolagem */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.game-title-public {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.price-display {
+  display: flex;
+  flex-direction: column;
+}
+
+.price-label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.price-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent-success); /* Verde que você já usa */
+}
+
+/* Botões de Ação */
+.actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.btn-buy-large {
+  width: 100%;
+  background-color: var(--accent-success);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: filter 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-buy-large:hover {
+  filter: brightness(90%);
+}
+
+.btn-cart-outline {
+  width: 100%;
+  background-color: transparent;
+  border: 2px solid var(--border-primary);
+  color: var(--text-primary);
+  font-weight: 600;
+  padding: 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-cart-outline:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+  .public-details-container {
+    grid-template-columns: 1fr; /* Vira uma coluna só no celular */
+  }
+  .buy-card {
+    position: static;
+    order: -1; /* Joga o preço para cima da imagem no celular */
+  }
+}
+
 /* ==================
    RESPONSIVIDADE
    ================== */
