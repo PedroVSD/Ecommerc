@@ -52,44 +52,52 @@
                             <td>
                                 <div class="user-info">
                                     {{-- Display uploaded image or default if none exists --}}
-                                    <img src="{{ product.image && product.image.startsWith('http') ? product.image : asset('images/capajogos/' + (product.image || 'default.png')) }}" 
-                                         alt="{{ product.name }}" 
-                                         class="avatar-sm product-cover"
-                                         style="object-fit: cover;">
+                                    <img src="{{ product.image && product.image.startsWith('http') ? product.image : asset('images/capajogos/' + (product.image || 'default.png')) }}"
+                                        alt="{{ product.name }}" class="avatar-sm product-cover"
+                                        style="object-fit: cover;">
                                     <span>{{ product.name }}</span>
                                 </div>
                             </td>
                             <td>
                                 <div style="display: flex; flex-wrap: wrap; gap: 5px;">
                                     @each(plat in product.platform)
-                                        @if(plat === 'Playstation 5')
-                                            <span class="platform-badge ps-style" style="font-size: 0.7rem; padding: 4px 10px;">PS5</span>
-                                        @elseif(plat === 'PC')
-                                            <span class="platform-badge pc-style" style="font-size: 0.7rem; padding: 4px 10px;">PC</span>
-                                        @elseif(plat === 'Nintendo Switch')
-                                            <span class="platform-badge switch-style" style="font-size: 0.7rem; padding: 4px 10px;">Switch</span>
-                                        @elseif(plat === 'Xbox Series X/S')
-                                            <span class="platform-badge xbox-style" style="font-size: 0.7rem; padding: 4px 10px;">Xbox</span>
-                                        @else
-                                            <span class="platform-badge generic-style" style="font-size: 0.7rem; padding: 4px 10px;">{{ plat }}</span>
-                                        @endif
+                                    @if(plat === 'Playstation 5')
+                                    <span class="platform-badge ps-style"
+                                        style="font-size: 0.7rem; padding: 4px 10px;">PS5</span>
+                                    @elseif(plat === 'PC')
+                                    <span class="platform-badge pc-style"
+                                        style="font-size: 0.7rem; padding: 4px 10px;">PC</span>
+                                    @elseif(plat === 'Nintendo Switch')
+                                    <span class="platform-badge switch-style"
+                                        style="font-size: 0.7rem; padding: 4px 10px;">Switch</span>
+                                    @elseif(plat === 'Xbox Series X/S')
+                                    <span class="platform-badge xbox-style"
+                                        style="font-size: 0.7rem; padding: 4px 10px;">Xbox</span>
+                                    @else
+                                    <span class="platform-badge generic-style"
+                                        style="font-size: 0.7rem; padding: 4px 10px;">{{ plat }}</span>
+                                    @endif
                                     @end
                                 </div>
                             </td>
                             <td>{{ product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }}</td>
                             <td>
                                 <div class="action-buttons">
-                                    <a href="{{ route('products.show', { id: product.id }) }}" class="btn-action btn-view-sm" title="Vai vendo os detalhes do produto">
+                                    <a href="{{ route('products.show', { id: product.id }) }}"
+                                        class="btn-action btn-view-sm" title="Vai vendo os detalhes do produto">
                                         <i class="fa-solid fa-eye"></i>
                                     </a>
 
-                                    <a href="{{ route('products.edit', { id: product.id }) }}" class="btn-action btn-edit-sm" title="Vai editando o produto">
+                                    <a href="{{ route('products.edit', { id: product.id }) }}"
+                                        class="btn-action btn-edit-sm" title="Vai editando o produto">
                                         <i class="fa-solid fa-pencil"></i>
                                     </a>
 
-                                    <form method="POST" action="{{ route('products.destroy', { id: product.id }) }}?_method=DELETE">
+                                    <form method="POST"
+                                        action="{{ route('products.destroy', { id: product.id }) }}?_method=DELETE">
                                         {{ csrfField() }}
-                                        <button type="submit" class="btn-action btn-delete-sm" title="Vai excluindo o produto">
+                                        <button type="submit" class="btn-action btn-delete-sm"
+                                            title="Vai excluindo o produto">
                                             <i class="fa-solid fa-trash"></i>
                                         </button>
                                     </form>
@@ -99,6 +107,25 @@
                         @end
                     </tbody>
                 </table>
+                <div class="pagination-container">
+                    <div class="pagination-info">
+                        Mostrando
+                        <strong>{{ (products.currentPage - 1) * products.perPage + 1 }}</strong>
+                        a
+                        <strong>{{ products.currentPage === products.lastPage ? products.total : products.currentPage * products.perPage }}</strong>
+                        de <strong>{{ products.total }}</strong> jogos
+                    </div>
+                    <div class="pagination-links">
+                        @each(anchor in products.getUrlsForRange(1, products.lastPage))
+
+                        <a href="{{ route('products.index', {}, { qs: { page: anchor.page } }) }}"
+                            class="page-link {{ anchor.isActive ? 'active' : '' }}">
+                            {{ anchor.page }}
+                        </a>
+
+                        @end
+                    </div>
+                </div>
             </div>
         </div>
     </main>

@@ -11,8 +11,19 @@ export default class ProductsController {
    */
   /*O list se refere ao show, mas quando tento acessar a rota /list, o servidor reclama que não tem o método show, sendo que o método é index.
   Quando muda para o show, funciona, mas quando salvo o produto fala que não tem o index. */
-  async index({ view }: HttpContext) {
-    const products = await Product.all()
+  async index({ view, request }: HttpContext) {
+    // 1. Pega a página da URL (se não tiver, assume 1)
+    const page = request.input('page', 1)
+    
+    // 2. Define o limite por página
+    const limit = 20
+
+    // 3. Busca paginado (Adicionei orderBy para os novos aparecerem primeiro)
+    const products = await Product.query()
+      .orderBy('id', 'desc')
+      .paginate(page, limit)
+
+    // O Adonis passa o objeto de paginação para a view automaticamente
     return view.render('pages/products/list', { products })
   }
 

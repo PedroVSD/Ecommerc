@@ -925,3 +925,63 @@ body {
     .btn-action { width: 30px; height: 30px; font-size: 0.8rem; }
 }
 
+/* --- PAGINAÇÃO --- */
+.pagination-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border-primary);
+  margin-top: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.pagination-info {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.pagination-links {
+  display: flex;
+  gap: 5px;
+}
+
+.page-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 35px;
+  height: 35px;
+  padding: 0 5px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  
+  /* Cores do Tema */
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  color: var(--text-primary);
+  transition: all 0.2s;
+}
+
+.page-link:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+/* Página Ativa (Selecionada) */
+.page-link.active {
+  background-color: var(--accent-primary);
+  color: var(--text-on-accent);
+  border-color: var(--accent-primary);
+}
+
+/* Responsivo para celular */
+@media (max-width: 600px) {
+  .pagination-container {
+    justify-content: center;
+    flex-direction: column;
+  }
+}
