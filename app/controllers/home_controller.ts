@@ -12,28 +12,25 @@ export default class HomeController {
     // Isso garante que o carrossel fique bonito com as imagens de banner
       const destaques = [
         {
-          id: 999, // IDs fictícios só pro link não quebrar
+          id: 4, // IDs fictícios só pro link não quebrar
           title: 'God of War: Ragnarök',
           description: 'O Fimbulwinter já começou. Junte-se a Kratos e Atreus em uma jornada mítica.',
           price: '299,90',
           image: 'godofwar_hero.webp', // Certifique-se que essa imagem está na pasta public/images/capajogos ou onde o hero busca
-          link: '#'
         },
         {
-          id: 998,
+          id: 6,
           title: 'Red Dead Redemption 2',
           description: 'Retorne como Arthur Morgan e a gangue Van der Linde.',
           price: '159,90',
           image: 'reddead2.jpg',
-          link: '#'
         },
         {
-          id: 997,
+          id: 8,
           title: 'Battlefield 2042',
           description: 'Um jogo de tiro em primeira pessoa que marca o retorno à guerra total.',
           price: '349,90',
           image: 'battlefield6.png',
-          link: '#'
         }
       ]
     // 2. Ofertas

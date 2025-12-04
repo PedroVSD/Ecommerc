@@ -25,6 +25,9 @@ router.get('/search', [SearchController, 'handle']).as('search.handle')
 //Rota para buscar dados dos jogos
 router.get('/api/search-game', [ProductsController, 'searchGame'])
 
+// qualquer um possa ver o jogo, sem login.
+router.get('/products/:id', [ProductsController, 'show']).as('products.show')
+
 // Login e Cadastro
 router.get('/login', [AuthController, 'showLogin']).as('auth.showLogin')
 router.post('/login', [AuthController, 'login']).as('auth.login')
@@ -58,7 +61,7 @@ router.group(() => {
 
   // --- GESTÃO DE PRODUTOS ---
   // Como você pediu: Acesso total (lista, criar, editar) SÓ para admin.
-  router.resource('products', ProductsController).as('products')
+  router.resource('products', ProductsController).except(['show'])
   
   // Rota extra para update (caso seu HTML use POST)
   router.post('/products/:id', [ProductsController, 'update']).as('products.update.post')
