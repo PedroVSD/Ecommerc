@@ -1,10 +1,8 @@
 // 1. Função Global para o Toast
 window.showToast = function (message, type = 'success') {
-    console.log('🔔 Tentando mostrar toast:', message); // DEBUG
 
     const container = document.getElementById('toast-container');
     if (!container) {
-        console.error('❌ Erro: #toast-container não encontrado no HTML!');
         return;
     }
 
@@ -34,15 +32,12 @@ window.showToast = function (message, type = 'success') {
 
 // 2. Interceptar Formulários
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('✅ Script de Carrinho carregado'); // DEBUG
 
     const forms = document.querySelectorAll('.ajax-cart-form');
-    console.log(`🔍 Encontrados ${forms.length} formulários de compra`); // DEBUG
 
     forms.forEach(form => {
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            console.log('🛒 Clique em comprar detectado!'); // DEBUG
 
             const submitBtn = form.querySelector('button[type="submit"]');
 
@@ -61,8 +56,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     headers: { 'Accept': 'application/json' }
                 });
 
-                console.log('📡 Resposta do servidor:', response.status); // DEBUG
-
                 if (response.ok) {
                     window.showToast('Produto adicionado ao carrinho!', 'success');
                 } else {
@@ -70,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
             } catch (error) {
-                console.error('❌ Erro de conexão:', error);
+                console.error('Erro de conexão:', error);
                 window.showToast('Erro de conexão.', 'error');
             } finally {
                 submitBtn.style.opacity = originalOpacity || '1';

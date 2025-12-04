@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ product.name }} - Detalhes</title>
-    
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
-    @vite(['resources/css/app.css', 'resources/js/tema.js'])
+    @vite(['resources/js/tema.js', 'resources/css/admin.css', 'resources/css/home.css', 'resources/js/carrinho.js'])
 </head>
+
 <body>
 
     <nav class="details-header">
@@ -25,40 +28,39 @@
         <div class="public-details-container">
 
             <div class="game-visuals">
-                <img src="{{ product.image && product.image.startsWith('http') ? product.image : asset('images/capajogos/' + (product.image || 'default.png')) }}" 
-                     alt="{{ product.name }}" 
-                     class="game-cover-public">
+                <img src="{{ product.image && product.image.startsWith('http') ? product.image : asset('images/capajogos/' + (product.image || 'default.png')) }}"
+                    alt="{{ product.name }}" class="game-cover-public">
             </div>
 
             <aside class="buy-card">
-                
+
                 <h1 class="game-title-public">{{ product.name }}</h1>
 
                 <div class="description-box">
                     @if(product.description)
-                        {{-- Quebra a string gigante em um array de 3 partes usando o ponto como separador --}}
-                        @let(infos = product.description.split('. '))
-                        
-                        <div class="meta-list">
-                            
-                            <div class="meta-item">
-                                <i class="fa-regular fa-calendar"></i>
-                                <span>{{ infos[0] || 'Data não informada' }}</span>
-                            </div>
+                    {{-- Quebra a string gigante em um array de 3 partes usando o ponto como separador --}}
+                    @let(infos = product.description.split('. '))
 
-                            <div class="meta-item">
-                                <i class="fa-solid fa-star"></i>
-                                <span>{{ infos[1] || 'Sem avaliação' }}</span>
-                            </div>
+                    <div class="meta-list">
 
-                            <div class="meta-item">
-                                <i class="fa-solid fa-gamepad"></i>
-                                <span>{{ infos[2] ? infos[2].replace('.', '') : 'Gênero não informado' }}</span>
-                            </div>
-
+                        <div class="meta-item">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span>{{ infos[0] || 'Data não informada' }}</span>
                         </div>
+
+                        <div class="meta-item">
+                            <i class="fa-solid fa-star"></i>
+                            <span>{{ infos[1] || 'Sem avaliação' }}</span>
+                        </div>
+
+                        <div class="meta-item">
+                            <i class="fa-solid fa-gamepad"></i>
+                            <span>{{ infos[2] ? infos[2].replace('.', '') : 'Gênero não informado' }}</span>
+                        </div>
+
+                    </div>
                     @else
-                        <p style="color: var(--text-secondary)">Este produto não possui detalhes técnicos.</p>
+                    <p style="color: var(--text-secondary)">Este produto não possui detalhes técnicos.</p>
                     @endif
                 </div>
 
@@ -66,17 +68,17 @@
                     <span class="platforms-label">Plataformas disponíveis:</span>
                     <div class="platforms-list">
                         @each(plat in product.platform)
-                            @if(plat === 'Playstation 5')
-                                <span class="platform-badge ps-style">PS5</span>
-                            @elseif(plat === 'PC')
-                                <span class="platform-badge pc-style">PC</span>
-                            @elseif(plat === 'Xbox Series X/S')
-                                <span class="platform-badge xbox-style">Xbox</span>
-                            @elseif(plat === 'Nintendo Switch')
-                                <span class="platform-badge switch-style">Switch</span>
-                            @else
-                                <span class="platform-badge generic-style">{{ plat }}</span>
-                            @endif
+                        @if(plat === 'Playstation 5')
+                        <span class="platform-badge ps-style">PS5</span>
+                        @elseif(plat === 'PC')
+                        <span class="platform-badge pc-style">PC</span>
+                        @elseif(plat === 'Xbox Series X/S')
+                        <span class="platform-badge xbox-style">Xbox</span>
+                        @elseif(plat === 'Nintendo Switch')
+                        <span class="platform-badge switch-style">Switch</span>
+                        @else
+                        <span class="platform-badge generic-style">{{ plat }}</span>
+                        @endif
                         @end
                     </div>
                 </div>
@@ -89,17 +91,23 @@
                 </div>
 
                 <div class="actions-stack">
-                    <form action="#" method="POST"> 
+
+                    <form action="{{ route('cart.add') }}" method="POST">
                         {{ csrfField() }}
+                        <input type="hidden" name="productId" value="{{ product.id }}">
+
+                        <input type="hidden" name="target" value="checkout">
+
                         <button type="submit" class="btn-buy-large">
                             <i class="fa-solid fa-credit-card"></i>
                             Comprar Agora
                         </button>
                     </form>
 
-                    <form action="#" method="POST">
+                    <form action="{{ route('cart.add') }}" method="POST" class="ajax-cart-form">
                         {{ csrfField() }}
-                        <input type="hidden" name="product_id" value="{{ product.id }}">
+                        <input type="hidden" name="productId" value="{{ product.id }}">
+
                         <button type="submit" class="btn-cart-outline">
                             <i class="fa-solid fa-cart-plus"></i>
                             Adicionar ao Carrinho
@@ -113,4 +121,5 @@
     </main>
 
 </body>
+<div id="toast-container"></div>
 </html>

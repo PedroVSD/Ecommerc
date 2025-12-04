@@ -30,24 +30,36 @@ export default class CartController {
     }
 
     // Adiciona ao carrinho
+    // Adiciona ao carrinho
     async add({ request, session, response }: HttpContext) {
         const productId = request.input('productId')
+        const target = request.input('target') // Captura o destino (se houver)
+
+        // 1. Busca o carrinho atual da sessão
         let cart = session.get('cart', [])
 
-        session.put('cart', cart)
-        // Procura se já tem o produto no carrinho
+        // 2. Verifica se o produto já está no carrinho
         const index = cart.findIndex((item: any) => item.productId == productId)
 
         if (index > -1) {
+            // Se já existe, apenas aumenta a quantidade
             cart[index].quantity += 1
         } else {
+            // Se não existe, adiciona como novo item
             cart.push({ productId: parseInt(productId), quantity: 1 })
         }
 
+        // 3. Salva o carrinho atualizado na sessão
         session.put('cart', cart)
-        session.flash('success', 'Produto adicionado!')
+        session.flash('success', 'Produto adicionado ao carrinho!')
 
-        session.flash('success', 'Produto adicionado!') // Mensagem para o modo sem JS
+        // 4. Lógica de Redirecionamento
+        // Se o botão clicado foi "Comprar Agora", vai direto para o Checkout (Carrinho)
+        if (target === 'checkout') {
+            return response.redirect().toRoute('cart.index')
+        }
+
+        // Caso contrário (botão do carrinho ou via AJAX), volta para a página anterior
         return response.redirect().back()
     }
 
