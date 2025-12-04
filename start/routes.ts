@@ -13,6 +13,7 @@ const ProductsController = () => import('#controllers/products_controller')
 const AuthController = () => import('#controllers/auth_controller')
 const SearchController = () => import('#controllers/search_controller')
 const HomeController = () => import('#controllers/home_controller')
+const CartController = () => import('#controllers/carts_controller')
 
 // ==========================================
 // 1. ROTAS PÚBLICAS (Qualquer um acessa)
@@ -74,3 +75,10 @@ router.group(() => {
 
 }).prefix('/admin').use([middleware.auth(), middleware.admin()]) 
 // ^^^ AQUI A MÁGICA: Verifica Login E Verifica se é Admin
+
+//Rota do carrinho
+router.group(() => {
+  router.get('/', [CartController, 'index']).as('cart.index')     // Ver o carrinho
+  router.post('/add', [CartController, 'add']).as('cart.add')     // Adicionar item
+  router.get('/remove/:id', [CartController, 'remove']).as('cart.remove') // Remover item
+}).prefix('/carrinho').use(middleware.auth())

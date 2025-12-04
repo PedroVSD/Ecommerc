@@ -1,94 +1,102 @@
 <!DOCTYPE html>
 <html lang="pt-br" data-theme="dark">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vai Jogando Games</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  
+
   @vite(['resources/js/tema.js', 'resources/css/admin.css', 'resources/css/home.css'])
 </head>
+
 <body>
 
-@!component('components/header')
-@!component('components/mobile-menu')
+  @!component('components/header')
+  @!component('components/mobile-menu')
 
-<main class="home-container">
-  
-  @!component('components/hero', { destaques: destaques })
+  <main class="home-container">
 
-  <section class="section-container">
-    <h2 class="section-title">Navegue por Gênero</h2>
-    <div class="genre-grid">
-      <a href="#" class="genre-card action"><i class="fa-solid fa-gun"></i> Ação</a>
-      <a href="#" class="genre-card rpg"><i class="fa-solid fa-dragon"></i> RPG</a>
-      <a href="#" class="genre-card sports"><i class="fa-solid fa-futbol"></i> Esportes</a>
-      <a href="#" class="genre-card racing"><i class="fa-solid fa-flag-checkered"></i> Corrida</a>
-      <a href="#" class="genre-card horror"><i class="fa-solid fa-ghost"></i> Terror</a>
-      <a href="#" class="genre-card strategy"><i class="fa-solid fa-chess"></i> Estratégia</a>
-    </div>
-  </section>
+    @!component('components/hero', { destaques: destaques })
 
-  <section class="section-container">
-    <div class="section-header">
-      <h2 class="section-title">🔥 Ofertas Imperdíveis</h2>
-      <a href="#" class="ver-todos">Ver todas</a>
-    </div>
-    
-    <div class="products-scroll">
-      
-      @each(product in ofertas)
-        <a href="{{ route('products.detail', { id: product.id }) }}" style="text-decoration: none; color: inherit;">
-          
-          @!component('components/game-card', {
-            title: product.name,
-            platform: product.platform, 
-            price: product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),
-            /* Como não temos 'oldPrice' no banco ainda, removi ou você pode criar uma lógica fake */
-            image: product.image && product.image.startsWith('http') ? product.image : asset('images/capajogos/' + (product.image || 'default.png'))
-          })
+    <section class="section-container">
+      <h2 class="section-title">Navegue por Gênero</h2>
+      <div class="genre-grid">
+        <a href="#" class="genre-card action"><i class="fa-solid fa-gun"></i> Ação</a>
+        <a href="#" class="genre-card rpg"><i class="fa-solid fa-dragon"></i> RPG</a>
+        <a href="#" class="genre-card sports"><i class="fa-solid fa-futbol"></i> Esportes</a>
+        <a href="#" class="genre-card racing"><i class="fa-solid fa-flag-checkered"></i> Corrida</a>
+        <a href="#" class="genre-card horror"><i class="fa-solid fa-ghost"></i> Terror</a>
+        <a href="#" class="genre-card strategy"><i class="fa-solid fa-chess"></i> Estratégia</a>
+      </div>
+    </section>
 
-        </a>
-      @end
+    <section class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">🔥 Ofertas Imperdíveis</h2>
+        <a href="#" class="ver-todos">Ver todas</a>
+      </div>
 
-    </div>
-  </section>
+      <div class="products-scroll" id="ofertas">
+        @each(product in ofertas)
+        @!component('components/game-card', {
+        id: product.id,
+        title: product.name,
+        platform: Array.isArray(product.platform) ? product.platform.join(', ') : product.platform,
 
-  <section class="promo-banner">
-    <div class="banner-content">
-      <h2>Assine o GamePass Ultimate</h2>
-      <p>Jogue centenas de jogos de alta qualidade por um preço mensal baixo.</p>
-      <button class="btn-banner">Assinar Agora</button>
-    </div>
-  </section>
+        price: product.price.toLocaleString('pt-BR', { minimumFractionDigits: 2 }),
 
-  <section class="section-container">
-    
-    <div class="section-header">
-      <h2 class="section-title">🚀 Mais Vendidos</h2>
-      <a href="#" class="ver-todos">Ver todos</a>
-    </div>
+        /* Simulação visual de oferta (Preço antigo 30% mais caro) */
+        oldPrice: (product.price * 1.3).toLocaleString('pt-BR', { minimumFractionDigits: 2 }),
+        discount: '30',
 
-    <div class="products-scroll">
-      @each(product in maisVendidos)
-        <a href="{{ route('products.detail', { id: product.id }) }}" style="text-decoration: none; color: inherit;">
-        
-          @!component('components/game-card', {
-            title: product.name, 
-            platform: product.platform,
-            price: product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),
-            image: product.image && product.image.startsWith('http') ? product.image : asset('images/capajogos/' + (product.image || 'default.png'))
-          })
+        /* Lógica Híbrida de Imagem (API vs Upload Local) */
+        image: product.image && product.image.startsWith('http')
+        ? product.image
+        : asset('uploads/' + (product.image || 'default.png'))
+        })
+        @end
+      </div>
+    </section>
 
-        </a>
-      @end
-    </div>
-  </section>
-  
+    <section class="promo-banner">
+      <div class="banner-content">
+        <h2>Assine o GamePass Ultimate</h2>
+        <p>Jogue centenas de jogos de alta qualidade por um preço mensal baixo.</p>
+        <button class="btn-banner">Assinar Agora</button>
+      </div>
+    </section>
 
-</main>
+    <section class="section-container">
 
-@include('components/footer')
+      <div class="section-header">
+        <h2 class="section-title">🚀 Mais Vendidos</h2>
+        <a href="#" class="ver-todos">Ver todos</a>
+      </div>
+
+      <div class="products-scroll" id="maisVendidos">
+        @each(product in maisVendidos)
+        @!component('components/game-card', {
+        id: product.id,
+        title: product.name,
+        platform: Array.isArray(product.platform) ? product.platform.join(', ') : product.platform,
+
+        price: product.price.toLocaleString('pt-BR', { minimumFractionDigits: 2 }),
+
+        /* Lógica Híbrida de Imagem */
+        image: product.image && product.image.startsWith('http')
+        ? product.image
+        : asset('uploads/' + (product.image || 'default.png'))
+        })
+        @end
+      </div>
+    </section>
+
+
+  </main>
+
+  @include('components/footer')
 
 </body>
+
 </html>
