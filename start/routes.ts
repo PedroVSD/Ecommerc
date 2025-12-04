@@ -22,6 +22,8 @@ const HomeController = () => import('#controllers/home_controller')
 router.get('/', [HomeController, 'index']).as('home')
 // Busca
 router.get('/search', [SearchController, 'handle']).as('search.handle')
+//Rota para buscar dados dos jogos
+router.get('/api/search-game', [ProductsController, 'searchGame'])
 
 // Login e Cadastro
 router.get('/login', [AuthController, 'showLogin']).as('auth.showLogin')

@@ -52,7 +52,7 @@
                             <td>
                                 <div class="user-info">
                                     {{-- Display uploaded image or default if none exists --}}
-                                    <img src="{{ product.image ? '/uploads/' + product.image : '/images/default-game.png' }}" 
+                                    <img src="{{ product.image && product.image.startsWith('http') ? product.image : asset('images/capajogos/' + (product.image || 'default.png')) }}" 
                                          alt="{{ product.name }}" 
                                          class="avatar-sm product-cover"
                                          style="object-fit: cover;">

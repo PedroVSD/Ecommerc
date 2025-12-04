@@ -27,37 +27,45 @@ export default class ProductsController {
    * Salva o novo produto no banco.
    */
   async store({ request, response, session }: HttpContext) {
+    // Valida os dados (mas permite image ser nula no validator se for usar a API)
+    // Se seu validator obriga 'image', você terá que ajustá-lo ou validar manualmente aqui.
     const payload = await request.validateUsing(productValidator)
 
-    // 2. Lógica de Upload da Imagem
-    const image = request.file('image', {
+    // 1. Tenta pegar o arquivo de upload
+    const imageFile = request.file('image', {
       size: '2mb',
       extnames: ['jpg', 'png', 'jpeg', 'webp']
     })
 
-    let imageName = null
+    // 2. Pega a URL da API (campo hidden do formulário)
+    const apiImageUrl = request.input('api_image_url')
 
-    if (image) {
-      if (!image.isValid) {
-        // Se a imagem for inválida (tamanho ou tipo errado)
+    let finalImage = null
+
+    // LÓGICA DE DECISÃO:
+    if (imageFile) {
+      if (!imageFile.isValid) {
         session.flash('error', 'Imagem inválida ou muito grande (Max 2MB)')
         return response.redirect().back()
       }
-
-      // Gera nome único: kjuh87y87h.jpg
-      imageName = `${cuid()}.${image.extname}`
-
-      // Move para public/uploads
-      await image.move(app.makePath('public/uploads'), {
+      // Gera nome e salva no disco
+      const imageName = `${cuid()}.${imageFile.extname}`
+      await imageFile.move(app.makePath('public/uploads'), {
         name: imageName
       })
+      finalImage = imageName // Salva o nome do arquivo (ex: "ck...jpg")
+    
+    } else if (apiImageUrl) {
+      // Se não tem arquivo, usa a URL da API direto
+      finalImage = apiImageUrl // Salva a URL completa (ex: "https://media.rawg...")
     }
 
-    // 3. Salva no banco (junta os dados do validador + o nome da imagem)
+    // 3. Salva no banco
     await Product.create({
       ...payload,
-      image: imageName
+      image: finalImage // Pode ser nome de arquivo OU url
     })
+
     session.flash('success', 'Produto criado com sucesso!')
     return response.redirect().toRoute('products.index')
   }
@@ -78,33 +86,33 @@ export default class ProductsController {
     const product = await Product.findOrFail(params.id)
     const payload = await request.validateUsing(productValidator)
 
-    // 1. Verifica se o usuário enviou UMA NOVA imagem
-    const image = request.file('image', {
+    const imageFile = request.file('image', {
       size: '2mb',
       extnames: ['jpg', 'png', 'jpeg', 'webp']
     })
+    
+    const apiImageUrl = request.input('api_image_url')
 
-    // Se enviou imagem, processa ela
-    if (image) {
-      if (!image.isValid) {
-        session.flash('error', 'Imagem inválida ou muito grande')
+    // Se enviou arquivo novo, processa e substitui
+    if (imageFile) {
+      if (!imageFile.isValid) {
+        session.flash('error', 'Imagem inválida')
         return response.redirect().back()
       }
-
-      const imageName = `${cuid()}.${image.extname}`
-      
-      await image.move(app.makePath('public/uploads'), {
+      const imageName = `${cuid()}.${imageFile.extname}`
+      await imageFile.move(app.makePath('public/uploads'), {
         name: imageName
       })
-
-      // Atualiza a propriedade image do produto com o novo nome
       product.image = imageName
+    
+    } else if (apiImageUrl) {
+      // Se não enviou arquivo, mas mandou nova URL da API, atualiza
+      // (Útil se o usuário editou e clicou em "Auto-Preencher" de novo)
+      product.image = apiImageUrl
     }
 
-    // 2. Atualiza o resto dos dados (nome, preço, etc)
+    // Atualiza o resto
     product.merge(payload)
-    
-    // 3. Salva tudo
     await product.save()
 
     session.flash('success', 'Produto atualizado com sucesso!')
@@ -123,5 +131,36 @@ export default class ProductsController {
   async show({ params, view }: HttpContext){
     const product = await Product.findOrFail(params.id)
     return view.render('pages/products/show', {product})
+  }
+
+  public async searchGame({ request, response }: HttpContext) {
+    const name = request.input('name')
+    const apiKey = '343d6ef9aa694c9bb1ca445009389517' // <--- Coloque a chave ou use env.get('RAWG_KEY')
+
+    if (!name) return response.badRequest({ error: 'Nome é obrigatório' })
+
+    try {
+      // Busca na API
+      const apiResponse = await fetch(`https://api.rawg.io/api/games?key=${apiKey}&search=${name}&page_size=1`)
+      const data = await apiResponse.json()
+
+      if (!data.results || data.results.length === 0) {
+        return response.notFound({ error: 'Jogo não encontrado' })
+      }
+
+      const game = data.results[0] // Pega o primeiro resultado (o mais provável)
+
+      // Mapeia os dados para facilitar no frontend
+      return response.json({
+        name: game.name,
+        image: game.background_image,
+        description: `Lançado em: ${game.released}. Avaliação: ${game.rating}/5. Gêneros: ${game.genres.map((g: any) => g.name).join(', ')}.`,
+        // Tenta adivinhar a plataforma principal baseada no nome
+        platforms: game.platforms.map((p: any) => p.platform.name)
+      })
+
+    } catch (error) {
+      return response.internalServerError({ error: 'Erro ao conectar com RAWG' })
+    }
   }
 }
