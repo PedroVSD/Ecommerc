@@ -14,6 +14,22 @@
     @vite(['resources/css/admin.css', 'resources/js/tema.js'])
 </head>
 
+<header class="list-header">
+    <div class="header-content">
+        @if(term)
+        <h1>Resultados para "{{ term }}"</h1>
+        <p>Encontramos {{ products.total }} jogos.</p>
+        <a href="{{ route('products.index') }}" style="font-size: 0.9rem; color: var(--accent-primary);">
+            <i class="fa-solid fa-xmark"></i> Limpar busca
+        </a>
+        @else
+        <h1>Produtos Cadastrados</h1>
+        <p>Gerencie o catálogo de jogos da loja.</p>
+        @endif
+    </div>
+
+</header>
+
 <body>
 
     @!component('components/menu-trigger')
@@ -112,13 +128,14 @@
                         Mostrando
                         <strong>{{ (products.currentPage - 1) * products.perPage + 1 }}</strong>
                         a
-                        <strong>{{ products.currentPage === products.lastPage ? products.total : products.currentPage * products.perPage }}</strong>
+                        <strong>{{ products.currentPage === products.lastPage ? products.total : products.currentPage *
+                            products.perPage }}</strong>
                         de <strong>{{ products.total }}</strong> jogos
                     </div>
                     <div class="pagination-links">
                         @each(anchor in products.getUrlsForRange(1, products.lastPage))
 
-                        <a href="{{ route('products.index', {}, { qs: { page: anchor.page } }) }}"
+                        <a href="{{ route(term ? 'products.search' : 'products.index', {}, { qs: { page: anchor.page, q: term } }) }}"
                             class="page-link {{ anchor.isActive ? 'active' : '' }}">
                             {{ anchor.page }}
                         </a>

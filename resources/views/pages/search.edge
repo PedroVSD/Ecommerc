@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Busca: {{ term }} - Vai Jogando</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  @vite(['resources/js/tema.js', 'resources/css/admin.css', 'resources/css/home.css'])
+</head>
+<body>
+
+@!component('components/header')
+@!component('components/mobile-menu')
+
+<main class="home-container" style="padding-top: 4rem; min-height: 60vh;">
+  
+  <section class="section-container">
+    <div class="section-header search-header">
+      <h1 class="section-title">
+        <i class="fa-solid fa-magnifying-glass"></i> 
+        Resultados para "<span style="color: var(--accent-primary);">{{ term }}</span>"
+      </h1>
+      
+      <span class="result-count">
+        <strong>{{ products.total }}</strong> 
+        {{ products.total === 1 ? 'jogo encontrado' : 'jogos encontrados' }}
+      </span>
+    </div>
+
+    @if(products.length === 0)
+      <div style="text-align: center; padding: 4rem 1rem; color: var(--text-secondary);">
+        <i class="fa-regular fa-face-frown-open" style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+        <h3>Poxa, não encontramos nada.</h3>
+        <p>Tente buscar por outro nome ou verifique a ortografia.</p>
+        <a href="{{ route('home') }}" class="btn btn-primary" style="margin-top: 1rem; display: inline-flex;">
+          Voltar para Home
+        </a>
+      </div>
+    @else
+      
+      <div class="products-grid">
+        @each(product in products)
+          @!component('components/game-card', {
+            id: product.id,
+            title: product.name,
+            platform: Array.isArray(product.platform) ? product.platform.join(', ') : product.platform,
+            price: product.price.toLocaleString('pt-BR', { minimumFractionDigits: 2 }),
+            
+            /* Lógica híbrida para exibir a imagem (Link ou Arquivo Local) */
+            image: product.image && product.image.startsWith('http') 
+                   ? product.image 
+                   : asset('uploads/' + (product.image || 'default.png'))
+          })
+        @end
+      </div>
+
+      @if(products.hasPages)
+        <div class="pagination-container" style="justify-content: center; margin-top: 3rem;">
+          <div class="pagination-links">
+            @each(anchor in products.getUrlsForRange(1, products.lastPage))
+              <a href="{{ route('products.search.tela', {}, { qs: { page: anchor.page, q: term } }) }}" 
+                 class="page-link {{ anchor.isActive ? 'active' : '' }}">
+                {{ anchor.page }}
+              </a>
+            @end
+          </div>
+        </div>
+      @endif
+
+    @endif
+  </section>
+
+</main>
+
+@include('components/footer')
+
+<div id="toast-container"></div>
+<script>
+  window.showToast = function(message, type = 'success') {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-xmark';
+    const colorVar = type === 'success' ? 'var(--accent-success)' : 'var(--accent-danger)';
+    toast.style.borderLeftColor = colorVar;
+    toast.innerHTML = `<i class="fa-solid ${icon}" style="color: ${colorVar}"></i> <span>${message}</span>`;
+    container.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 100);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 3000);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const forms = document.querySelectorAll('.ajax-cart-form');
+    forms.forEach(form => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          const formData = new FormData(form);
+          const response = await fetch(form.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
+          if (response.ok) window.showToast('Produto adicionado ao carrinho!', 'success');
+          else window.showToast('Erro ao adicionar.', 'error');
+        } catch (error) { window.showToast('Erro de conexão.', 'error'); }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

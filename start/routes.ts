@@ -11,7 +11,6 @@ import { middleware } from '#start/kernel'
 const UsersController = () => import('#controllers/Users_controller')
 const ProductsController = () => import('#controllers/products_controller')
 const AuthController = () => import('#controllers/auth_controller')
-const SearchController = () => import('#controllers/search_controller')
 const HomeController = () => import('#controllers/home_controller')
 const CartController = () => import('#controllers/carts_controller')
 
@@ -22,7 +21,8 @@ const CartController = () => import('#controllers/carts_controller')
 // Home
 router.get('/', [HomeController, 'index']).as('home')
 // Busca
-router.get('/search', [SearchController, 'handle']).as('search.handle')
+router.get('/api/live-search', [ProductsController, 'liveSearch']).as('products.search')
+router.get('/search', [ProductsController, 'search']).as('products.search.tela').use(middleware.auth())
 //Rota para buscar dados dos jogos
 router.get('/api/search-game', [ProductsController, 'searchGame'])
 

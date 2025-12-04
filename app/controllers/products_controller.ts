@@ -180,4 +180,40 @@ export default class ProductsController {
       return response.internalServerError({ error: 'Erro ao conectar com RAWG' })
     }
   }
+
+  async search({ request, response, view }: HttpContext) {
+    const term = request.input('q')
+    const page = request.input('page', 1)
+    const limit = 20
+
+    // Se o usuário acessar /search sem digitar nada, volta pra home
+    if (!term) {
+      return response.redirect().toRoute('home') 
+    }
+
+    // Busca no banco onde o nome OU descrição parecem com o termo
+    const products = await Product.query()
+      .where('name', 'LIKE', `%${term}%`)
+      .orWhere('description', 'LIKE', `%${term}%`)
+      .orderBy('id', 'desc') // Ordena pelos mais recentes
+      .paginate(page, limit)
+
+    // Renderiza a view de busca
+    return view.render('pages/search', { products, term })
+  }
+
+  async liveSearch({ request, response }: HttpContext) {
+    const term = request.input('q')
+
+    if (!term) {
+      return response.json([])
+    }
+
+    // Busca no banco (Limitado a 5 resultados para o dropdown)
+    const products = await Product.query()
+      .where('name', 'LIKE', `%${term}%`)
+      .limit(5)
+
+    return response.json(products)
+  }
 }
