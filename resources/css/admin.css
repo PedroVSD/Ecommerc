@@ -502,6 +502,40 @@ body {
     color: var(--bg-primary);
 }
 
+/* Estilo base da bolinha */
+.platform-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 50px; /* Deixa bem arredondado (formato pílula) */
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #FFFFFF !important; /* Texto branco */
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Cores específicas */
+.ps-style {
+    background-color: #0070d1; /* Azul PlayStation */
+}
+
+.xbox-style {
+    background-color: #107c10; /* Verde Xbox */
+}
+
+.switch-style {
+    background-color: #e60012; /* Vermelho Switch */
+}
+
+.pc-style {
+    background-color: #3b3b3b; /* Cinza Escuro/Preto PC */
+}
+
+.generic-style {
+    background-color: var(--border-primary);
+    color: var(--text-primary);
+}
+
 /* --- Tabelas --- */
 .table-wrapper {
     background: var(--bg-secondary);

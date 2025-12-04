@@ -51,9 +51,30 @@
                             </div>
                             <div class="detail-item">
                                 <span>Plataforma</span>
-                                <strong style="background: var(--bg-primary); padding: 5px 15px; border-radius: 20px; border: 1px solid var(--border-primary);">
-                                    {{ product.platform }}
-                                </strong>
+                                
+                                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px;">
+                                    
+                                    @each(plat in product.platform)
+                                        
+                                        @if(plat === 'Playstation 5')
+                                            <span class="platform-badge ps-style">Playstation 5</span>
+                                        
+                                        @elseif(plat === 'PC')
+                                            <span class="platform-badge pc-style">PC</span>
+                                        
+                                        @elseif(plat === 'Xbox Series X/S')
+                                            <span class="platform-badge xbox-style">Xbox Series X/S</span>
+                                        
+                                        @elseif(plat === 'Nintendo Switch')
+                                            <span class="platform-badge switch-style">Nintendo Switch</span>
+                                        
+                                        @else
+                                            <span class="platform-badge generic-style">{{ plat }}</span>
+                                        @endif
+
+                                    @end
+
+                                </div>
                             </div>
                             
                             <div class="detail-item">

@@ -60,17 +60,21 @@
                                 </div>
                             </td>
                             <td>
-                                @if(product.platform === 'Playstation 5')
-                                <span class="platform-tag ps-tag">{{ product.platform }}</span>
-                                @elseif(product.platform === 'PC')
-                                <span class="platform-tag pc-tag">{{ product.platform }}</span>
-                                @elseif(product.platform === 'Nintendo Switch')
-                                <span class="platform-tag switch-tag">{{ product.platform }}</span>
-                                @elseif(product.platform === 'Xbox Series X/S')
-                                <span class="platform-tag xbox-tag">{{ product.platform }}</span>
-                                @else
-                                <span>{{ product.platform }}</span>
-                                @endif
+                                <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+                                    @each(plat in product.platform)
+                                        @if(plat === 'Playstation 5')
+                                            <span class="platform-badge ps-style" style="font-size: 0.7rem; padding: 4px 10px;">PS5</span>
+                                        @elseif(plat === 'PC')
+                                            <span class="platform-badge pc-style" style="font-size: 0.7rem; padding: 4px 10px;">PC</span>
+                                        @elseif(plat === 'Nintendo Switch')
+                                            <span class="platform-badge switch-style" style="font-size: 0.7rem; padding: 4px 10px;">Switch</span>
+                                        @elseif(plat === 'Xbox Series X/S')
+                                            <span class="platform-badge xbox-style" style="font-size: 0.7rem; padding: 4px 10px;">Xbox</span>
+                                        @else
+                                            <span class="platform-badge generic-style" style="font-size: 0.7rem; padding: 4px 10px;">{{ plat }}</span>
+                                        @endif
+                                    @end
+                                </div>
                             </td>
                             <td>{{ product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }}</td>
                             <td>
