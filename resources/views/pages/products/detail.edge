@@ -35,26 +35,11 @@
                 <h1 class="game-title-public">{{ product.name }}</h1>
 
                 <div class="description-box">
-                    {{ product.description || 'Este produto não possui uma descrição detalhada.' }}
-                </div>
-
-                <div class="separator-line">
-                    
-                    <div class="info-row">
-                        <i class="fa-regular fa-calendar"></i>
-                        <span><strong>Lançado em:</strong> {{ product.createdAt.toFormat('dd/MM/yyyy') }}</span>
-                    </div>
-
-                    <div class="info-row">
-                        <i class="fa-solid fa-star"></i>
-                        <span><strong>Avaliação:</strong> 4.8/5 (Nota da Comunidade)</span>
-                    </div>
-
-                    <div class="info-row">
-                        <i class="fa-solid fa-gamepad"></i>
-                        <span><strong>Gênero:</strong> Ação / Aventura</span>
-                    </div>
-
+                    @if(product.description)
+                        {{{ product.description.replaceAll('. ', '.<br><br>') }}}
+                    @else
+                        Este produto não possui uma descrição detalhada.
+                    @endif
                 </div>
 
                 <div class="platforms-container">
@@ -84,7 +69,6 @@
                 </div>
 
                 <div class="actions-stack">
-                    
                     <form action="#" method="POST"> 
                         {{ csrfField() }}
                         <button type="submit" class="btn-buy-large">
@@ -101,7 +85,6 @@
                             Adicionar ao Carrinho
                         </button>
                     </form>
-
                 </div>
 
             </aside>
