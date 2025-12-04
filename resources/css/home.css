@@ -7,33 +7,49 @@
 :root {
   /* Tema Claro (Default) */
   --bg-primary: #F2F3F5;
-  --bg-secondary: #FFFFFF; /* Para cards, headers, painéis */
+  --bg-secondary: #FFFFFF;
+  /* Para cards, headers, painéis */
   --text-primary: #1E1E1E;
-  --text-secondary: #6B7280; /* Cor "muted" para placeholders, etc. */
-  --border-primary: #E5E7EB; /* Cor de borda sutil */
-  --text-on-accent: #FFFFFF; /* Texto para usar em botões coloridos */
+  --text-secondary: #6B7280;
+  /* Cor "muted" para placeholders, etc. */
+  --border-primary: #E5E7EB;
+  /* Cor de borda sutil */
+  --text-on-accent: #FFFFFF;
+  /* Texto para usar em botões coloridos */
 
   /* Cores de Acento */
-  --accent-primary: #3B82F6;   /* Mapeado do accent-blue */
-  --accent-secondary: #EF4444; /* Mapeado do accent-red */
-  --accent-rating: #F97316;    /* Mapeado do accent-orange */
-  --accent-success: #10B981;   /* Mapeado do accent-green */
+  --accent-primary: #3B82F6;
+  /* Mapeado do accent-blue */
+  --accent-secondary: #EF4444;
+  /* Mapeado do accent-red */
+  --accent-rating: #F97316;
+  /* Mapeado do accent-orange */
+  --accent-success: #10B981;
+  /* Mapeado do accent-green */
 }
 
 [data-theme="dark"] {
   /* Tema Escuro */
   --bg-primary: #0F172A;
-  --bg-secondary: #1E293B; /* Para cards, headers, painéis */
+  --bg-secondary: #1E293B;
+  /* Para cards, headers, painéis */
   --text-primary: #F9FAFB;
-  --text-secondary: #9CA3AF; /* Cor "muted" (mais clara) */
-  --border-primary: #374151; /* Cor de borda (mais clara) */
-  --text-on-accent: #FFFFFF; /* Geralmente permanece branco */
+  --text-secondary: #9CA3AF;
+  /* Cor "muted" (mais clara) */
+  --border-primary: #374151;
+  /* Cor de borda (mais clara) */
+  --text-on-accent: #FFFFFF;
+  /* Geralmente permanece branco */
 
   /* Cores de Acento (Versão Dark) */
-  --accent-primary: #60A5FA;   /* Mapeado do accent-blue */
-  --accent-secondary: #F87171; /* Mapeado do accent-red */
-  --accent-rating: #FB923C;    /* Mapeado do accent-orange */
-  --accent-success: #34D399;   /* Mapeado do accent-green */
+  --accent-primary: #60A5FA;
+  /* Mapeado do accent-blue */
+  --accent-secondary: #F87171;
+  /* Mapeado do accent-red */
+  --accent-rating: #FB923C;
+  /* Mapeado do accent-orange */
+  --accent-success: #34D399;
+  /* Mapeado do accent-green */
 }
 
 
@@ -59,10 +75,10 @@ body {
    HEADER GERAL
    ================== */
 header {
-  display: flex; 
-  align-items: center; 
+  display: flex;
+  align-items: center;
   background-color: var(--bg-secondary);
-  padding: 1rem 2.5rem; 
+  padding: 1rem 2.5rem;
   border-bottom: 1px solid var(--border-primary);
   position: fixed;
   width: 100%;
@@ -70,43 +86,44 @@ header {
   z-index: 100;
 }
 
-.header-left, .header-right {
-  flex: 1; 
+.header-left,
+.header-right {
+  flex: 1;
   display: flex;
   align-items: center;
 }
 
 .header-left {
-  justify-content: flex-start; 
-  gap: 15px; 
+  justify-content: flex-start;
+  gap: 15px;
 }
 
 .header-right {
-  justify-content: flex-end; 
+  justify-content: flex-end;
 }
 
 .logo-link img {
-  height: 100px; 
-  display: block; 
+  height: 100px;
+  display: block;
   width: 100px;
 }
 
 /* Formulário de Logout */
-.form-logout{
-  display: contents; 
+.form-logout {
+  display: contents;
   margin: 0;
   padding: 0;
   border: none;
 }
 
-.form-btn-logout:hover{
-  cursor: pointer; 
+.form-btn-logout:hover {
+  cursor: pointer;
 }
 
 .login-link.form-btn-logout {
-    background: none;
-    border: none;
-    cursor: pointer;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
 /* Estilo dos botões de Login e Logout */
@@ -118,7 +135,7 @@ header {
   text-decoration: none;
   font-weight: bold;
   font-size: 1rem;
-  white-space: nowrap; 
+  white-space: nowrap;
   transition: filter 0.2s ease;
 }
 
@@ -131,29 +148,29 @@ header {
    ================== */
 .search-form {
   max-width: 700px;
-  width: 100%; 
-  margin: 0 20px; 
+  width: 100%;
+  margin: 0 20px;
   display: flex;
 }
 
 .search-input-wrapper {
-  display: flex; 
-  align-items: center; 
+  display: flex;
+  align-items: center;
   width: 100%;
   border: 1px solid var(--border-primary);
-  border-radius: 50px; 
+  border-radius: 50px;
   background-color: var(--bg-secondary);
-  padding-right: 15px; 
+  padding-right: 15px;
 }
 
 .search-input-wrapper input {
-  flex-grow: 1; 
+  flex-grow: 1;
   padding: 12px 20px;
   border: none;
-  background: none; 
+  background: none;
   color: var(--text-primary);
   font-size: 1.1rem;
-  outline: none; 
+  outline: none;
 }
 
 .search-input-wrapper input::placeholder {
@@ -165,14 +182,14 @@ header {
   border: none;
   cursor: pointer;
   color: var(--text-secondary);
-  padding: 0 10px; 
-  display: flex; 
+  padding: 0 10px;
+  display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .search-icon-button svg {
-  width: 20px; 
+  width: 20px;
   height: 20px;
 }
 
@@ -212,8 +229,8 @@ header {
   height: 100%;
   width: 300px;
   background-color: var(--bg-secondary);
-  padding: 60px 1rem 2rem 1rem; 
-  transform: translateX(-100%); 
+  padding: 60px 1rem 2rem 1rem;
+  transform: translateX(-100%);
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
   z-index: 1200;
   overflow-y: auto;
@@ -221,7 +238,7 @@ header {
   border-right: 1px solid var(--border-primary);
 }
 
-.menu-toggle:checked ~ .menu-panel {
+.menu-toggle:checked~.menu-panel {
   transform: translateX(0);
 }
 
@@ -259,7 +276,7 @@ header {
   transition: opacity 0.35s ease;
 }
 
-.menu-toggle:checked ~ .overlay {
+.menu-toggle:checked~.overlay {
   opacity: 1;
   pointer-events: auto;
 }
@@ -315,11 +332,11 @@ header {
   color: var(--text-primary);
 }
 
-.dropdown-toggle-input:checked + .dropdown-button::after {
+.dropdown-toggle-input:checked+.dropdown-button::after {
   transform: translateY(-50%) rotate(90deg);
 }
 
-.dropdown-toggle-input:checked + .dropdown-button + .dropdown-content {
+.dropdown-toggle-input:checked+.dropdown-button+.dropdown-content {
   max-height: 500px;
   transition: max-height 0.5s ease-in;
 }
@@ -346,17 +363,17 @@ header {
   font-size: 1.1rem;
   border-radius: 6px;
   transition: background-color 0.2s ease, color 0.2s ease;
-  
+
   /* Reset para o <button> */
   width: 100%;
   background: none;
   border: none;
   cursor: pointer;
   font-family: inherit;
-  text-align: left;       
+  text-align: left;
 }
 
-.menu-nav .nav-item:hover, 
+.menu-nav .nav-item:hover,
 .menu-nav .nav-item-logout:hover {
   background-color: rgba(128, 128, 128, 0.08);
 }
@@ -379,6 +396,7 @@ header {
   color: var(--accent-primary);
   background-color: color-mix(in srgb, var(--accent-primary) 10%, transparent);
 }
+
 .menu-nav .nav-item.active i {
   color: var(--accent-primary);
 }
@@ -415,7 +433,7 @@ main {
 .card {
   background: var(--bg-secondary);
   border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   padding: 15px;
   max-width: 250px;
   display: flex;
@@ -427,7 +445,7 @@ main {
 
 .card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
 }
 
 .card img {
@@ -462,7 +480,8 @@ main {
   color: var(--text-primary);
 }
 
-.comprar, .carrinho {
+.comprar,
+.carrinho {
   background-color: var(--accent-secondary);
   border: none;
   color: var(--text-on-accent);
@@ -471,10 +490,10 @@ main {
   cursor: pointer;
   font-weight: 600;
   transition: filter 0.2s ease;
-  display: flex;           
-  align-items: center;     
-  justify-content: center; 
-  gap: 8px;                
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   white-space: nowrap;
 }
 
@@ -485,7 +504,7 @@ main {
 }
 
 .comprar svg {
-  width: 20px;  
+  width: 20px;
   height: 20px;
 }
 
@@ -501,10 +520,10 @@ main {
 }
 
 footer {
-  text-align: center; 
+  text-align: center;
   background-color: var(--bg-secondary);
-  padding: 2rem 0; 
-  margin-top: auto; 
+  padding: 2rem 0;
+  margin-top: auto;
   border-top: 1px solid var(--border-primary);
 }
 
@@ -512,7 +531,8 @@ footer {
 
 /* --- Container do Menu de Usuário --- */
 .user-menu-container {
-  position: relative; /* Importante para o menu absoluto funcionar */
+  position: relative;
+  /* Importante para o menu absoluto funcionar */
   display: flex;
   align-items: center;
 }
@@ -533,82 +553,162 @@ footer {
 }
 
 .user-icon-btn svg {
-  width: 45px;  /* <-- Mude este valor para aumentar/diminuir */
-  height: 45px; /* <-- Mude este valor para aumentar/diminuir */
+  width: 45px;
+  /* <-- Mude este valor para aumentar/diminuir */
+  height: 45px;
+  /* <-- Mude este valor para aumentar/diminuir */
 }
 
 .user-icon-btn:hover {
-  color: var(--accent-primary); /* Azul destaque */
+  color: var(--accent-primary);
+  /* Azul destaque */
 }
 
 /* --- O Menu Dropdown (A Caixa) --- */
 .user-dropdown-menu {
-  display: none; /* Escondido por padrão */
+  display: none;
   position: absolute;
-  top: 120%; /* Logo abaixo do ícone */
-  right: 0;  /* Alinhado à direita */
-  width: 220px;
-  background-color: var(--bg-secondary); /* Fundo escuro igual aos cards */
+  top: 120%;
+  right: 0;
+  width: 240px;
+  /* Um pouco mais largo para garantir que o texto caiba */
+  background-color: var(--bg-secondary);
+  /* Fundo adapta ao tema (Branco ou Azul Escuro) */
   border: 1px solid var(--border-primary);
-  border-radius: 8px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  /* Borda sutil */
+  border-radius: 12px;
+  /* Arredondamento mais moderno */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  /* Sombra mais suave */
   padding: 8px 0;
-  z-index: 100;
+  z-index: 1000;
 }
 
-/* A Mágica: Quando checkbox marcado, mostra o menu */
-#user-dropdown-toggle:checked ~ .user-dropdown-menu {
+#user-dropdown-toggle:checked~.user-dropdown-menu {
   display: block;
 }
 
-/* --- Itens do Menu --- */
+/* Header e Divisores */
 .dropdown-header {
-  padding: 8px 16px;
+  padding: 12px 20px;
   display: flex;
   flex-direction: column;
+
+  /* Cores do Tema */
   color: var(--text-primary);
+  background-color: var(--bg-secondary);
+  /* Destaca levemente o header */
+  border-bottom: 1px solid var(--border-primary);
+
+  margin-bottom: 5px;
+  border-radius: 12px 12px 0 0;
+  /* Arredonda só em cima */
+}
+
+.dropdown-header strong {
+  font-size: 1rem;
 }
 
 .dropdown-header small {
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  /* Texto "muted" para o email */
+  font-size: 0.85rem;
+  margin-top: 2px;
 }
 
 .user-dropdown-menu hr {
   border: none;
   border-top: 1px solid var(--border-primary);
-  margin: 8px 0;
+  margin: 5px 0;
 }
 
+/* --- ITEM DO MENU (UNIFICADO: Links e Botões) --- */
 .dropdown-item {
+  /* Layout Flex para alinhar Ícone e Texto */
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 16px;
-  color: var(--text-primary);
-  text-decoration: none;
-  font-size: 0.95rem;
-  transition: background 0.2s, color 0.2s;
-  border: none;
-  background: none;
   width: 100%;
+
+  /* Espaçamento e Fonte */
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  /* Importante para o <button> */
   text-align: left;
+  text-decoration: none;
+
+  /* Cores e Reset */
+  color: var(--text-primary); /* Usa a cor principal do texto */
+  background: none;
+  border: none;
   cursor: pointer;
-  font-family: inherit; /* Para o botão herdar a fonte */
+  transition: all 0.2s ease;
 }
 
-.dropdown-item:hover {
-  background-color: rgba(128, 128, 128, 0.1);
-  color: var(--accent-primary);
+/* Hover Padrão */
+.dropdown-item:hover,
+.theme-toggle-list:hover {
+  background-color: var(--bg-primary); /* Fundo leve */
+  color: var(--accent-primary); /* Texto Azul */
+  padding-left: 25px; /* Efeito de movimento */
 }
+
+/* --- ÍCONES (A chave do alinhamento) --- */
+/* Define uma largura fixa para TODOS os ícones dentro do menu */
+.dropdown-item i,
+.dropdown-item svg,
+.theme-toggle-list i {
+  width: 24px;
+  text-align: center;
+  margin-right: 12px;
+  flex-shrink: 0;
+  font-size: 1.1rem;
+  color: var(--text-secondary); /* Ícones cinzas por padrão */
+  transition: color 0.2s;
+}
+.dropdown-item:hover i,
+.theme-toggle-list:hover i {
+  color: var(--accent-primary); /* Ícone Azul no hover */
+}
+
+/* --- BOTÃO DE TEMA (Ajuste Específico) --- */
+/* Como o ícone do tema está dentro de um <span>, precisamos alinhar o span também */
+.theme-toggle-list span {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* Cores do Tema (Amarelo) */
+.theme-toggle-list {
+  color: #ffd700;
+  /* Default Dark (Amarelo) */
+  font-weight: 600;
+}
+
+/* Hover específico do tema */
+.theme-toggle-list:hover {
+  background-color: rgba(255, 215, 0, 0.1);
+  /* Fundo amarelo suave */
+  color: #ffd700;
+}
+
+/* Lógica de Visibilidade (Sol/Lua) */
+[data-theme="light"] .theme-toggle-list .moon { display: none; }
+[data-theme="dark"]  .theme-toggle-list .sun  { display: none; }
 
 .logout-item {
-  color: var(--accent-danger); /* Vermelho para logout */
+  color: var(--accent-secondary); /* Vermelho */
+}
+
+.logout-item i {
+  color: var(--accent-secondary); /* Ícone Vermelho */
 }
 
 .logout-item:hover {
-  background-color: color-mix(in srgb, var(--accent-danger) 10%, transparent);
-  color: var(--accent-danger);
+  /* Fundo vermelho bem clarinho (usando mix ou opacidade se preferir, ou bg-primary) */
+  background-color: color-mix(in srgb, var(--accent-secondary) 10%, transparent); 
+  color: var(--accent-secondary);
 }
 
 /* ==================
@@ -620,7 +720,7 @@ footer {
     width: 85%;
     max-width: 320px;
   }
-  
+
   .search-form {
     display: none;
   }
@@ -677,7 +777,8 @@ footer {
   overflow: hidden;
   margin-bottom: 3rem;
   border-bottom: 1px solid var(--border-primary);
-  background-color: #000; /* Fundo preto para evitar flashes brancos */
+  background-color: #000;
+  /* Fundo preto para evitar flashes brancos */
 }
 
 .hero-slide {
@@ -686,11 +787,13 @@ footer {
   left: 0;
   width: 100%;
   height: 100%;
-  opacity: 0; /* Escondido por padrão */
+  opacity: 0;
+  /* Escondido por padrão */
   visibility: hidden;
   transition: opacity 0.8s ease-in-out, visibility 0.8s;
   display: flex;
-  align-items: center; /* Centraliza verticalmente o conteúdo */
+  align-items: center;
+  /* Centraliza verticalmente o conteúdo */
   padding: 0 5%;
 }
 
@@ -701,25 +804,32 @@ footer {
 }
 
 .hero-slide.active .hero-image {
-  transform: scale(1.05); /* Zoom sutil */
-  transition: transform 6s ease-out; /* Duração longa para suavidade */
+  transform: scale(1.05);
+  /* Zoom sutil */
+  transition: transform 6s ease-out;
+  /* Duração longa para suavidade */
 }
 
 .hero-image {
   position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   background-size: cover;
   background-position: center top;
-  z-index: -1; /* Fica atrás do overlay e conteúdo */
+  z-index: -1;
+  /* Fica atrás do overlay e conteúdo */
   transform: scale(1);
 }
 
 .hero-overlay {
   position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: linear-gradient(90deg, var(--bg-primary) 10%, rgba(0,0,0,0.4) 100%);
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--bg-primary) 10%, rgba(0, 0, 0, 0.4) 100%);
   z-index: 0;
 }
 
@@ -730,7 +840,8 @@ footer {
   /* Animação de entrada do texto */
   transform: translateY(20px);
   opacity: 0;
-  transition: all 0.8s ease-out 0.3s; /* Delay de 0.3s para aparecer depois da imagem */
+  transition: all 0.8s ease-out 0.3s;
+  /* Delay de 0.3s para aparecer depois da imagem */
 }
 
 .badge-new {
@@ -772,7 +883,7 @@ footer {
 }
 
 .btn-hero-secondary {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   color: var(--text-primary);
   padding: 1rem 2rem;
   border-radius: 8px;
@@ -782,7 +893,8 @@ footer {
   border: 1px solid var(--border-primary);
 }
 
-.btn-hero-primary:hover, .btn-hero-secondary:hover {
+.btn-hero-primary:hover,
+.btn-hero-secondary:hover {
   transform: translateY(-3px);
 }
 
@@ -796,20 +908,64 @@ footer {
 }
 
 /* Títulos e Botões (Reutilizando estilos anteriores, garantindo a cor) */
-.hero-content h1 { font-size: 3.5rem; line-height: 1.1; margin: 1rem 0; color: var(--text-primary); }
-.hero-content p { font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 2rem; }
-.badge-new { background: var(--accent-rating); color: white; padding: 5px 10px; border-radius: 4px; font-weight: bold; }
-.hero-buttons { display: flex; gap: 1rem; }
-.btn-hero-primary { background: var(--accent-primary); color: white; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: bold; transition: transform 0.2s; }
-.btn-hero-secondary { background: rgba(255,255,255,0.1); color: var(--text-primary); padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: bold; backdrop-filter: blur(5px); border: 1px solid var(--border-primary); }
-.btn-hero-primary:hover, .btn-hero-secondary:hover { transform: translateY(-3px); }
+.hero-content h1 {
+  font-size: 3.5rem;
+  line-height: 1.1;
+  margin: 1rem 0;
+  color: var(--text-primary);
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.badge-new {
+  background: var(--accent-rating);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-hero-primary {
+  background: var(--accent-primary);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform 0.2s;
+}
+
+.btn-hero-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  backdrop-filter: blur(5px);
+  border: 1px solid var(--border-primary);
+}
+
+.btn-hero-primary:hover,
+.btn-hero-secondary:hover {
+  transform: translateY(-3px);
+}
 
 /* --- CONTROLES DO SLIDE --- */
 .hero-nav {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background-color: rgba(0,0,0,0.3);
+  background-color: rgba(0, 0, 0, 0.3);
   color: white;
   border: none;
   font-size: 2rem;
@@ -825,9 +981,17 @@ footer {
   justify-content: center;
 }
 
-.hero-nav:hover { background-color: var(--accent-primary); }
-.prev { left: 20px; }
-.next { right: 20px; }
+.hero-nav:hover {
+  background-color: var(--accent-primary);
+}
+
+.prev {
+  left: 20px;
+}
+
+.next {
+  right: 20px;
+}
 
 .hero-dots {
   position: absolute;
@@ -842,17 +1006,26 @@ footer {
 .dot {
   width: 12px;
   height: 12px;
-  background-color: rgba(255,255,255,0.5);
+  background-color: rgba(255, 255, 255, 0.5);
   border-radius: 50%;
   cursor: pointer;
   transition: background 0.3s;
 }
 
-.dot.active { background-color: var(--accent-primary); transform: scale(1.2); }
+.dot.active {
+  background-color: var(--accent-primary);
+  transform: scale(1.2);
+}
 
 @media (max-width: 768px) {
-  .hero-nav { display: none; } /* Esconde setas no mobile */
-  .hero-content h1 { font-size: 2.5rem; }
+  .hero-nav {
+    display: none;
+  }
+
+  /* Esconde setas no mobile */
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
 }
 
 /* --- 2. GRID DE GÊNEROS --- */
@@ -919,7 +1092,8 @@ footer {
   border-radius: 12px;
   overflow: hidden;
   transition: transform 0.3s, box-shadow 0.3s;
-  min-width: 260px; /* Para o scroll funcionar */
+  min-width: 260px;
+  /* Para o scroll funcionar */
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
@@ -927,12 +1101,13 @@ footer {
 
 .card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
 }
 
 .card-image-wrapper {
   position: relative;
-  height: 200px; /* Altura fixa para alinhar */
+  height: 200px;
+  /* Altura fixa para alinhar */
 }
 
 .card img {
@@ -970,7 +1145,8 @@ footer {
 }
 
 .price-row {
-  margin-top: auto; /* Empurra preço para baixo */
+  margin-top: auto;
+  /* Empurra preço para baixo */
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1019,8 +1195,13 @@ footer {
   cursor: pointer;
 }
 
-.comprar:hover { filter: brightness(0.9); }
-.carrinho-btn:hover { background: var(--border-primary); }
+.comprar:hover {
+  filter: brightness(0.9);
+}
+
+.carrinho-btn:hover {
+  background: var(--border-primary);
+}
 
 /* --- 4. BANNER --- */
 .promo-banner {
@@ -1032,7 +1213,11 @@ footer {
   border-radius: 0;
 }
 
-.banner-content h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+.banner-content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
 .btn-banner {
   background: white;
   color: #107c10;
@@ -1045,24 +1230,39 @@ footer {
   margin-top: 1.5rem;
   transition: transform 0.2s;
 }
-.btn-banner:hover { transform: scale(1.05); }
+
+.btn-banner:hover {
+  transform: scale(1.05);
+}
 
 /* --- Mobile --- */
 @media (max-width: 768px) {
-  .hero-content h1 { font-size: 2.5rem; }
-  .hero-slider { height: 400px; padding: 0 20px; }
-  .products-scroll { gap: 1rem; }
-  .card { min-width: 200px; }
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-slider {
+    height: 400px;
+    padding: 0 20px;
+  }
+
+  .products-scroll {
+    gap: 1rem;
+  }
+
+  .card {
+    min-width: 200px;
+  }
 }
 
 .admin-layout .hamburger-button {
-    position: absolute;
-    top: 1rem;
-    left: 1rem;
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
 }
 
 .admin-layout .theme-toggle {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
 }
