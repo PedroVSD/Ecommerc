@@ -36,9 +36,29 @@
 
                 <div class="description-box">
                     @if(product.description)
-                        {{{ product.description.replaceAll('. ', '.<br><br>') }}}
+                        {{-- Quebra a string gigante em um array de 3 partes usando o ponto como separador --}}
+                        @let(infos = product.description.split('. '))
+                        
+                        <div class="meta-list">
+                            
+                            <div class="meta-item">
+                                <i class="fa-regular fa-calendar"></i>
+                                <span>{{ infos[0] || 'Data não informada' }}</span>
+                            </div>
+
+                            <div class="meta-item">
+                                <i class="fa-solid fa-star"></i>
+                                <span>{{ infos[1] || 'Sem avaliação' }}</span>
+                            </div>
+
+                            <div class="meta-item">
+                                <i class="fa-solid fa-gamepad"></i>
+                                <span>{{ infos[2] ? infos[2].replace('.', '') : 'Gênero não informado' }}</span>
+                            </div>
+
+                        </div>
                     @else
-                        Este produto não possui uma descrição detalhada.
+                        <p style="color: var(--text-secondary)">Este produto não possui detalhes técnicos.</p>
                     @endif
                 </div>
 

@@ -546,6 +546,42 @@ body {
   background-color: #555555;
 }
 
+/* =========================================
+   META DADOS DO JOGO (ICONES E TEXTO)
+   ========================================= */
+
+/* Removemos o fundo escuro da caixa antiga para ficar limpo como na referência **/
+.description-box {
+  background-color: transparent; 
+  border: none;
+  padding: 0;
+  margin-bottom: 2rem;
+  border-left: none; /* Removemos a borda colorida lateral antiga */
+}
+
+.meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Espaço entre as linhas */
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Espaço entre o ícone e o texto */
+  font-size: 1rem;
+  color: #bfbfbf; /* Cor do texto cinza claro (quase branco) */
+  font-weight: 500;
+}
+
+/* Estilo dos Ícones */
+.meta-item i {
+  width: 24px; /* Largura fixa para alinhar o texto perfeitamente */
+  text-align: center;
+  color: var(--accent-primary); /* Usa o Azul do seu tema */
+  font-size: 1.1rem;
+}
+
 /* ==================
    RESPONSIVIDADE
    ================== */
