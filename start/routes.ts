@@ -81,4 +81,5 @@ router.group(() => {
   router.get('/', [CartController, 'index']).as('cart.index')     // Ver o carrinho
   router.post('/add', [CartController, 'add']).as('cart.add')     // Adicionar item
   router.get('/remove/:id', [CartController, 'remove']).as('cart.remove') // Remover item
+  router.get('/update/:id/:action', [CartController, 'updateQuantity']).as('cart.update')
 }).prefix('/carrinho').use(middleware.auth())

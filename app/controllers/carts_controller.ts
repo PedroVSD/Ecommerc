@@ -30,7 +30,6 @@ export default class CartController {
     }
 
     // Adiciona ao carrinho
-    // Adiciona ao carrinho
     async add({ request, session, response }: HttpContext) {
         const productId = request.input('productId')
         const target = request.input('target') // Captura o destino (se houver)
@@ -71,6 +70,37 @@ export default class CartController {
         cart = cart.filter((item: any) => item.productId != productId)
         session.put('cart', cart)
 
+        return response.redirect().back()
+    }
+
+    async updateQuantity({ params, session, response }: HttpContext) {
+        const productId = parseInt(params.id)
+        const action = params.action // 'inc' (aumentar) ou 'dec' (diminuir)
+
+        let cart = session.get('cart', [])
+
+        // Encontra o item no array
+        const itemIndex = cart.findIndex((item: any) => item.productId === productId)
+
+        if (itemIndex > -1) {
+            if (action === 'inc') {
+                // Aumenta
+                cart[itemIndex].quantity += 1
+            } else if (action === 'dec') {
+                // Diminui
+                cart[itemIndex].quantity -= 1
+
+                // Se chegar a zero, remove do carrinho
+                if (cart[itemIndex].quantity <= 0) {
+                    cart.splice(itemIndex, 1)
+                }
+            }
+        }
+
+        // Salva o carrinho atualizado
+        session.put('cart', cart)
+
+        // Recarrega a página para atualizar os preços
         return response.redirect().back()
     }
 }
