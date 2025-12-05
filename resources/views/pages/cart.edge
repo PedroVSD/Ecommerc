@@ -14,10 +14,11 @@
     @!component('components/header')
     @!component('components/mobile-menu')
 
-    <main class="home-container" style="padding: 2rem 5%;">
+    <main class="home-container" style="padding: 1rem 5%;">
 
-        <div class="section-header">
-            <h2 class="section-title"><i class="fa-solid fa-cart-shopping"></i> Meu Carrinho</h2>
+        <div class="cart-page-header">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <h1>Meu Carrinho</h1>
         </div>
 
         @if(products.length === 0)

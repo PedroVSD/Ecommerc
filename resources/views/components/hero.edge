@@ -3,7 +3,7 @@
   @each((item, index) in destaques)
     <div class="hero-slide {{ index === 0 ? 'active' : '' }}" data-index="{{ index }}">
       
-      <div class="hero-image" style="background-image: url('{{ asset('images/capajogos/' + item.image) }}');"></div>
+      <div class="hero-image" style="background-image: url('{{ item.image.startsWith('http') ? item.image : asset('images/capajogos/' + item.image) }}');"></div>
       <div class="hero-overlay"></div>
 
       <div class="hero-content">

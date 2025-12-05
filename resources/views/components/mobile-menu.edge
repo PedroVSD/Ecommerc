@@ -13,12 +13,15 @@
     <ul>
       <li><a href="{{ route('home') }}" class="nav-item {{ request.matchesRoute('home') ? 'active' : '' }}"><i
             class="fa-solid fa-house"></i> <span class="nav-text">Início</span></a></li>
-      <li><a href="{{ route('users.index') }}"
-          class="nav-item {{ request.url().startsWith('/contas') ? 'active' : '' }}"><i class="fa-solid fa-users"></i>
-          <span class="nav-text">Contas</span></a></li>
-      <li><a href="{{ route('products.index') }}"
-          class="nav-item {{ request.url().startsWith('/products') ? 'active' : '' }}"><i
-            class="fa-solid fa-box-archive"></i> <span class="nav-text">Produtos</span></a></li>
+      
+      @if(auth.user && auth.user.is_admin)
+        <li><a href="{{ route('users.index') }}"
+            class="nav-item {{ request.url().startsWith('/contas') ? 'active' : '' }}"><i class="fa-solid fa-users"></i>
+            <span class="nav-text">Contas</span></a></li>
+        <li><a href="{{ route('products.index') }}"
+            class="nav-item {{ request.url().startsWith('/products') ? 'active' : '' }}"><i
+              class="fa-solid fa-box-archive"></i> <span class="nav-text">Produtos</span></a></li>
+      @end
       <li><a href="#" class="nav-item"><i class="fa-solid fa-tags"></i> <span class="nav-text">Ofertas</span></a></li>
       <li><a href="#" class="nav-item"><i class="fa-solid fa-calendar-days"></i> <span
             class="nav-text">Pré-vendas</span></a></li>
