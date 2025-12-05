@@ -35,6 +35,7 @@ router.post('/login', [AuthController, 'login']).as('auth.login')
 router.get('/criar-conta', [UsersController, 'create']).as('users.create')
 router.post('/cadastro', [UsersController, 'store']).as('users.store')
 
+router.get('/genre/:name', [ProductsController, 'filterByGenre']).as('products.genre')
 
 // ==========================================
 // 2. ROTAS DE USUÁRIO COMUM (Precisa estar logado)

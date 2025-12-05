@@ -216,4 +216,17 @@ export default class ProductsController {
 
     return response.json(products)
   }
+
+  public async filterByGenre({ params, view }: HttpContext) {
+    const genreName = params.name
+
+    const products = await Product.query()
+      .whereLike('description', `%${genreName}%`) 
+      .orderBy('name', 'asc')
+
+    return view.render('pages/products/genre', { 
+      products, 
+      genre: genreName 
+    })
+  }
 }

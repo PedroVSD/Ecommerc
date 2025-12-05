@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ genre }} - Jogos | Vai Jogando</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  @vite(['resources/js/tema.js', 'resources/css/admin.css', 'resources/css/home.css'])
+</head>
+<body>
+
+  @!component('components/header')
+  @!component('components/mobile-menu')
+
+  <main class="home-container" style="padding: 2rem 5%;">
+    
+    <div class="section-header" style="margin-top: 120px;">
+      <h2 class="section-title">
+        <i class="fa-solid fa-layer-group"></i> 
+        Jogos de: <span style="color: var(--accent-primary); margin-left: 10px; text-transform: capitalize;">{{ genre }}</span>
+      </h2>
+    </div>
+
+    @if(products.length === 0)
+      <div style="text-align: center; padding: 4rem; color: var(--text-secondary);">
+        <i class="fa-regular fa-face-sad-tear" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+        <h3>Nenhum jogo encontrado para este gênero.</h3>
+        <a href="{{ route('home') }}" class="btn btn-secondary" style="margin-top: 1rem;">Voltar</a>
+      </div>
+    @else
+      <div class="products-grid">
+        @each(product in products)
+          @!component('components/game-card', {
+            id: product.id,
+            title: product.name,
+            platform: Array.isArray(product.platform) ? product.platform.join(', ') : product.platform,
+            price: product.price.toLocaleString('pt-BR', { minimumFractionDigits: 2 }),
+            oldPrice: (product.price * 1.3).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+            image: product.image && product.image.startsWith('http') ? product.image : asset('uploads/' + (product.image || 'default.png'))
+          })
+        @end
+      </div>
+    @endif
+
+  </main>
+
+  @include('components/footer')
+
+</body>
+</html>

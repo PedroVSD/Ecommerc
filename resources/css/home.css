@@ -1182,11 +1182,12 @@ footer {
 
 /* Preço (Centralizado) */
 .price-row {
-  margin-top: auto; /* Empurra tudo isso para o fundo do card */
+  margin-top: auto;
   display: flex;
-  align-items: center;
-  justify-content: center; /* Centraliza horizontalmente */
-  gap: 10px;
+  flex-direction: column; /* <--- ISSO REALIZA A MUDANÇA PARA VÊRTICAL */
+  align-items: center;    /* Centraliza os preços horizontalmente */
+  justify-content: center;
+  gap: 2px;              /* <--- Reduzi o espaço entre eles para ficarem mais juntos */
   margin-bottom: 1rem;
 }
 
