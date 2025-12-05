@@ -32,7 +32,7 @@ input.addEventListener('input', function () {
                     // Cria o item da lista (link para detalhes)
                     // IMPORTANTE: Ajuste a rota se não for /products/show/
                     html += `
-              <a href="/products/show/${game.id}" class="search-item">
+              <a href="/products/${game.id}" class="search-item">
                 <img src="${imgUrl}" alt="${game.name}">
                 <div class="search-info">
                   <span class="search-title">${game.name}</span>

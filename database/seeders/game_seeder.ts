@@ -1,9 +1,10 @@
 import { BaseSeeder } from '@adonisjs/lucid/seeders'
 import Product from '#models/product'
+import env from '#start/env'
 
 export default class extends BaseSeeder {
   async run() {
-    const apiKey = '343d6ef9aa694c9bb1ca445009389517' 
+    const apiKey = env.get('RAWG_API_KEY')
     
     // CONFIGURAÇÕES DA META
     const totalGamesWanted = 100 // <--- QUANTOS JOGOS VOCÊ QUER NO TOTAL
