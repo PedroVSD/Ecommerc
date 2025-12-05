@@ -4,6 +4,7 @@ import Product from '#models/product'
 import { productValidator } from '#validators/product_validator'
 import app from '@adonisjs/core/services/app' 
 import { cuid } from '@adonisjs/core/helpers'
+import env from '#start/env'
 
 export default class ProductsController {
   /**
@@ -152,7 +153,7 @@ export default class ProductsController {
 
   public async searchGame({ request, response }: HttpContext) {
     const name = request.input('name')
-    const apiKey = '343d6ef9aa694c9bb1ca445009389517' // <--- Coloque a chave ou use env.get('RAWG_KEY')
+    const apiKey = env.get('RAWG_API_KEY')
 
     if (!name) return response.badRequest({ error: 'Nome é obrigatório' })
 

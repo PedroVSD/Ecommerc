@@ -19,21 +19,21 @@ export default class HomeController {
     // Dica: Use nomes exatos para a busca da API ser precisa
       let destaques = [
         {
-          id: 4, // ID do produto no SEU banco (para o link funcionar)
+          id: 101, // ID do produto no SEU banco (para o link funcionar)
           title: 'God of War: Ragnarök',
           description: 'O Fimbulwinter já começou. Junte-se a Kratos e Atreus.',
           price: '299,90',
           image: 'default_hero.jpg' // Será substituída pela API
         },
         {
-          id: 6,
+          id: 9,
           title: 'Red Dead Redemption 2',
           description: 'Retorne como Arthur Morgan e a gangue Van der Linde.',
           price: '159,90',
           image: 'default_hero.jpg'
         },
         {
-          id: 8,
+          id: 102,
           title: 'Battlefield 2042',
           description: 'Um jogo de tiro em primeira pessoa que marca o retorno à guerra total.',
           price: '349,90',
