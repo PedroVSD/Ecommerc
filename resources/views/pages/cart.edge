@@ -107,9 +107,14 @@
                         minimumFractionDigits: 2 }) }}</span>
                 </div>
 
-                <button class="btn btn-primary" style="width: 100%; margin-top: 1.5rem; justify-content: center;">
-                    <i class="fa-solid fa-check"></i> Finalizar Compra
-                </button>
+                <form action="{{ route('checkout.create') }}" method="POST">
+                    {{ csrfField() }}
+
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; margin-top: 1.5rem; justify-content: center; padding: 12px; font-size: 1.1rem;">
+                        <i class="fa-solid fa-credit-card"></i> Finalizar Compra
+                    </button>
+                </form>
                 <a href="{{ route('home') }}" class="btn btn-secondary"
                     style="width: 100%; margin-top: 0.5rem; justify-content: center;">
                     Continuar Comprando

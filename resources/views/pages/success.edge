@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido Confirmado - Vai Jogando</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  @vite(['resources/js/tema.js', 'resources/css/admin.css', 'resources/css/home.css'])
+</head>
+<body>
+
+@!component('components/header')
+@!component('components/mobile-menu')
+
+<main class="home-container" style="display: flex; justify-content: center; align-items: center; min-height: 80vh; padding: 2rem;">
+    
+    <div style="background: var(--bg-secondary); padding: 3rem; border-radius: 12px; border: 1px solid var(--border-primary); max-width: 600px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+        
+        <i class="fa-solid fa-circle-check" style="font-size: 5rem; color: var(--accent-success); margin-bottom: 1.5rem;"></i>
+        
+        <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">Pagamento Aprovado!</h1>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.1rem;">
+            Obrigado pela sua compra. Seu pedido <strong>#{{ order.id }}</strong> foi confirmado e já está sendo processado.
+        </p>
+        
+        <div style="background: var(--bg-primary); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+            <p style="font-size: 1.2rem; font-weight: bold;">
+                Total Pago: <span style="color: var(--accent-success);">R$ {{ order.totalAmount.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) }}</span>
+            </p>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 5px;">ID da Transação: {{ order.stripeSessionId.slice(-10) }}...</p>
+        </div>
+
+        <a href="{{ route('home') }}" class="btn btn-primary">
+            <i class="fa-solid fa-house"></i> Voltar para a Loja
+        </a>
+    </div>
+
+</main>
+
+@include('components/footer')
+
+</body>
+</html>

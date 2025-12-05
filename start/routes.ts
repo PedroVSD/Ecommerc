@@ -13,6 +13,7 @@ const ProductsController = () => import('#controllers/products_controller')
 const AuthController = () => import('#controllers/auth_controller')
 const HomeController = () => import('#controllers/home_controller')
 const CartController = () => import('#controllers/carts_controller')
+const CheckoutController = () => import('#controllers/checkouts_controller')
 
 // ==========================================
 // 1. ROTAS PÚBLICAS (Qualquer um acessa)
@@ -84,3 +85,13 @@ router.group(() => {
   router.get('/remove/:id', [CartController, 'remove']).as('cart.remove') // Remover item
   router.get('/update/:id/:action', [CartController, 'updateQuantity']).as('cart.update')
 }).prefix('/carrinho').use(middleware.auth())
+
+//Rotas do stripe
+router.group(() => {
+    // Rota que redireciona para o Stripe (POST)
+    router.post('/create-session', [CheckoutController, 'createSession']).as('checkout.create')
+    
+    // Rota de retorno de Sucesso (GET)
+    router.get('/success', [CheckoutController, 'success']).as('checkout.success')
+    
+}).prefix('/checkout').use(middleware.auth()) // Protegido por login
