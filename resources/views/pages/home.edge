@@ -7,7 +7,7 @@
   <title>Vai Jogando Games</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-  @vite(['resources/js/tema.js', 'resources/css/admin.css', 'resources/css/home.css', 'resources/js/carrinho.js'])
+  @vite(['resources/js/tema.js', 'resources/css/admin.css', 'resources/css/home.css', 'resources/js/carrinho.js', 'resources/js/genre-filter.js'])
 </head>
 
 <body>
@@ -22,13 +22,30 @@
     <section class="section-container">
       <h2 class="section-title">Navegue por Gênero</h2>
       <div class="genre-grid">
-        <a href="{{ route('products.genre', { name: 'Action' }) }}" class="genre-card action"><i class="fa-solid fa-gun"></i> Ação</a>
-        <a href="{{ route('products.genre', { name: 'RPG' }) }}" class="genre-card rpg"><i class="fa-solid fa-dragon"></i> RPG</a>
-        <a href="{{ route('products.genre', { name: 'Sports' }) }}" class="genre-card sports"><i class="fa-solid fa-futbol"></i> Esportes</a>
-        <a href="{{ route('products.genre', { name: 'Racing' }) }}" class="genre-card racing"><i class="fa-solid fa-flag-checkered"></i> Corrida</a>
-        <a href="{{ route('products.genre', { name: 'Horror' }) }}" class="genre-card horror"><i class="fa-solid fa-ghost"></i> Terror</a>
-        <a href="{{ route('products.genre', { name: 'Strategy' }) }}" class="genre-card strategy"><i class="fa-solid fa-chess"></i> Estratégia</a>
-      </div>
+  <a href="{{ route('products.genre', { name: 'Action' }) }}" class="genre-card action">
+    <i class="fa-solid fa-gun"></i> Ação
+  </a>
+  
+  <a href="{{ route('products.genre', { name: 'RPG' }) }}" class="genre-card rpg">
+    <i class="fa-solid fa-dragon"></i> RPG
+  </a>
+  
+  <a href="{{ route('products.genre', { name: 'Sports' }) }}" class="genre-card sports">
+    <i class="fa-solid fa-futbol"></i> Esportes
+  </a>
+  
+  <a href="{{ route('products.genre', { name: 'Racing' }) }}" class="genre-card racing">
+    <i class="fa-solid fa-flag-checkered"></i> Corrida
+  </a>
+  
+  <a href="{{ route('products.genre', { name: 'Shooter' }) }}" class="genre-card horror">
+    <i class="fa-solid fa-ghost"></i> Tiro
+  </a>
+  
+  <a href="{{ route('products.genre', { name: 'Strategy' }) }}" class="genre-card strategy">
+    <i class="fa-solid fa-chess"></i> Estratégia
+  </a>
+</div>
     </section>
 
     <section class="section-container">

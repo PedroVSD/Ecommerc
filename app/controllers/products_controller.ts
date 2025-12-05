@@ -182,25 +182,38 @@ export default class ProductsController {
     }
   }
 
+// app/controllers/products_controller.ts
+
   async search({ request, response, view }: HttpContext) {
     const term = request.input('q')
+    const genre = request.input('genre') // <--- Pega o gênero da URL
     const page = request.input('page', 1)
     const limit = 20
 
-    // Se o usuário acessar /search sem digitar nada, volta pra home
-    if (!term) {
+    // Se não tem busca nem filtro, volta pra home
+    if (!term && !genre) {
       return response.redirect().toRoute('home') 
     }
 
-    // Busca no banco onde o nome OU descrição parecem com o termo
-    const products = await Product.query()
-      .where('name', 'LIKE', `%${term}%`)
-      .orWhere('description', 'LIKE', `%${term}%`)
-      .orderBy('id', 'desc') // Ordena pelos mais recentes
-      .paginate(page, limit)
+    const query = Product.query().orderBy('id', 'desc')
 
-    // Renderiza a view de busca
-    return view.render('pages/search', { products, term })
+    // 1. Filtro por Nome (Barra de busca)
+    if (term) {
+      query.where((q) => {
+        q.where('name', 'LIKE', `%${term}%`)
+         .orWhere('description', 'LIKE', `%${term}%`)
+      })
+    }
+
+    // 2. Filtro por Gênero (Botões da Home)
+    if (genre) {
+      query.where('genre', genre)
+    }
+
+    const products = await query.paginate(page, limit)
+
+    // 3. IMPORTANTE: Retorna a VIEW, não JSON
+    return view.render('pages/search', { products, term, genre })
   }
 
   async liveSearch({ request, response }: HttpContext) {
@@ -221,13 +234,27 @@ export default class ProductsController {
   public async filterByGenre({ params, view }: HttpContext) {
     const genreName = params.name
 
+    // 1) Try case-insensitive exact match on the `genre` column
     const products = await Product.query()
-      .whereLike('description', `%${genreName}%`) 
+      .whereRaw('LOWER(genre) = ?', [genreName.toLowerCase()])
       .orderBy('name', 'asc')
 
-    return view.render('pages/products/genre', { 
-      products, 
-      genre: genreName 
+    // 2) If nothing was found, fallback to partial matches in `genre` or `description`
+    if (products.length === 0) {
+      const fallback = await Product.query()
+        .whereLike('genre', `%${genreName}%`)
+        .orWhere('description', 'LIKE', `%${genreName}%`)
+        .orderBy('name', 'asc')
+
+      return view.render('pages/products/genre', {
+        products: fallback,
+        genre: genreName
+      })
+    }
+
+    return view.render('pages/products/genre', {
+      products,
+      genre: genreName
     })
   }
 }

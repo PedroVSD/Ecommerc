@@ -18,9 +18,14 @@
   <section class="section-container">
     <div class="section-header search-header">
       <h1 class="section-title">
-        <i class="fa-solid fa-magnifying-glass"></i> 
-        Resultados para "<span style="color: var(--accent-primary);">{{ term }}</span>"
-      </h1>
+    <i class="fa-solid fa-magnifying-glass"></i> 
+    
+    @if(term)
+      Resultados para "<span style="color: var(--accent-primary);">{{ term }}</span>"
+    @elseif(genre)
+      Jogos de <span style="color: var(--accent-primary);">{{ genre }}</span>
+    @end
+  </h1>
       
       <span class="result-count">
         <strong>{{ products.total }}</strong> 
@@ -59,7 +64,7 @@
         <div class="pagination-container" style="justify-content: center; margin-top: 3rem;">
           <div class="pagination-links">
             @each(anchor in products.getUrlsForRange(1, products.lastPage))
-              <a href="{{ route('products.search.tela', {}, { qs: { page: anchor.page, q: term } }) }}" 
+              <a href="{{ route('products.search', {}, { qs: { page: anchor.page, q: term, genre: genre } }) }}" 
                  class="page-link {{ anchor.isActive ? 'active' : '' }}">
                 {{ anchor.page }}
               </a>

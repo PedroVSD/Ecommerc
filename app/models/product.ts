@@ -17,6 +17,9 @@ export default class Product extends BaseModel {
   @column()
   declare image: string | null
 
+  @column()
+  declare genre: string | null
+
   @column({
     // Quando salvar no banco: Converte o Array ['PC', 'PS5'] para String '["PC","PS5"]'
     prepare: (value: string[]) => JSON.stringify(value),

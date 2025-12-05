@@ -51,6 +51,7 @@ export default class extends BaseSeeder {
             name: game.name,
             price: parseFloat(randomPrice),
             image: game.background_image, // URL da API
+            genre: game.genres && game.genres.length > 0 ? game.genres[0].name : 'Outros',
             description: `Um sucesso lançado em ${game.released}. Avaliação média: ${game.rating}/5.`,
             platform: uniquePlatforms
           })
