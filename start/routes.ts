@@ -14,6 +14,7 @@ const AuthController = () => import('#controllers/auth_controller')
 const HomeController = () => import('#controllers/home_controller')
 const CartController = () => import('#controllers/carts_controller')
 const CheckoutController = () => import('#controllers/checkouts_controller')
+const OrdersController = () => import('#controllers/orders_controller')
 
 // ==========================================
 // 1. ROTAS PÚBLICAS (Qualquer um acessa)
@@ -95,3 +96,6 @@ router.group(() => {
     router.get('/success', [CheckoutController, 'success']).as('checkout.success')
     
 }).prefix('/checkout').use(middleware.auth()) // Protegido por login
+
+//Rotas do histórico dos pedidos
+router.get('/meus-pedidos', [OrdersController, 'index']).as('orders.history').use(middleware.auth())

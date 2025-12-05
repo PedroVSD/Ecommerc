@@ -85,7 +85,7 @@ export default class CheckoutController {
         // Tenta achar um pedido recente com esse session_id para mostrar
         const existingOrder = await Order.findBy('stripe_session_id', sessionId)
         if (existingOrder) {
-            return view.render('pages/success', { order: existingOrder })
+            return view.render('pages/orders/success', { order: existingOrder })
         }
         return response.redirect().toRoute('home')
     }
@@ -115,6 +115,6 @@ export default class CheckoutController {
     await cart.delete()
 
     // D. Renderiza a tela de agradecimento
-    return view.render('pages/success', { order })
+    return view.render('pages/orders/success', { order })
   }
 }
