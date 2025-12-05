@@ -2,6 +2,9 @@ import type { HttpContext } from '@adonisjs/core/http'
 import { platform } from 'os'
 import { title } from 'process'
 import Product from '#models/product'
+import env from '#start/env'
+
+let imagesCache: Record<string, string> = {}
 
 export default class HomeController {
     public async index({ view, request, response, auth }: HttpContext) {
@@ -10,7 +13,7 @@ export default class HomeController {
     
     // 1. DESTAQUES (Mantendo fixo/estático como você pediu)
     // Isso garante que o carrossel fique bonito com as imagens de banner
-      const apiKey = '343d6ef9aa694c9bb1ca445009389517' // Sua chave RAWG
+      const apiKey = env.get('RAWG_API_KEY') // Sua chave RAWG
 
     // 1. Lista base dos destaques (Sem a imagem fixa, ou com uma de fallback)
     // Dica: Use nomes exatos para a busca da API ser precisa
@@ -41,18 +44,30 @@ export default class HomeController {
       // 2. Buscar imagens na RAWG dinamicamente
       // Usamos Promise.all para fazer as 3 buscas ao mesmo tempo (mais rápido)
       await Promise.all(destaques.map(async (game) => {
+      
+        // 1. Verifica se já temos essa imagem no cache
+        if (imagesCache[game.title]) {
+          game.image = imagesCache[game.title]
+          // console.log(`Usando cache para: ${game.title}`) // Descomente para testar
+          return // Pula a busca na API
+        }
+
+        // 2. Se não tem no cache, busca na API
         try {
-          // Busca o jogo pelo nome na API
           const response = await fetch(`https://api.rawg.io/api/games?key=${apiKey}&search=${encodeURIComponent(game.title)}&page_size=1`)
           const data = await response.json()
 
-          // Se achou algum resultado, pega a imagem de fundo
           if (data.results && data.results.length > 0) {
-            game.image = data.results[0].background_image
+            const imageUrl = data.results[0].background_image
+            
+            // Salva no objeto do jogo
+            game.image = imageUrl
+            
+            // Salva no Cache para a próxima vez
+            imagesCache[game.title] = imageUrl
           }
         } catch (error) {
-          console.error(`Erro ao buscar imagem para ${game.title}:`, error)
-          // Mantém a imagem padrão ou define uma local em caso de erro
+          console.error(`Erro ao buscar na API: ${game.title}`)
         }
       }))
     // 2. Ofertas
