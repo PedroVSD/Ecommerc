@@ -942,3 +942,20 @@ body {
     flex-direction: column;
   }
 }
+
+/* Garante que o container interno (span) alinhe o ícone e texto */
+.theme-toggle-list span {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* LÓGICA DE VISIBILIDADE: */
+
+[data-theme="light"] .theme-toggle-list .sun {
+  display: none !important;
+}
+
+[data-theme="dark"] .theme-toggle-list .moon {
+  display: none !important;
+}

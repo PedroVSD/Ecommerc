@@ -209,6 +209,9 @@
 /* =============================================== */
 
 .promo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   max-width: 28rem;
   padding-right: 2rem;
   text-align: center;
@@ -222,6 +225,10 @@
 }
 
 .signup-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   text-align: center;
   margin-bottom: 2rem;
 }

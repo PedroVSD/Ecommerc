@@ -2,8 +2,8 @@
 
 <div class="menu-panel">
   <label for="menu-toggle" class="close-button">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <line x1="18" y1="6" x2="6" y2="18"></line>
       <line x1="6" y1="6" x2="18" y2="18"></line>
     </svg>
@@ -13,14 +13,14 @@
     <ul>
       <li><a href="{{ route('home') }}" class="nav-item {{ request.matchesRoute('home') ? 'active' : '' }}"><i
             class="fa-solid fa-house"></i> <span class="nav-text">Início</span></a></li>
-      
+
       @if(auth.user && auth.user.is_admin)
-        <li><a href="{{ route('users.index') }}"
-            class="nav-item {{ request.url().startsWith('/contas') ? 'active' : '' }}"><i class="fa-solid fa-users"></i>
-            <span class="nav-text">Contas</span></a></li>
-        <li><a href="{{ route('products.index') }}"
-            class="nav-item {{ request.url().startsWith('/products') ? 'active' : '' }}"><i
-              class="fa-solid fa-box-archive"></i> <span class="nav-text">Produtos</span></a></li>
+      <li><a href="{{ route('users.index') }}"
+          class="nav-item {{ request.url().startsWith('/contas') ? 'active' : '' }}"><i class="fa-solid fa-users"></i>
+          <span class="nav-text">Contas</span></a></li>
+      <li><a href="{{ route('products.index') }}"
+          class="nav-item {{ request.url().startsWith('/products') ? 'active' : '' }}"><i
+            class="fa-solid fa-box-archive"></i> <span class="nav-text">Produtos</span></a></li>
       @end
       <li><a href="#" class="nav-item"><i class="fa-solid fa-tags"></i> <span class="nav-text">Ofertas</span></a></li>
       <li><a href="#" class="nav-item"><i class="fa-solid fa-calendar-days"></i> <span
@@ -65,6 +65,20 @@
       </li>
 
       <li>
+        <button type="button" class="nav-item theme-toggle-list" id="theme-toggle-sidebar"
+          style="width: 100%; border: none;">
+
+          <span class="sun" style="display: flex; align-items: center; width: 100%;">
+            <i class="fa-solid fa-sun"></i>
+            <span class="nav-text">Modo Claro</span>
+          </span>
+
+          <span class="moon" style="display: flex; align-items: center; width: 100%;">
+            <i class="fa-solid fa-moon"></i>
+            <span class="nav-text">Modo Escuro</span>
+          </span>
+
+        </button>
         <form action="{{ route('auth.logout') }}" method="POST" style="display: contents;">
           {{ csrfField() }}
           <button type="submit" class="nav-item-logout">
