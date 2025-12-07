@@ -1,0 +1,80 @@
+/* =======================================================
+   DESIGN TOKENS - Variáveis CSS Globais
+   ======================================================= */
+
+:root {
+  /* === TEMA CLARO (Default) === */
+  
+  /* Backgrounds */
+  --bg-primary: #F2F3F5;        /* Fundo principal da página */
+  --bg-secondary: #FFFFFF;      /* Fundo de cards, formulários, headers */
+  
+  /* Textos */
+  --text-primary: #1E1E1E;      /* Texto principal */
+  --text-secondary: #6B7280;    /* Texto secundário, ícones, placeholders */
+  --text-on-accent: #FFFFFF;    /* Texto sobre botões/backgrounds coloridos */
+  
+  /* Bordas */
+  --border-primary: #E5E7EB;    /* Bordas sutis */
+  
+  /* Cores de Acento */
+  --accent-primary: #0F26A6;    /* Azul principal */
+  --accent-secondary: #F62313;  /* Vermelho */
+  --accent-danger: #F60E1D;     /* Vermelho (erros/deletar) */
+  --accent-warning: #F97316;    /* Laranja (avisos) */
+  --accent-rating: #F97316;     /* Laranja (ratings) */
+  --accent-success: #10B981;    /* Verde (sucesso) */
+}
+
+[data-theme="dark"] {
+  /* === TEMA ESCURO === */
+  
+  /* Backgrounds */
+  /*--bg-primary: #0F172A;*/
+  /*--bg-secondary: #1E293B;*/
+  --bg-primary: #0D0D0D;
+  --bg-secondary: #10151C;
+  
+  /* Textos */
+  --text-primary: #FCFFFF;
+  --text-secondary: #9CA3AF;
+  --text-on-accent: #FFFFFF;
+  
+  /* Bordas */
+  --border-primary: #374151;
+  
+  /* Cores de Acento (versões mais claras para dark mode) */
+  --accent-primary: #0F26A6;
+  --accent-secondary: #F87171;
+  --accent-danger: #F87171;
+  --accent-warning: #FB923C;
+  --accent-rating: #FB923C;
+  --accent-success: #34D399;
+}
+/*Cores da F1*/
+
+rbr{
+--cor01: #FFFB01;
+--cor03: #FBE63F;
+
+--cor02: #0F26A6;
+
+--cor04: #F62313;
+--cor05: #F60E1D;
+
+--cor06: #10151C;
+--cor10: #1D2B44;
+--cor11: #2D3347;
+
+--cor07: #DDDBE5;
+--cor08: #DCE5EE;
+--cor09: #FCFFFF;
+}
+
+mercedes{
+--cor01:#6BBFB7 ;
+--cor02:#9BF2EA ;
+--cor03:#F0F2F2 ;
+--cor04:#262626 ;
+--cor05:#0D0D0D ;
+}

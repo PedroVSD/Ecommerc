@@ -1,52 +1,10 @@
-/* ==================
-   PALETA DE CORES GLOBAL (DESIGN TOKENS)
-   ================== */
-:root {
-  /* Tema Claro (Default) */
-  --bg-primary: #F2F3F5;        /* Fundo principal da página */
-  --bg-secondary: #FFFFFF;      /* Fundo de cards, formulários, headers */
-  --text-primary: #1E1E1E;      /* Texto principal */
-  --text-secondary: #6B7280;    /* Texto "muted", ícones, placeholders */
-  --border-primary: #E5E7EB;    /* Bordas sutis */
-  --text-on-accent: #FFFFFF;    /* Texto para usar sobre botões coloridos */
+/* =======================================================
+   APP STYLES - Páginas de Login/Signup e Públicas
+   ======================================================= */
 
-  /* Cores de Acento (Light) */
-  --accent-primary: #3B82F6;   /* Azul */
-  --accent-danger: #EF4444;    /* Vermelho (para erros) */
-  --accent-warning: #F97316;   /* Laranja */
-  --accent-success: #10B981;   /* Verde */
-}
-
-[data-theme="dark"] {
-  /* Tema Escuro */
-  --bg-primary: #0F172A;
-  --bg-secondary: #1E293B;
-  --text-primary: #F9FAFB;
-  --text-secondary: #9CA3AF;
-  --border-primary: #374151;
-  --text-on-accent: #FFFFFF;
-
-  /* Cores de Acento (Dark) */
-  --accent-primary: #60A5FA;
-  --accent-danger: #F87171;
-  --accent-warning: #FB923C;
-  --accent-success: #34D399;
-}
-
-/* ==================
-   RESETS GLOBAIS
-   ================== */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: 'Instrument Sans', sans-serif;
-  background-color: var(--bg-primary);
-  color: var(--text-primary); /* MUDOU (era text-secondary) */
-}
+/* Importa variáveis e reset base */
+@import url('_variables.css');
+@import url('_reset.css');
 
 /* ==================
    ESTRUTURA LOGIN/SIGNUP

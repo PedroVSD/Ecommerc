@@ -1,56 +1,13 @@
 /* =======================================================
-   1. Variáveis e Reset Básico (DESIGN TOKENS)
+   ADMIN STYLES - Painel Administrativo
    ======================================================= */
 
-/* PALETA DE CORES */
-:root {
-  /* Tema Claro (Default) */
-  --bg-primary: #F2F3F5;
-  --bg-secondary: #FFFFFF;
-  --text-primary: #1E1E1E;
-  --text-secondary: #6B7280;
-  --border-primary: #E5E7EB;
-  --text-on-accent: #FFFFFF;
-
-  /* Cores de Acento */
-  --accent-primary: #3B82F6;
-  --accent-secondary: #EF4444;
-  --accent-rating: #F97316;
-  --accent-success: #10B981;
-  --accent-danger: #EF4444;
-}
-
-[data-theme="dark"] {
-  /* Tema Escuro */
-  --bg-primary: #0F172A;
-  --bg-secondary: #1E293B;
-  --text-primary: #F9FAFB;
-  --text-secondary: #9CA3AF;
-  --border-primary: #374151;
-  --text-on-accent: #FFFFFF;
-
-  /* Cores de Acento (Versão Dark) */
-  --accent-primary: #60A5FA;
-  --accent-secondary: #F87171;
-  --accent-rating: #FB923C;
-  --accent-success: #34D399;
-  --accent-danger: #F87171;
-}
-
-/* RESET */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
+/* Importa variáveis e reset base */
+@import url('_variables.css');
+@import url('_reset.css');
 
 body {
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    min-height: 100vh;
     display: flex;
-    overflow-x: hidden;
 }
 
 /* =======================================================

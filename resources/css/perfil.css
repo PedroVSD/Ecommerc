@@ -1,29 +1,12 @@
-/*Perfil*/
+/* =======================================================
+   PERFIL STYLES - Página de Perfil do Usuário
+   ======================================================= */
 
-:root {
-    --background-dark: #121212;
-    --primary-blue: #00aaff;
-    --blue-hover: #0088cc;
-    --danger-red: #ff4757;
-    --text-light: #f0f0f0;
-    --text-gray: #a0a0a0;
-    --glass-bg: rgba(44, 44, 44, 0.6);
-    --glass-border: rgba(255, 255, 255, 0.1);
-    --progress-bar-bg: #444;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
+/* Importa variáveis e reset base */
+@import url('_variables.css');
+@import url('_reset.css');
 
 body {
-    background-color: var(--background-dark);
-    background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
-    color: var(--text-light);
-    min-height: 100vh;
     display: flex;
 }
 
