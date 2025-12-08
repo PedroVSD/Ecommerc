@@ -1,0 +1,110 @@
+/* =======================================================
+   CORREÇÃO DOS BOTÕES DE TEMA (Sidebar e Menu Usuário)
+   ======================================================= */
+
+/* --- 1. LÓGICA DE VISIBILIDADE (A Mágica) --- */
+/* Isso faz com que apareça APENAS o botão de trocar (Oposto do atual) */
+
+/* Garante que o container interno (span) alinhe o ícone e texto */
+.theme-toggle-list span {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* Se o site está CLARO, esconde o SOL (opção atual) e mostra a LUA */
+[data-theme="light"] .theme-toggle-list .sun {
+    display: none !important;
+}
+
+/* Se o site está ESCURO, esconde a LUA (opção atual) e mostra o SOL */
+[data-theme="dark"] .theme-toggle-list .moon {
+    display: none !important;
+}
+
+
+/* --- 2. ESTILO PARA A SIDEBAR (Menu Lateral Esquerdo) --- */
+/* Esse bloco faz o botão parecer um item nativo da sidebar */
+
+.sidebar .theme-toggle-list {
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    padding: 1rem 1.5rem; /* Mesmo padding dos outros links */
+    
+    color: var(--text-secondary); /* Cor cinza padrão */
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    
+    display: flex;
+    align-items: center;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* Ícone da Sidebar */
+.sidebar .theme-toggle-list i {
+    font-size: 1.4rem;
+    min-width: 30px;
+    text-align: center;
+    margin-right: 0; /* O espaçamento é feito pelo texto, igual aos links */
+}
+
+/* Texto da Sidebar (Animação de aparecer/sumir) */
+.sidebar .theme-toggle-list .nav-text {
+    margin-left: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    white-space: nowrap;
+}
+
+/* Mostra o texto quando passa o mouse na sidebar */
+.sidebar:hover .theme-toggle-list .nav-text {
+    opacity: 1;
+}
+
+/* Hover do botão na Sidebar (Fica Azul) */
+.sidebar .theme-toggle-list:hover {
+    background-color: var(--accent-primary);
+    color: var(--text-on-accent);
+}
+
+
+/* --- 3. ESTILO PARA O DROPDOWN (Menu de Usuário Direito) --- */
+/* Esse bloco conserta o botão dentro do menu do perfil */
+
+.user-dropdown-menu .theme-toggle-list {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text-primary); /* Texto normal */
+    transition: all 0.2s ease;
+}
+
+/* Ícone do Dropdown */
+.user-dropdown-menu .theme-toggle-list i {
+    width: 24px;
+    text-align: center;
+    margin-right: 12px;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+}
+
+/* Hover do botão no Dropdown (Fundo sutil + Texto Azul) */
+.user-dropdown-menu .theme-toggle-list:hover {
+    background-color: var(--bg-primary);
+    color: var(--accent-primary);
+}
+
+.user-dropdown-menu .theme-toggle-list:hover i {
+    color: var(--accent-primary);
+}
