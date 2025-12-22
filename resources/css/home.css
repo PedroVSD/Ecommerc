@@ -1,14 +1,74 @@
-/* =======================================================
-   HOME STYLES - Interface Pública da Loja
-   ======================================================= */
+/* Importar variáveis do app.css (se ainda for necessário) */
+@import url('app.css');
 
-/* Importa variáveis e reset base */
-@import url('_variables.css');
-@import url('_reset.css');
+/* ==================
+   PALETA DE CORES (DESIGN TOKENS)
+   ================== */
+:root {
+  /* Tema Claro (Default) */
+  --bg-primary: #F2F3F5;
+  --bg-secondary: #FFFFFF;
+  /* Para cards, headers, painéis */
+  --text-primary: #1E1E1E;
+  --text-secondary: #6B7280;
+  /* Cor "muted" para placeholders, etc. */
+  --border-primary: #E5E7EB;
+  /* Cor de borda sutil */
+  --text-on-accent: #FFFFFF;
+  /* Texto para usar em botões coloridos */
+
+  /* Cores de Acento */
+  --accent-primary: #3B82F6;
+  /* Mapeado do accent-blue */
+  --accent-secondary: #EF4444;
+  /* Mapeado do accent-red */
+  --accent-rating: #F97316;
+  /* Mapeado do accent-orange */
+  --accent-success: #10B981;
+  /* Mapeado do accent-green */
+}
+
+[data-theme="dark"] {
+  /* Tema Escuro */
+  --bg-primary: #0F172A;
+  --bg-secondary: #1E293B;
+  /* Para cards, headers, painéis */
+  --text-primary: #F9FAFB;
+  --text-secondary: #9CA3AF;
+  /* Cor "muted" (mais clara) */
+  --border-primary: #374151;
+  /* Cor de borda (mais clara) */
+  --text-on-accent: #FFFFFF;
+  /* Geralmente permanece branco */
+
+  /* Cores de Acento (Versão Dark) */
+  --accent-primary: #60A5FA;
+  /* Mapeado do accent-blue */
+  --accent-secondary: #F87171;
+  /* Mapeado do accent-red */
+  --accent-rating: #FB923C;
+  /* Mapeado do accent-orange */
+  --accent-success: #34D399;
+  /* Mapeado do accent-green */
+}
+
+
+/* ==================
+   RESETS GLOBAIS
+   ================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: sans-serif;
   display: flex;
   flex-direction: column;
+  min-height: 100vh;
 }
 
 /* ==================
@@ -634,8 +694,8 @@ footer {
 }
 
 /* Lógica de Visibilidade (Sol/Lua) */
-[data-theme="light"] .theme-toggle-list .sun { display: none !important; }
-[data-theme="dark"]  .theme-toggle-list .moon  { display: none !important; }
+[data-theme="light"] .theme-toggle-list .moon { display: none; }
+[data-theme="dark"]  .theme-toggle-list .sun  { display: none; }
 
 .logout-item {
   color: var(--accent-secondary); /* Vermelho */
