@@ -1,0 +1,151 @@
+/* =======================================================
+   COMPONENTES COMPARTILHADOS - Estilos Reutilizáveis
+   ======================================================= */
+
+/* === PLATFORM BADGES === */
+.platform-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #FFFFFF !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.ps-style {
+    background-color: #0070d1; /* Azul PlayStation */
+}
+
+.xbox-style {
+    background-color: #107c10; /* Verde Xbox */
+}
+
+.switch-style {
+    background-color: #e60012; /* Vermelho Switch */
+}
+
+.pc-style {
+    background-color: #3b3b3b; /* Cinza Escuro/Preto PC */
+}
+
+.generic-style {
+    background-color: var(--border-primary);
+    color: var(--text-primary) !important;
+}
+
+/* === BUTTONS === */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--accent-primary);
+    color: var(--text-on-accent);
+    font-size: 16px;
+}
+
+.btn-primary:hover {
+    filter: brightness(90%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--accent-primary) 30%, transparent);
+}
+
+.btn-secondary {
+    background-color: var(--border-primary);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background-color: color-mix(in srgb, var(--border-primary) 80%, #000);
+}
+
+.btn-danger {
+    background: transparent;
+    border: 1px solid var(--accent-danger);
+    color: var(--accent-danger);
+}
+
+.btn-danger:hover {
+    background-color: var(--accent-danger);
+    color: var(--text-on-accent);
+}
+
+/* === SMALL ACTION BUTTONS === */
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-action {
+    border: none;
+    border-radius: 8px;
+    width: 35px;
+    height: 35px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.btn-edit-sm {
+    background-color: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+    color: var(--accent-primary);
+}
+
+.btn-edit-sm:hover {
+    background-color: var(--accent-primary);
+    color: var(--text-on-accent);
+}
+
+.btn-delete-sm {
+    background-color: color-mix(in srgb, var(--accent-danger) 10%, transparent);
+    color: var(--accent-danger);
+}
+
+.btn-delete-sm:hover {
+    background-color: var(--accent-danger);
+    color: var(--text-on-accent);
+}
+
+.btn-view-sm {
+    background-color: color-mix(in srgb, var(--text-secondary) 10%, transparent);
+    color: var(--text-secondary);
+}
+
+.btn-view-sm:hover {
+    background-color: var(--text-secondary);
+    color: var(--bg-primary);
+}
+
+/* === PRODUCT CARD BUTTONS === */
+.product-card__btn {
+    flex: 1;
+    display: inline-flex;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+}
+
+.product-card__btn i {
+    font-size: 1rem;
+}
+
+/* === UTILITIES === */
+.muted {
+    color: var(--text-secondary);
+}

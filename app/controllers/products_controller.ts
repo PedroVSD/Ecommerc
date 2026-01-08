@@ -5,6 +5,7 @@ import { productValidator } from '#validators/product_validator'
 import app from '@adonisjs/core/services/app' 
 import { cuid } from '@adonisjs/core/helpers'
 import env from '#start/env'
+import Review from '#models/review'
 
 export default class ProductsController {
   /**
@@ -142,14 +143,32 @@ export default class ProductsController {
 //Mostra o produto detalhado
   async show({ params, view }: HttpContext){
     const product = await Product.findOrFail(params.id)
+
     return view.render('pages/products/show', {product})
   }
 
-  public async detail({ params, view }: HttpContext) {
+public async detail({ params, view, auth }: HttpContext) {
+    
+    // 1. O PULO DO GATO: Verifica silenciosamente se tem usuário logado
+    // Isso popula o 'auth.user' para a View usar no @if(auth.user)
+    await auth.check()
+
     const product = await Product.findOrFail(params.id)
     
-    return view.render('pages/products/detail', { product })
+    // 2. Carrega os comentários e quem fez
+    await product.load('reviews', (loader) => {
+      loader.preload('user')
+      loader.orderBy('created_at', 'desc') // Mais recentes primeiro
+    })
+
+    // 3. Lógica da Wishlist (para o coração funcionar)
+
+    // 4. Renderiza a página detail.edge
+    return view.render('pages/products/detail', { 
+      product
+    })
   }
+
 
   public async searchGame({ request, response }: HttpContext) {
     const name = request.input('name')
@@ -256,5 +275,30 @@ export default class ProductsController {
       products,
       genre: genreName
     })
+  }
+
+
+public async storeReview({ params, request, response, auth, session }: HttpContext) {
+    // Como a rota tem middleware.auth(), o user já existe aqui
+    const user = auth.user!
+    const productId = params.id
+    const data = request.only(['rating', 'comment'])
+
+    // Validação simples
+    if (!data.rating) {
+      session.flash('error', 'Por favor, escolha uma nota de 1 a 5.')
+      return response.redirect().back() // Volta para a página do produto
+    }
+
+    // Salva no banco
+    await Review.create({
+      userId: user.id,
+      productId: Number(productId),
+      rating: Number(data.rating),
+      comment: data.comment,
+    })
+
+    session.flash('success', 'Obrigado pela sua avaliação!')
+    return response.redirect().back()
   }
 }

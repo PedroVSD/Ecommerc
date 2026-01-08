@@ -99,3 +99,9 @@ router.group(() => {
 
 //Rotas do histórico dos pedidos
 router.get('/meus-pedidos', [OrdersController, 'index']).as('orders.history').use(middleware.auth())
+
+
+// Adicione esta rota (protegida por auth)
+router.post('/products/:id/reviews', [ProductsController, 'storeReview'])
+      .as('products.reviews.store')
+      .use(middleware.auth())

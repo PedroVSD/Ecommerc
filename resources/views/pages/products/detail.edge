@@ -15,14 +15,11 @@
 </head>
 
 <body>
-
-    <nav class="details-header">
-        <a href="/" class="btn-back-home">
-            <i class="fa-solid fa-arrow-left"></i>
-            Voltar para o Início
-        </a>
-        @!component('components/btn-theme')
-    </nav>
+    <div style="margin-bottom: 100px;">
+        @!component('components/header')
+        @!component('components/mobile-menu')
+    </div>
+    
 
     <main>
         <div class="public-details-container">
@@ -118,6 +115,55 @@
             </aside>
 
         </div>
+        <section class="reviews-section">
+    <h2 class="section-title">Avaliações da Comunidade</h2>
+
+    @if(auth.user)
+        <div class="review-form-card">
+            <h3>O que você achou?</h3>
+            <form action="{{ route('products.reviews.store', { id: product.id }) }}" method="POST">
+                {{ csrfField() }}
+                
+                <div class="rating-input">
+                    <input type="radio" id="star5" name="rating" value="5" /><label for="star5" title="Excelente"></label>
+                    <input type="radio" id="star4" name="rating" value="4" /><label for="star4" title="Muito bom"></label>
+                    <input type="radio" id="star3" name="rating" value="3" /><label for="star3" title="Bom"></label>
+                    <input type="radio" id="star2" name="rating" value="2" /><label for="star2" title="Ruim"></label>
+                    <input type="radio" id="star1" name="rating" value="1" /><label for="star1" title="Péssimo"></label>
+                </div>
+
+                <textarea name="comment" placeholder="Escreva sua opinião sobre o jogo..." rows="3"></textarea>
+                
+                <button type="submit" class="btn btn-primary">Publicar Avaliação</button>
+            </form>
+        </div>
+    @else
+        <div class="login-alert">
+            <p>Faça <a href="{{ route('auth.login') }}">login</a> para avaliar este jogo.</p>
+        </div>
+    @endif
+
+    <div class="reviews-list">
+        @if(product.reviews.length === 0)
+            <p class="no-reviews">Seja o primeiro a avaliar este jogo!</p>
+        @else
+            @each(review in product.reviews)
+                <div class="review-item">
+                    <div class="review-header">
+                        <strong>{{ review.user.name }}</strong>
+                        <div class="stars-display">
+                            @each(i in [1, 2, 3, 4, 5])
+                                <i class="fa-{{ i <= review.rating ? 'solid' : 'regular' }} fa-star"></i>
+                            @end
+                        </div>
+                    </div>
+                    <span class="review-date">{{ review.createdAt.toFormat('dd/MM/yyyy') }}</span>
+                    <p class="review-text">{{ review.comment }}</p>
+                </div>
+            @end
+        @endif
+    </div>
+</section>
     </main>
 
 </body>

@@ -2,9 +2,10 @@
    ADMIN STYLES - Painel Administrativo
    ======================================================= */
 
-/* Importa variáveis e reset base */
+/* Importa variáveis, reset e componentes compartilhados */
 @import url('_variables.css');
 @import url('_reset.css');
+@import url('_components.css');
 
 body {
     display: flex;
@@ -383,115 +384,8 @@ body {
 .list-header h1 { font-size: 2.5rem; font-weight: 700; }
 .list-header p { color: var(--text-secondary); font-size: 1.1rem; }
 
-/* --- Botões --- */
-.btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.8rem 1.5rem;
-    font-weight: 600;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    transition: all 0.2s ease;
-}
-
-.btn-primary {
-    background-color: var(--accent-primary);
-    color: var(--text-on-accent);
-    font-size: 16px;
-}
-.btn-primary:hover {
-    filter: brightness(90%);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px color-mix(in srgb, var(--accent-primary) 30%, transparent);
-}
-
-.btn-secondary {
-    background-color: var(--border-primary);
-    color: var(--text-primary);
-}
-.btn-secondary:hover {
-    background-color: color-mix(in srgb, var(--border-primary) 80%, #000);
-}
-
-.action-buttons { display: flex; gap: 0.5rem; }
-.btn-action {
-    border: none;
-    border-radius: 8px;
-    width: 35px;
-    height: 35px;
-    font-size: 0.9rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
-    flex-shrink: 0;
-    position: relative;
-}
-
-.btn-edit-sm {
-    background-color: color-mix(in srgb, var(--accent-primary) 10%, transparent);
-    color: var(--accent-primary);
-}
-.btn-edit-sm:hover {
-    background-color: var(--accent-primary);
-    color: var(--text-on-accent);
-}
-
-.btn-delete-sm {
-    background-color: color-mix(in srgb, var(--accent-danger) 10%, transparent);
-    color: var(--accent-danger);
-}
-.btn-delete-sm:hover {
-    background-color: var(--accent-danger);
-    color: var(--text-on-accent);
-}
-
-.btn-view-sm {
-    background-color: color-mix(in srgb, var(--text-secondary) 10%, transparent);
-    color: var(--text-secondary);
-}
-.btn-view-sm:hover {
-    background-color: var(--text-secondary);
-    color: var(--bg-primary);
-}
-
-/* Estilo base da bolinha */
-.platform-badge {
-    display: inline-block;
-    padding: 6px 14px;
-    border-radius: 50px; /* Deixa bem arredondado (formato pílula) */
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #FFFFFF !important; /* Texto branco */
-    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
-    border: 1px solid rgba(255,255,255,0.1);
-}
-
-/* Cores específicas */
-.ps-style {
-    background-color: #0070d1; /* Azul PlayStation */
-}
-
-.xbox-style {
-    background-color: #107c10; /* Verde Xbox */
-}
-
-.switch-style {
-    background-color: #e60012; /* Vermelho Switch */
-}
-
-.pc-style {
-    background-color: #3b3b3b; /* Cinza Escuro/Preto PC */
-}
-
-.generic-style {
-    background-color: var(--border-primary);
-    color: var(--text-primary);
-}
+/* --- Botões e Badges (importados de _components.css) --- */
+/* Estilos compartilhados agora em _components.css */
 
 /* --- Tabelas --- */
 .table-wrapper {

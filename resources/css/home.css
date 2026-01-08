@@ -1652,3 +1652,120 @@ footer {
   font-size: 2.2rem;
   color: var(--accent-primary); /* Azul do tema */
 }
+
+
+/* =======================================================
+   SEÇÃO DE AVALIAÇÕES (REVIEWS)
+   ======================================================= */
+
+.reviews-section {
+    max-width: 1100px;
+    margin: 4rem auto 2rem;
+    padding: 0 5%;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    border-left: 5px solid var(--accent-primary);
+    padding-left: 15px;
+}
+
+/* --- Formulário --- */
+.review-form-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+}
+
+.review-form-card h3 { margin-bottom: 1rem; color: var(--text-primary); }
+
+.review-form-card textarea {
+    width: 100%;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-primary);
+    color: var(--text-primary);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    resize: vertical;
+}
+
+/* Estrelas Interativas (Rating Input) */
+.rating-input {
+    display: flex;
+    flex-direction: row-reverse; /* Inverte a ordem para o hover funcionar */
+    justify-content: flex-end;
+    gap: 5px;
+    margin-bottom: 1rem;
+}
+
+.rating-input input { display: none; }
+
+.rating-input label {
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+}
+
+.rating-input label:before { content: '\f005'; font-family: "Font Awesome 6 Free"; }
+
+/* Hover e Check (Mágica do CSS) */
+.rating-input input:checked ~ label,
+.rating-input label:hover,
+.rating-input label:hover ~ label {
+    color: var(--accent-rating); /* Laranja */
+    font-weight: 900; /* Torna solid */
+}
+
+/* --- Lista de Reviews --- */
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.review-item {
+    background-color: var(--bg-secondary); /* Levemente diferente do fundo */
+    border-radius: 8px;
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.stars-display {
+    color: var(--accent-rating);
+    font-size: 0.9rem;
+}
+
+.review-date {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.review-text {
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+.login-alert {
+    background-color: rgba(59, 130, 246, 0.1);
+    border: 1px solid var(--accent-primary);
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+}
+.login-alert a { color: var(--accent-primary); font-weight: bold; }
