@@ -11,21 +11,21 @@ export default class AuthController {
     }
     
     async login({ request, auth, response, session }: HttpContext) {
-        // Validate request and extract credentials
+        // Validaos requests e extrai as credenciais
         const { email, password } = await request.validateUsing(loginValidator)
 
         try {
             //Tenta verificar as credenciais
             const user = await User.verifyCredentials(email, password)
 
-            //SE DER CERTO: Loga e redireciona
+            //Loga e redireciona se der certo
             await auth.use('web').login(user)
             return response.redirect().toRoute('home')
 
         } catch (error) {
-            //SE DER ERRADO: Volta para a página anterior
+            //Se não for, volta para a página inicial
             session.flash('error', 'E-mail ou senha inválidos.')
-            return response.redirect().back() // <-- FOI ISSO QUE ACONTECEU
+            return response.redirect().back()
         }
     }
 

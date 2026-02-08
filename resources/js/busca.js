@@ -14,7 +14,7 @@ input.addEventListener('input', function () {
         return;
     }
 
-    // Espera 300ms após parar de digitar para buscar
+    //Deboucing
     timeout = setTimeout(async () => {
         try {
             const response = await fetch(`/api/live-search?q=${encodeURIComponent(query)}`);
@@ -24,13 +24,10 @@ input.addEventListener('input', function () {
                 let html = '';
 
                 games.forEach(game => {
-                    // Lógica da Imagem Híbrida no JS
+                    // Lógica da Imagem
                     const imgUrl = game.image && game.image.startsWith('http')
                         ? game.image
                         : `/uploads/${game.image || 'default.png'}`;
-
-                    // Cria o item da lista (link para detalhes)
-                    // IMPORTANTE: Ajuste a rota se não for /products/show/
                     html += `
               <a href="/products/${game.id}" class="search-item">
                 <img src="${imgUrl}" alt="${game.name}">

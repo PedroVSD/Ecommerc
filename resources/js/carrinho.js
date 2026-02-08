@@ -1,4 +1,5 @@
-// 1. Função Global para o Toast
+// 1. Função Global para o Toast, a notificação quando adiciona o item no carrinho.
+// Aqui que entre o ajax
 window.showToast = function (message, type = 'success') {
 
     const container = document.getElementById('toast-container');

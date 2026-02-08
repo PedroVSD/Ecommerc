@@ -7,18 +7,15 @@ import Stripe from 'stripe'
 
 export default class CheckoutController {
   
-  // Inicializa o Stripe usando a chave secreta do .env
+  // Inicializa o Stripe
   private stripe = new Stripe(env.get('STRIPE_SECRET_KEY')!, {
-    apiVersion: '2023-10-16', // Use a versão mais recente ou a que o TS sugerir
+    apiVersion: '2023-10-16',
   })
 
-  /**
-   * 1. Inicia o Checkout (Redireciona para o Stripe)
-   */
+  /**Redireciona para o Stripe)*/
   async createSession({ auth, response, session }: HttpContext) {
     const user = auth.user!
 
-    // Busca o carrinho do usuário logado com os produtos
     const cart = await Cart.query()
       .where('user_id', user.id)
       .preload('items', (q) => q.preload('product'))
@@ -47,7 +44,6 @@ export default class CheckoutController {
       }
     })
 
-    // Cria a Sessão de Checkout
     const sessionStripe = await this.stripe.checkout.sessions.create({
       payment_method_types: ['card'],
       line_items: lineItems,
@@ -58,8 +54,6 @@ export default class CheckoutController {
       cancel_url: `http://localhost:3333/carrinho`,
       customer_email: user.email,
     })
-
-    // Redireciona o usuário para a página segura do Stripe
     if (sessionStripe.url) {
         return response.redirect(sessionStripe.url)
     }
@@ -67,22 +61,15 @@ export default class CheckoutController {
     return response.redirect().back()
   }
 
-  /**
-   * 2. Retorno de Sucesso (Salva o Pedido)
-   */
   async success({ request, response, auth, view }: HttpContext) {
     const sessionId = request.input('session_id')
     const user = auth.user!
 
-    // Busca o carrinho novamente para converter em pedido
     const cart = await Cart.query()
         .where('user_id', user.id)
         .preload('items', (q) => q.preload('product'))
         .first()
-
-    // Se não tiver carrinho (usuário deu F5 na página de sucesso), manda pra home
     if (!cart) {
-        // Tenta achar um pedido recente com esse session_id para mostrar
         const existingOrder = await Order.findBy('stripe_session_id', sessionId)
         if (existingOrder) {
             return view.render('pages/orders/success', { order: existingOrder })
@@ -90,10 +77,8 @@ export default class CheckoutController {
         return response.redirect().toRoute('home')
     }
 
-    // Calcula o total do pedido
     const total = cart.items.reduce((acc, item) => acc + (item.product.price * item.quantity), 0)
 
-    // A. Cria o Pedido (Order)
     const order = await Order.create({
         userId: user.id,
         stripeSessionId: sessionId,
@@ -101,7 +86,6 @@ export default class CheckoutController {
         totalAmount: total
     })
 
-    // B. Salva os Itens do Pedido (snapshot do preço atual)
     for (const item of cart.items) {
         await OrderItem.create({
             orderId: order.id,
@@ -110,11 +94,7 @@ export default class CheckoutController {
             priceAtPurchase: item.product.price
         })
     }
-
-    // C. Esvazia o Carrinho (Apaga o carrinho inteiro)
     await cart.delete()
-
-    // D. Renderiza a tela de agradecimento
     return view.render('pages/orders/success', { order })
   }
 }

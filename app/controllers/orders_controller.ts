@@ -12,7 +12,7 @@ export default class OrdersController {
       .preload('items', (query) => {
         query.preload('product')
       })
-      .orderBy('created_at', 'desc') // Mais recentes primeiro
+      .orderBy('created_at', 'desc')
 
     return view.render('pages/orders/history', { orders })
   }

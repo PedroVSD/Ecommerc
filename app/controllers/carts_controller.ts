@@ -4,12 +4,11 @@ import Cart from '#models/cart'
 import CartItem from '#models/cart_item'
 
 export default class CartController {
-  
-  // --- AUXILIAR: Pega ou Cria o Carrinho do Usuário Logado ---
+
   private async getOrCreateUserCart(userId: number) {
-    // Procura um carrinho existente
+    //Procura se há um carrinho existente
     let cart = await Cart.query().where('user_id', userId).preload('items', (query) => {
-        query.preload('product') // Já carrega os produtos junto
+        query.preload('product') //Carrega os produtos junto
     }).first()
 
     // Se não tiver, cria um
@@ -20,28 +19,27 @@ export default class CartController {
     return cart
   }
 
-  // 1. Exibir Carrinho
+  // 1. Exibi o Carrinho
   async index({ session, view, auth }: HttpContext) {
     let products = []
 
     if (auth.isAuthenticated) {
-      // --- MODO BANCO DE DADOS (Logado) ---
       const cart = await this.getOrCreateUserCart(auth.user!.id)
       
-      // Mapeia os dados do banco para o formato que a View espera
+      // Mapa dos dados para o BD, e volta o formato que a View espera
       if (cart.items) {
         products = cart.items.map((item) => {
           return {
-            ...item.product.serialize(), // Dados do jogo
+            ...item.product.serialize(),
             quantity: item.quantity,
             total: item.product.price * item.quantity,
-            id: item.productId // Importante para o link de remover funcionar
+            id: item.productId
           }
         })
       }
 
     } else {
-      // --- MODO SESSÃO (Visitante) ---
+      // Parte do (Visitante)
       const cartItems = session.get('cart', [])
       
       if (cartItems.length > 0) {
@@ -63,16 +61,13 @@ export default class CartController {
     return view.render('pages/cart', { products, total })
   }
 
-  // 2. Adicionar Item
   async add({ request, session, response, auth }: HttpContext) {
     const productId = parseInt(request.input('productId'))
     const target = request.input('target')
 
     if (auth.isAuthenticated) {
-      // --- MODO BANCO DE DADOS ---
       const cart = await this.getOrCreateUserCart(auth.user!.id)
       
-      // Verifica se o item já existe nesse carrinho
       const existingItem = await CartItem.query()
         .where('cart_id', cart.id)
         .where('product_id', productId)
@@ -90,7 +85,6 @@ export default class CartController {
       }
 
     } else {
-      // --- MODO SESSÃO ---
       let cart = session.get('cart', [])
       const index = cart.findIndex((item: any) => item.productId == productId)
 
@@ -110,13 +104,11 @@ export default class CartController {
     return response.redirect().back()
   }
 
-  // 3. Atualizar Quantidade (+/-)
   async updateQuantity({ params, session, response, auth }: HttpContext) {
     const productId = parseInt(params.id)
     const action = params.action
 
     if (auth.isAuthenticated) {
-        // --- MODO BANCO DE DADOS ---
         const cart = await this.getOrCreateUserCart(auth.user!.id)
         const item = await CartItem.query()
             .where('cart_id', cart.id)
@@ -132,7 +124,6 @@ export default class CartController {
         }
 
     } else {
-        // --- MODO SESSÃO ---
         let cart = session.get('cart', [])
         const itemIndex = cart.findIndex((item: any) => item.productId === productId)
 
@@ -148,19 +139,16 @@ export default class CartController {
     return response.redirect().back()
   }
 
-  // 4. Remover Item
   async remove({ params, session, response, auth }: HttpContext) {
     const productId = parseInt(params.id)
 
     if (auth.isAuthenticated) {
-        // --- MODO BANCO DE DADOS ---
         const cart = await this.getOrCreateUserCart(auth.user!.id)
         await CartItem.query()
             .where('cart_id', cart.id)
             .where('product_id', productId)
             .delete()
     } else {
-        // --- MODO SESSÃO ---
         let cart = session.get('cart', [])
         cart = cart.filter((item: any) => item.productId != productId)
         session.put('cart', cart)

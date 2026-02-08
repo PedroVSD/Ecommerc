@@ -42,9 +42,6 @@ function resetAutoSlide() {
 
 // Inicia
 startAutoSlide();
-
-
-
 //Parte da busca dos jogos na API
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -63,26 +60,21 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Loading visual
             const originalText = btnSearch.innerHTML;
             btnSearch.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Buscando...';
             btnSearch.disabled = true;
 
             try {
-                // Chama sua rota interna (que chama a RAWG)
                 const response = await fetch(`/api/search-game?name=${encodeURIComponent(query)}`);
                 const data = await response.json();
 
                 if (response.ok) {
-                    // 1. Preenche Nome e Descrição
                     inputName.value = data.name;
                     document.getElementById('description').value = data.description;
 
-                    // 2. Preenche Preço (Aleatório)
                     document.getElementById('price').value = (Math.random() * (350 - 100) + 100).toFixed(2);
 
-                    // 3. Lógica dos Checkboxes de Plataforma
-                    // A API retorna algo como: platforms: ["PlayStation 5", "PC", "Xbox Series S/X"]
+                    
                     const checkboxes = document.querySelectorAll('.platform-checkbox');
                     const apiPlatforms = data.platforms.join(' ').toLowerCase(); // Junta tudo numa string minúscula para facilitar a busca
 
@@ -92,20 +84,15 @@ document.addEventListener('DOMContentLoaded', () => {
                         // Reseta primeiro
                         cb.checked = false;
 
-                        // Verifica se a plataforma da API contém o texto do checkbox
-                        // Ex: se API tem "PlayStation 5", marca o checkbox "Playstation 5"
                         if (apiPlatforms.includes(cbValue)) {
                             cb.checked = true;
                         }
-                        // Casos especiais (apelidos)
                         if (cbValue.includes('xbox') && apiPlatforms.includes('xbox')) cb.checked = true;
                         if (cbValue.includes('switch') && (apiPlatforms.includes('switch') || apiPlatforms.includes('nintendo'))) cb.checked = true;
                     });
 
-                    // 4. Imagem da API
                     const imgUrl = data.image;
                     if (imgUrl) {
-                        // Define o valor no input hidden
                         document.getElementById('api_image_url').value = imgUrl;
 
                         // Mostra o preview
@@ -124,7 +111,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 console.error(error);
                 alert('Erro ao buscar dados.');
             } finally {
-                // Restaura o botão
                 btnSearch.innerHTML = originalText;
                 btnSearch.disabled = false;
             }

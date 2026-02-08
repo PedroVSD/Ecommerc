@@ -12,10 +12,6 @@ export default class UsersController {
     const payload = await request.validateUsing(createUserValidator)
     
     try {
-      // CORREÇÃO AQUI:
-      // O 'payload.birth_date' vem como JS Date. O Model espera Luxon DateTime.
-      // Além disso, mapeamos 'birth_date' (do form) para 'birthDate' (do model).
-      
       await User.create({
         name: payload.name,
         email: payload.email,
@@ -43,11 +39,9 @@ export default class UsersController {
 
     const currentUser = auth.user!
 
-    // 3. BLOQUEIO DE SEGURANÇA (A parte que faltava)
-    // Se o usuário logado NÃO for o dono da conta E NÃO for Admin...
     if (currentUser.id !== user.id && !currentUser.is_admin) {
       session.flash('error', 'Você não tem permissão para editar este perfil.')
-      return response.redirect().back() // Ou para a home
+      return response.redirect().back()
     }
 
     const data = request.only(['name', 'email', 'birth_date'])
@@ -84,7 +78,6 @@ export default class UsersController {
 
     const currentUser = auth.user!
 
-    // Mesma validação: Só mostra o formulário se for dono ou admin
     if (currentUser.id !== user.id && !currentUser.is_admin) {
         session.flash('error', 'Você não tem permissão para ver este perfil.')
         return response.redirect().toRoute('home')
@@ -94,30 +87,22 @@ export default class UsersController {
 
   async destroy({ params, response, session, auth }: HttpContext) {
     const user = await User.findOrFail(params.id)
-    // 2. Pega quem está fazendo a ação
     const currentUser = auth.user!
 
-    // 3. VERIFICAÇÃO DE SEGURANÇA
-    // Se não for o dono da conta E não for Admin -> BLOQUEIA
     if (currentUser.id !== user.id && !currentUser.is_admin) {
       session.flash('error', 'Você não tem permissão para excluir este usuário.')
       return response.redirect().back()
     }
 
     try {
-      // 4. Deleta o usuário
       await user.delete()
 
-      // 5. LÓGICA DE REDIRECIONAMENTO
-      
-      // Cenário A: Usuário excluiu a própria conta
       if (currentUser.id === user.id) {
-        await auth.use('web').logout() // Desloga para matar a sessão
+        await auth.use('web').logout()
         session.flash('success', 'Sua conta foi excluída. Sentiremos sua falta!')
         return response.redirect().toRoute('home')
       }
 
-      // Cenário B: Admin excluiu outra pessoa
       session.flash('success', 'Usuário excluído com sucesso.')
       return response.redirect().toRoute('users.index')
 
