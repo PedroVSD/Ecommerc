@@ -37,7 +37,7 @@ $ cd nome-do-projeto
 $ pnpm install
 
 # 4. Configure as variáveis de ambiente (.env)
-# Crie um arquivo .env seguindo o .env.example(Aqui será necessário ter a chave das duas APIs, stripe e rawg)
+#### Crie um arquivo .env seguindo o .env.example(Aqui será necessário ter a chave das duas APIs, stripe e rawg)
 
 # 5. Rode as migrações do banco
 $ node ace migration:run
