@@ -40,7 +40,7 @@ $ pnpm install
 # Crie um arquivo .env seguindo o .env.example(Aqui será necessário ter a chave das duas APIs, stripe e rawg)
 
 # 5. Rode as migrações do banco
-$ pnpm run db:migrate
+$ node ace migration:run
 
 # 6. Inicie a aplicação
 $ pnpm dev
