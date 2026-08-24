@@ -2,6 +2,8 @@ import type { HttpContext } from '@adonisjs/core/http'
 import Cart from '#models/cart'
 import Order from '#models/order'
 import OrderItem from '#models/order_item'
+import Coupon from '#models/coupon'
+import CouponUsage from '#models/coupon_usage'
 import env from '#start/env'
 import Stripe from 'stripe'
 import db from '@adonisjs/lucid/services/db'
@@ -31,20 +33,48 @@ export default class CheckoutController {
       return response.redirect().back()
     }
 
-    // Cria a lista de itens no formato do Stripe
-    const lineItems = cart.items.map((item) => {
+    const subtotal = cart.items.reduce((acc, it) => acc + it.product.price * it.quantity, 0)
+
+    let discount = 0
+    const couponData = session.get('applied_coupon', null)
+    if (couponData?.id) {
+      const c = await Coupon.find(couponData.id)
+      if (c && c.isUsable() && subtotal >= (c.minPurchase || 0)) {
+        discount = c.calculateDiscount(subtotal)
+      } else {
+        session.forget('applied_coupon')
+      }
+    }
+
+    // Cria a lista de itens com desconto proporcional se houver cupom
+    let lineItems = cart.items.map((item) => {
+      let unit = Math.round(item.product.price * 100)
+      if (discount > 0 && subtotal > 0) {
+        const share = (item.product.price * item.quantity) / subtotal
+        const itemDiscount = Math.round((discount * share * 100) / item.quantity)
+        unit = Math.max(50, unit - itemDiscount) // nunca zera
+      }
       return {
         price_data: {
           currency: 'brl',
-          product_data: {
-            name: item.product.name,
-          },
-          // Stripe usa centavos (R$ 10,00 vira 1000)
-          unit_amount: Math.round(item.product.price * 100),
+          product_data: { name: item.product.name },
+          unit_amount: unit,
         },
         quantity: item.quantity,
       }
     })
+
+    // Se cupom for 100% (edge), Stripe exige total >0, então deixa sem desconto no Stripe e aplica local
+    if (discount > 0 && lineItems.reduce((s, i) => s + i.price_data.unit_amount * i.quantity, 0) <= 0) {
+      lineItems = cart.items.map((item) => ({
+        price_data: {
+          currency: 'brl',
+          product_data: { name: item.product.name },
+          unit_amount: Math.round(item.product.price * 100),
+        },
+        quantity: item.quantity,
+      }))
+    }
 
     const stripe = this.getStripe()
     const appUrl = env.get('APP_URL') || `http://${env.get('HOST')}:${env.get('PORT')}`
@@ -111,7 +141,15 @@ export default class CheckoutController {
       return response.redirect().toRoute('home')
     }
 
-    const total = cart.items.reduce((acc, item) => acc + item.product.price * item.quantity, 0)
+    const subtotal = cart.items.reduce((acc, item) => acc + item.product.price * item.quantity, 0)
+    let discount = 0
+    let coupon: Coupon | null = null
+    const couponData2 = session.get('applied_coupon', null)
+    if (couponData2?.id) {
+      const c = await Coupon.find(couponData2.id)
+      if (c && c.isUsable()) discount = c.calculateDiscount(subtotal), (coupon = c)
+    }
+    const total = Math.max(0, subtotal - discount)
 
     const order = await db.transaction(async (trx) => {
       const newOrder = await Order.create(
@@ -135,6 +173,17 @@ export default class CheckoutController {
           { client: trx }
         )
       }
+
+      if (coupon) {
+        await CouponUsage.create(
+          { couponId: coupon.id, userId: user.id, orderId: newOrder.id },
+          { client: trx }
+        )
+        coupon.usedCount += 1
+        await coupon.useTransaction(trx).save()
+        session.forget('applied_coupon')
+      }
+
       await cart.useTransaction(trx).delete()
       return newOrder
     })

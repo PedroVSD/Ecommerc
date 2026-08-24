@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Wishlist - Ainda Games</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  @vite(['resources/js/tema.js','resources/css/admin.css','resources/css/home.css','resources/css/preview.css','resources/js/carrinho.js','resources/js/wishlist.js'])
+</head>
+<body>
+  @!component('components/header')
+  @!component('components/mobile-menu')
+  <main class="home-container" style="padding: 110px 5% 2rem;">
+    <div class="cart-page-header"><i class="fa-solid fa-heart"></i><h1>Minha Wishlist</h1></div>
+
+    @if(products.length === 0)
+      <div style="text-align:center; padding:4rem; color: var(--text-secondary);">
+        <i class="fa-regular fa-heart" style="font-size:4rem; opacity:0.5;"></i>
+        <h3>Sua wishlist está vazia</h3><p>Adicione jogos clicando no coração.</p>
+        <a href="{{ route('home') }}" class="btn btn-primary" style="margin-top:1rem;">Explorar jogos</a>
+      </div>
+    @else
+      <div class="products-grid">
+        @each(product in products)
+          @!component('components/game-card', {
+            id: product.id,
+            title: product.name,
+            platform: Array.isArray(product.platform) ? product.platform.join(', ') : product.platform,
+            price: product.price.toLocaleString('pt-BR',{minimumFractionDigits:2}),
+            image: product.image && product.image.startsWith('http') ? product.image : asset('uploads/' + (product.image || 'default.png'))
+          })
+        @end
+      </div>
+    @endif
+  </main>
+  @include('components/footer')
+  <div id="toast-container"></div>
+</body>
+</html>

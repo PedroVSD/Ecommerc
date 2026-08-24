@@ -3,31 +3,52 @@ import User from '#models/user'
 import { createUserValidator } from '#validators/create_user_validator'
 import { updateUserValidator } from '#validators/update_user_validator'
 import { DateTime } from 'luxon'
+import EmailService from '#services/email_service'
+import hash from '@adonisjs/core/services/hash'
+import app from '@adonisjs/core/services/app'
+import { cuid } from '@adonisjs/core/helpers'
 
 export default class UsersController {
   async create({ view }: HttpContext) {
     return view.render('pages/Users/create')
   }
 
-  async store({ request, response, session }: HttpContext) {
+  async store({ request, response, session, auth }: HttpContext) {
     const payload = await request.validateUsing(createUserValidator)
-    
+
+    let user: User | null = null
     try {
-      await User.create({
+      user = await User.create({
         name: payload.name,
         email: payload.email,
         password: payload.password,
-        birthDate: DateTime.fromJSDate(payload.birth_date)
+        birthDate: DateTime.fromJSDate(payload.birth_date),
       })
-      
-      session.flash('success', 'Conta criada com sucesso!')
-      return response.redirect().toRoute('auth.showLogin')
-
     } catch (error) {
-      console.log(error)
-      session.flash('error', 'Erro ao criar conta. Tente novamente.')
+      console.log('[UsersController.store] User.create error', error)
+      session.flash('error', 'Erro ao criar conta. Verifique os dados.')
       return response.redirect().back()
     }
+
+    // Tenta login automático (não falha o cadastro se falhar)
+    try {
+      console.log('[UsersController.store] Tentando auto-login para', user!.email, 'id', user!.id)
+      await auth.use('web').login(user!)
+      console.log('[UsersController.store] Auto-login OK, isAuthenticated', auth.isAuthenticated, 'user', auth.user?.email)
+      session.flash('success', `Bem-vindo, ${user!.name}! Conta criada com sucesso.`)
+    } catch (loginError) {
+      console.log('[UsersController.store] Auto-login failed', loginError)
+      session.flash('success', 'Conta criada! Faça login para continuar.')
+      return response.redirect().toRoute('auth.showLogin')
+    }
+
+    // Email assíncrono (não bloqueia)
+    EmailService.sendWelcomeEmail({ name: user!.name, email: user!.email }).catch((e) =>
+      console.warn('[UsersController] Email falhou', e)
+    )
+
+    console.log('[UsersController.store] Redirecionando para home, session', session)
+    return response.redirect().toRoute('home')
   }
 
   async index({ view }: HttpContext) {
@@ -57,8 +78,26 @@ export default class UsersController {
       return response.redirect().back()
     }
 
+    // Se vai trocar senha, exige senha atual
+    if (payload.password && payload.password.trim() !== '') {
+      if (!payload.current_password) {
+        session.flash('error', 'Informe a senha atual para trocar a senha.')
+        return response.redirect().back()
+      }
+      const ok = await hash.verify(user.password, payload.current_password)
+      if (!ok) {
+        session.flash('error', 'Senha atual incorreta.')
+        return response.redirect().back()
+      }
+      user.password = payload.password
+    }
+
     user.name = payload.name
     user.email = payload.email
+    user.phone = payload.phone ?? null
+    user.address = payload.address ?? null
+    user.city = payload.city ?? null
+    user.bio = payload.bio ?? null
 
     if (payload.birth_date) {
       user.birthDate = DateTime.fromJSDate(payload.birth_date)
@@ -66,8 +105,17 @@ export default class UsersController {
       user.birthDate = null
     }
 
-    if (payload.password && payload.password.trim() !== '') {
-      user.password = payload.password
+    // Avatar upload
+    const avatarFile = request.file('avatar', { size: '2mb', extnames: ['jpg', 'png', 'jpeg', 'webp'] })
+    if (avatarFile) {
+      if (!avatarFile.isValid) {
+        session.flash('error', avatarFile.errors[0]?.message || 'Avatar inválido')
+        return response.redirect().back()
+      }
+      const ext = (avatarFile.extname || 'jpg').toLowerCase()
+      const name = `${cuid()}.${ext}`
+      await avatarFile.move(app.makePath('public/uploads/avatars'), { name })
+      user.avatar = `avatars/${name}`
     }
 
     try {

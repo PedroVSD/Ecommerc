@@ -2,6 +2,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 import Product from '#models/product'
 import Cart from '#models/cart'
 import CartItem from '#models/cart_item'
+import Coupon from '#models/coupon'
 
 export default class CartController {
 
@@ -57,8 +58,25 @@ export default class CartController {
       }
     }
 
-    const total = products.reduce((acc, item) => acc + item.total, 0)
-    return view.render('pages/cart', { products, total })
+    const subtotal = products.reduce((acc: number, item: any) => acc + item.total, 0)
+
+    // Cupom aplicado
+    let appliedCoupon: Coupon | null = null
+    let discount = 0
+    const couponData = session.get('applied_coupon', null)
+    if (couponData?.id) {
+      const coupon = await Coupon.find(couponData.id)
+      if (coupon && coupon.isUsable()) {
+        appliedCoupon = coupon
+        discount = coupon.calculateDiscount(subtotal)
+      } else {
+        session.forget('applied_coupon')
+      }
+    }
+
+    const total = Math.max(0, subtotal - discount)
+
+    return view.render('pages/cart', { products, subtotal, discount, total, appliedCoupon })
   }
 
   async add({ request, session, response, auth }: HttpContext) {

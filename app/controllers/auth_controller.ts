@@ -15,21 +15,10 @@ export default class AuthController {
         const { email, password } = await request.validateUsing(loginValidator)
 
         try {
-            //Tenta verificar as credenciais
             const user = await User.verifyCredentials(email, password)
-
-            // Mitigação de session fixation: regenera ID da sessão antes do login
-            // @ts-ignore - regenerate pode não estar tipado em algumas versões
-            if (typeof (session as any).regenerate === 'function') {
-              await (session as any).regenerate()
-            }
-
-            //Loga e redireciona se der certo
             await auth.use('web').login(user)
             return response.redirect().toRoute('home')
-
         } catch (error) {
-            //Se não for, volta para a página inicial
             session.flash('error', 'E-mail ou senha inválidos.')
             return response.redirect().back()
         }

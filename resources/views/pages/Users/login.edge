@@ -1,91 +1,112 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🎮Login - Ainda Games</title>
-
-  <link rel="preconnect" href="https://fonts.bunny.net">
-  <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700,700i" rel="stylesheet" />
-
-  @vite(['resources/js/tema.js', 'resources/css/app.css'])
-
+  <title>Entrar — Ainda Games</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Sans:wght@600;700&display=swap" rel="stylesheet">
+  @vite(['resources/css/app.css', 'resources/js/tema.js'])
+  <style>
+    .auth-page { min-height: 100vh; display: grid; grid-template-columns: 1.05fr 0.95fr; background: var(--bg-primary); }
+    .auth-promo { background: linear-gradient(135deg, #0C0A09 0%, #1C1917 50%, #7C3AED 100%); color: white; display: flex; flex-direction: column; justify-content: center; padding: 48px; position: relative; overflow: hidden; }
+    .auth-promo::before { content: ""; position: absolute; inset: 0; background: radial-gradient(600px circle at 20% 20%, rgba(254,243,199,0.15), transparent 60%); }
+    .auth-promo h1 { font-family: var(--font-display); font-size: 2.4rem; line-height: 1.15; font-weight: 800; position: relative; }
+    .auth-promo h1 u { text-decoration: none; background: linear-gradient(90deg,#F59E0B,#EC4899); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .auth-promo p { margin-top: 12px; color: rgba(255,255,255,0.85); position: relative; }
+    .auth-card { display: flex; align-items: center; justify-content: center; padding: 32px; background: var(--bg-primary); }
+    .auth-form { width: 100%; max-width: 380px; background: var(--bg-secondary); border: 1px solid var(--border-primary); border-radius: 16px; padding: 28px; box-shadow: var(--shadow-md); }
+    .auth-logo { display:flex; align-items:center; gap:10px; justify-content:center; margin-bottom: 16px; font-weight: 700; color: var(--text-primary); }
+    .auth-logo img { height: 28px; }
+    .auth-theme-wrap .theme-toggle-header { display: flex !important; }
+    @media (max-width: 900px) { .auth-page { grid-template-columns: 1fr; } .auth-promo { display: none; } }
+  </style>
 </head>
-
 <body>
-
-  <main class="login-container">
-
-    <div class="login-box">
-      
-      <section class="brand-section">
-        @!component('components/btn-theme')
-        <div class="brand-logo">
-          <img src="/images/Logo.svg" alt="Logo da Ainda Games" class="brand-icon" id="logo-image">
+  <div style="position:fixed; top:16px; left:16px; z-index:20; display:flex; gap:10px;">
+    <a href="{{ route('home') }}" style="width:42px; height:42px; border-radius:50%; background:var(--bg-secondary); border:1px solid var(--border-primary); color:var(--text-primary); display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:var(--shadow-sm);" title="Home"><i class="fa-solid fa-house"></i></a>
+    <button id="auth-theme-toggle" aria-label="Tema" style="width:42px; height:42px; border-radius:50%; background:var(--bg-secondary); border:1px solid var(--border-primary); color:var(--text-secondary); display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:var(--shadow-sm);">
+      <span class="auth-sun"><i class="fa-solid fa-sun"></i></span>
+      <span class="auth-moon" style="display:none;"><i class="fa-solid fa-moon"></i></span>
+    </button>
+  </div>
+  <script>
+    (function(){
+      const btn=document.getElementById('auth-theme-toggle');
+      const sun=btn?.querySelector('.auth-sun'), moon=btn?.querySelector('.auth-moon');
+      function upd(t){ if(sun) sun.style.display=t==='light'?'block':'none'; if(moon) moon.style.display=t==='dark'?'block':'none'; }
+      upd(localStorage.getItem('theme')||'dark');
+      btn?.addEventListener('click', ()=>{
+        const cur=document.documentElement.getAttribute('data-theme');
+        const nxt=cur==='dark'?'light':'dark';
+        localStorage.setItem('theme',nxt); document.documentElement.setAttribute('data-theme',nxt); upd(nxt);
+        const logo=document.getElementById('logo-image'); if(logo) logo.src=nxt==='light'?'/images/Logolight.svg':'/images/Logo.svg';
+      });
+    })();
+  </script>
+  <main class="auth-page">
+    <section class="auth-promo">
+      <div style="position: relative;">
+        <h1>A melhor loja<br>de jogos.<br><u>Vai jogando.</u></h1>
+        <p>Entre para ver ofertas, wishlist e seu histórico.</p>
+        <div style="margin-top:20px; display:flex; gap:8px; flex-wrap:wrap;">
+          <span style="background:rgba(255,255,255,0.15); padding:6px 10px; border-radius:999px; font-size:0.75rem;">✓ Entrega digital</span>
+          <span style="background:rgba(255,255,255,0.15); padding:6px 10px; border-radius:999px; font-size:0.75rem;">✓ Pagamento seguro</span>
         </div>
-        <p class="brand-slogan">A melhor loja de jogos online. <br>Vai jogando.</p>
-      </section>
+      </div>
+    </section>
 
-      <section class="form-section">
-        <div class="form-header">
-          <div class="header-logo-title">
-            <img src="/images/Logo2.svg" alt="Ícone da Ainda Games" class="form-header-icon" id="svg-logo">
-            <span class="header-title">Vai jogando</span>
-          </div>
-          <p class="header-subtitle">Bem-vindo de volta</p>
-        </div>
-
-
+    <section class="auth-card">
+      <div class="auth-form">
+        <div class="auth-logo"><img src="/images/Logo.svg" alt="Logo" id="logo-image"><span>Ainda Games</span></div>
+        <h2 style="text-align:center; margin:0; font-size:1.3rem; font-weight:700;">Bem-vindo de volta</h2>
+        <p style="text-align:center; color:var(--text-secondary); font-size:0.9rem; margin:6px 0 18px;">Entre com seu email e senha</p>
 
         <form action="{{ route('auth.login') }}" method="POST">
           {{ csrfField() }}
-          <div class="form-group">
-            <label for="email" class="form-label">Digite seu email</label>
-            <div class="input-wrapper">
-              <span class="input-icon">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-                </svg>
-              </span>
-              <input type="text" id="email" name="email" class="form-input" placeholder="Email">
-            </div>
-          </div>
 
-          <div class="form-group">
-            <label for="password" class="form-label">Digite sua senha</label>
-            <div class="input-wrapper">
-              <span class="input-icon">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
-                  </path>
-                </svg>
-              </span>
-              <input type="password" id="password" name="password" class="form-input" placeholder="Senha">
-            </div>
-          </div>
           @if(flashMessages.has('error'))
-          <div class="error-message">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-alert-icon lucide-circle-alert"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
-            {{ flashMessages.get('error') }}
-          </div>
+            <div style="background: color-mix(in srgb, var(--accent-danger) 10%, transparent); border:1px solid var(--accent-danger); color:var(--accent-danger); padding:10px; border-radius:10px; margin-bottom:12px; font-size:0.9rem; text-align:center; display:flex; gap:8px; align-items:center; justify-content:center;">
+              <i class="fa-solid fa-circle-exclamation"></i> {{ flashMessages.get('error') }}
+            </div>
           @endif
-          <div class="forgot-password">
-            <a href="/criar-conta">Criar Conta</a>
-            <a href="#">Esqueci a senha</a>
+          @if(flashMessages.has('success'))
+            <div style="background: color-mix(in srgb, var(--accent-success) 10%, transparent); border:1px solid var(--accent-success); color:var(--accent-success); padding:10px; border-radius:10px; margin-bottom:12px; font-size:0.9rem; text-align:center;">{{ flashMessages.get('success') }}</div>
+          @endif
+
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <div class="input-wrapper">
+              <span class="input-icon"><i class="fa-regular fa-envelope"></i></span>
+              <input type="email" name="email" class="form-input" placeholder="seu@email.com" required value="{{ flashMessages.get('email') || '' }}">
+            </div>
+            @inputError('email')
+              <span style="color:var(--accent-danger); font-size:0.8rem; margin-top:4px; display:block;">{{ $messages.join(', ') }}</span>
+            @end
           </div>
 
-          <button type="submit" class="btn-submit">
-            Vai entrando
-          </button>
+          <div class="form-group">
+            <label class="form-label">Senha</label>
+            <div class="input-wrapper">
+              <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+              <input type="password" name="password" class="form-input" placeholder="••••••••" required>
+            </div>
+            @inputError('password')
+              <span style="color:var(--accent-danger); font-size:0.8rem; margin-top:4px; display:block;">{{ $messages.join(', ') }}</span>
+            @end
+          </div>
+
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:16px;">
+            <a href="/criar-conta" style="color:var(--accent-primary); font-weight:600; text-decoration:none;">Criar conta</a>
+            <a href="#" style="color:var(--text-secondary); text-decoration:none;">Esqueci a senha</a>
+          </div>
+
+          <button type="submit" class="btn-submit" style="border-radius:999px; padding:12px; font-weight:700;">Vai entrando</button>
+
+          <p style="text-align:center; color:var(--text-secondary); font-size:0.8rem; margin-top:12px;">Teste admin: <strong>admin@email.com</strong> / <strong>admin123</strong></p>
         </form>
-      </section>
-
-    </div>
+      </div>
+    </section>
   </main>
-
 </body>
-
 </html>

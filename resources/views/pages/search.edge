@@ -6,7 +6,7 @@
   <title>Busca: {{ term }} - Vai Jogando</title>
   
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  @vite(['resources/js/tema.js', 'resources/css/admin.css', 'resources/css/home.css'])
+  @vite(['resources/js/tema.js', 'resources/css/admin.css', 'resources/css/home.css', 'resources/css/preview.css', 'resources/js/carrinho.js', 'resources/js/wishlist.js'])
 </head>
 <body>
 
@@ -33,11 +33,47 @@
       </span>
     </div>
 
+    <form method="GET" action="{{ route('products.search.tela') }}" style="background:var(--bg-secondary); border:1px solid var(--border-primary); border-radius:12px; padding:1rem; display:flex; flex-wrap:wrap; gap:1rem; margin-bottom:2rem; align-items:end;">
+      <input type="hidden" name="q" value="{{ term || '' }}">
+      @if(genre)
+        <input type="hidden" name="genre" value="{{ genre }}">
+      @endif
+      <div style="flex:1; min-width:140px;">
+        <label style="font-size:0.85rem; color:var(--text-secondary);">Plataforma</label>
+        <select name="platform" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border-primary); background:var(--bg-primary); color:var(--text-primary);">
+          <option value="">Todas</option>
+          <option value="PC" {{ platform === 'PC' ? 'selected' : '' }}>PC</option>
+          <option value="Playstation 5" {{ platform === 'Playstation 5' ? 'selected' : '' }}>Playstation 5</option>
+          <option value="Xbox Series X/S" {{ platform === 'Xbox Series X/S' ? 'selected' : '' }}>Xbox</option>
+          <option value="Nintendo Switch" {{ platform === 'Nintendo Switch' ? 'selected' : '' }}>Switch</option>
+        </select>
+      </div>
+      <div style="flex:1; min-width:120px;">
+        <label style="font-size:0.85rem; color:var(--text-secondary);">Preço mín</label>
+        <input type="number" step="0.01" name="price_min" value="{{ priceMin }}" placeholder="0" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border-primary); background:var(--bg-primary); color:var(--text-primary);">
+      </div>
+      <div style="flex:1; min-width:120px;">
+        <label style="font-size:0.85rem; color:var(--text-secondary);">Preço máx</label>
+        <input type="number" step="0.01" name="price_max" value="{{ priceMax }}" placeholder="500" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border-primary); background:var(--bg-primary); color:var(--text-primary);">
+      </div>
+      <div style="flex:1; min-width:140px;">
+        <label style="font-size:0.85rem; color:var(--text-secondary);">Ordenar</label>
+        <select name="sort" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border-primary); background:var(--bg-primary); color:var(--text-primary);">
+          <option value="latest" {{ sort === 'latest' ? 'selected' : '' }}>Mais recentes</option>
+          <option value="price_asc" {{ sort === 'price_asc' ? 'selected' : '' }}>Menor preço</option>
+          <option value="price_desc" {{ sort === 'price_desc' ? 'selected' : '' }}>Maior preço</option>
+          <option value="name_asc" {{ sort === 'name_asc' ? 'selected' : '' }}>Nome A-Z</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary"><i class="fa-solid fa-filter"></i> Filtrar</button>
+      <a href="{{ route('products.search.tela', {}, { qs: { q: term } }) }}" class="btn btn-secondary">Limpar</a>
+    </form>
+
     @if(products.length === 0)
       <div style="text-align: center; padding: 4rem 1rem; color: var(--text-secondary);">
         <i class="fa-regular fa-face-frown-open" style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.5;"></i>
         <h3>Poxa, não encontramos nada.</h3>
-        <p>Tente buscar por outro nome ou verifique a ortografia.</p>
+        <p>Tente ajustar os filtros ou busque outro nome.</p>
         <a href="{{ route('home') }}" class="btn btn-primary" style="margin-top: 1rem; display: inline-flex;">
           Voltar para Home
         </a>
@@ -64,7 +100,7 @@
         <div class="pagination-container" style="justify-content: center; margin-top: 3rem;">
           <div class="pagination-links">
             @each(anchor in products.getUrlsForRange(1, products.lastPage))
-              <a href="{{ route('products.search', {}, { qs: { page: anchor.page, q: term, genre: genre } }) }}" 
+              <a href="{{ route('products.search.tela', {}, { qs: { page: anchor.page, q: term, genre: genre, platform: platform, price_min: priceMin, price_max: priceMax, sort: sort } }) }}" 
                  class="page-link {{ anchor.isActive ? 'active' : '' }}">
                 {{ anchor.page }}
               </a>

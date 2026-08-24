@@ -102,12 +102,26 @@
                 <h3>Resumo do Pedido</h3>
                 <div class="summary-row">
                     <span>Subtotal</span>
-                    <span>R$ {{ total.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) }}</span>
+                    <span>R$ {{ subtotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) }}</span>
                 </div>
-                <div class="summary-row">
-                    <span>Descontos</span>
-                    <span>- R$ 0,00</span>
-                </div>
+                @if(appliedCoupon)
+                  <div class="summary-row" style="color: var(--accent-success);">
+                    <span>Cupom {{ appliedCoupon.code }} ({{ appliedCoupon.discountType === 'percent' ? appliedCoupon.discountValue + '%' : 'R$ ' + appliedCoupon.discountValue }})</span>
+                    <span>- R$ {{ discount.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) }}</span>
+                  </div>
+                @endif
+                @if(!appliedCoupon)
+                  <form action="{{ route('coupon.apply') }}" method="POST" style="display:flex; gap:8px; margin: 1rem 0;">
+                    {{ csrfField() }}
+                    <input type="text" name="code" placeholder="Cupom (ex: BEMVINDO10)" style="flex:1; padding:10px; border:1px solid var(--border-primary); border-radius:8px; background: var(--bg-primary); color: var(--text-primary);" />
+                    <button type="submit" class="btn btn-secondary" style="white-space:nowrap;">Aplicar</button>
+                  </form>
+                @else
+                  <form action="{{ route('coupon.remove') }}" method="POST">
+                    {{ csrfField() }}
+                    <button type="submit" class="btn btn-secondary" style="width:100%; font-size:0.9rem;">Remover cupom {{ appliedCoupon.code }}</button>
+                  </form>
+                @endif
                 <hr style="border-color: var(--border-primary); margin: 1rem 0;">
                 <div class="summary-row total">
                     <span>Total</span>

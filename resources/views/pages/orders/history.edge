@@ -1,99 +1,69 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meus Pedidos - Ainda Games</title>
-    
+    <title>Meus Pedidos — Ainda Games</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    @vite(['resources/css/admin.css', 'resources/js/tema.js'])
+    @vite(['resources/js/tema.js', 'resources/css/admin.css', 'resources/css/home.css', 'resources/css/preview.css'])
 </head>
 <body>
-
-    @!component('components/menu-trigger')
-    @!component('components/mobile-menu')
-    @!component('components/btn-theme')
+    <div style="height:64px;">
+      @!component('components/header')
+      @!component('components/mobile-menu')
+    </div>
     
 
-    <main class="main-content">
-        <div class="user-list-container" style="max-width: 1000px;">
-            
-            <header class="list-header">
-                <div class="header-content">
-                    <h1>Histórico de Compras</h1>
-                    <p>Veja todos os jogos que você já adquiriu.</p>
-                </div>
-                <a href="{{ route('home') }}" class="btn btn-secondary">
-                    <i class="fa-solid fa-store"></i> Voltar para Loja
-                </a>
-            </header>
-
-            @if(orders.length === 0)
-                <div class="form-wrapper" style="text-align: center; padding: 4rem;">
-                    <i class="fa-solid fa-receipt" style="font-size: 3rem; color: var(--text-secondary); margin-bottom: 1rem;"></i>
-                    <h3>Nenhum pedido encontrado</h3>
-                    <p style="color: var(--text-secondary);">Você ainda não comprou nenhum jogo.</p>
-                </div>
-            @else
-                <div class="table-wrapper">
-                    <table class="user-table">
-                        <thead>
-                            <tr>
-                                <th># Pedido</th>
-                                <th>Data</th>
-                                <th>Jogos</th>
-                                <th>Total</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @each(order in orders)
-                            <tr>
-                                <td><span style="color: var(--text-secondary);">#{{ order.id }}</span></td>
-                                
-                                <td>
-                                    {{ order.createdAt.toFormat('dd/MM/yyyy') }}<br>
-                                    <small style="color: var(--text-secondary);">{{ order.createdAt.toFormat('HH:mm') }}</small>
-                                </td>
-                                
-                                <td>
-                                    <div style="display: flex; flex-direction: column; gap: 5px;">
-                                        @each(item in order.items)
-                                            <div style="display: flex; align-items: center; gap: 8px;">
-                                                <img src="{{ item.product.image && item.product.image.startsWith('http') ? item.product.image : asset('uploads/' + (item.product.image || 'default.png')) }}" 
-                                                     style="width: 30px; height: 40px; object-fit: cover; border-radius: 4px;">
-                                                <span>{{ item.product.name }}</span>
-                                                <small style="color: var(--text-secondary);">x{{ item.quantity }}</small>
-                                            </div>
-                                        @end
-                                    </div>
-                                </td>
-                                
-                                <td style="font-weight: bold;">
-                                    R$ {{ order.totalAmount.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) }}
-                                </td>
-                                
-                                <td>
-                                    @if(order.status === 'paid')
-                                        <span style="background: var(--accent-success); color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem;">Pago</span>
-                                    @elseif(order.status === 'pending')
-                                        <span style="background: var(--accent-rating); color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem;">Pendente</span>
-                                    @else
-                                        <span style="background: var(--accent-danger); color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem;">Cancelado</span>
-                                    @endif
-                                </td>
-                            </tr>
-                            @end
-                        </tbody>
-                    </table>
-                </div>
-            @endif
-
+    <main style="max-width: 960px; margin: 0 auto; padding: 24px;">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+          <a href="{{ route('home') }}" style="color:var(--text-secondary); text-decoration:none; font-size:0.9rem;"><i class="fa-solid fa-arrow-left"></i> Loja</a>
+          <span style="color:var(--border-primary);">/</span>
+          <span style="font-weight:700;">Histórico</span>
         </div>
-    </main>
 
+        <div style="background:var(--bg-secondary); border:1px solid var(--border-primary); border-radius:var(--radius-lg); padding:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+            <div>
+                <h1 style="margin:0; font-size:1.3rem; font-weight:700;">Meus pedidos</h1>
+                <p style="margin:4px 0 0; color:var(--text-secondary); font-size:0.9rem;">{{ orders.length }} {{ orders.length === 1 ? 'pedido' : 'pedidos' }} • Entrega digital imediata</p>
+            </div>
+            <a href="{{ route('home') }}" class="btn btn-secondary" style="border-radius:999px;"><i class="fa-solid fa-bag-shopping"></i> Continuar comprando</a>
+        </div>
+
+        @if(orders.length === 0)
+            <div style="background:var(--bg-secondary); border:1px dashed var(--border-primary); border-radius:var(--radius-lg); text-align:center; padding:48px 24px;">
+                <div style="width:64px; height:64px; border-radius:50%; background:var(--bg-tertiary); display:flex; align-items:center; justify-content:center; margin:0 auto 12px; color:var(--text-muted); font-size:1.6rem;"><i class="fa-solid fa-receipt"></i></div>
+                <h3 style="margin:0;">Nenhum pedido ainda</h3>
+                <p style="margin:6px 0 0; color:var(--text-secondary);">Seus jogos aparecerão aqui após a compra.</p>
+                <a href="{{ route('home') }}" class="btn btn-primary" style="margin-top:16px; border-radius:999px;">Explorar jogos</a>
+            </div>
+        @else
+            <div style="display:flex; flex-direction:column; gap:14px;">
+                @each(order in orders)
+                <div style="background:var(--bg-secondary); border:1px solid var(--border-primary); border-radius:var(--radius-lg); overflow:hidden; transition:all 0.15s;" onmouseover="this.style.borderColor='var(--border-strong)'" onmouseout="this.style.borderColor='var(--border-primary)'">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:14px 18px; border-bottom:1px solid var(--border-primary); background:var(--bg-tertiary);">
+                        <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+                            <span style="font-weight:700;"><span style="color:var(--text-muted);">#</span>{{ order.id.toString().padStart(6,'0') }}</span>
+                            <span style="display:flex; align-items:center; gap:6px; font-size:0.85rem; color:var(--text-secondary);"><i class="fa-regular fa-calendar"></i> {{ order.createdAt.toFormat('dd/MM/yyyy HH:mm') }}</span>
+                            <span style="font-size:0.8rem; padding:4px 10px; border-radius:999px; font-weight:700; color:white; background: {{ order.status === 'paid' ? 'var(--accent-success)' : order.status === 'pending' ? 'var(--accent-rating)' : 'var(--accent-danger)' }};">{{ order.status === 'paid' ? 'Pago • Entregue' : order.status === 'pending' ? 'Pendente' : 'Cancelado' }}</span>
+                        </div>
+                        <span style="font-weight:800; font-size:1.05rem;">{{ order.totalAmount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }}</span>
+                    </div>
+                    <div style="padding:14px 18px; display:flex; flex-direction:column; gap:10px;">
+                        @each(item in order.items)
+                            <div style="display:flex; gap:12px; align-items:center;">
+                                <img src="{{ item.product.image && item.product.image.startsWith('http') ? item.product.image : asset('uploads/' + (item.product.image || 'default.png')) }}" style="width:44px; height:58px; object-fit:cover; border-radius:8px; border:1px solid var(--border-primary);">
+                                <div style="flex:1; min-width:0;">
+                                    <div style="font-weight:600; font-size:0.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ item.product.name }}</div>
+                                    <div style="font-size:0.8rem; color:var(--text-secondary);">Qtd {{ item.quantity }} • {{ item.priceAtPurchase.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }} cada</div>
+                                </div>
+                                <span style="font-size:0.8rem; color:var(--text-muted);"><i class="fa-solid fa-download"></i> Digital</span>
+                            </div>
+                        @end
+                    </div>
+                </div>
+                @end
+            </div>
+        @endif
+    </main>
 </body>
 </html>

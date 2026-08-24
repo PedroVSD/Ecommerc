@@ -1,0 +1,203 @@
+/* Redesign Completo - Senior Designer 20+ anos */
+* { letter-spacing: -0.01em; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, .slide-title, .section-title, .game-title-public {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+p, small, label, input, textarea, select { font-family: var(--font-sans); }
+
+/* Header minimalista */
+header {
+  height: 64px !important;
+  background: var(--bg-secondary) !important;
+  border-bottom: 1px solid var(--border-primary) !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  padding: 0 24px !important;
+}
+
+.logo-link img { height: 40px !important; width: auto !important; }
+
+.search-container-relative { max-width: 600px !important; }
+.search-input-wrapper {
+  border-radius: var(--radius-pill) !important;
+  background: var(--bg-tertiary) !important;
+  border: 1px solid transparent !important;
+  transition: all 0.2s;
+}
+.search-input-wrapper:focus-within {
+  background: var(--bg-secondary) !important;
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 15%, transparent) !important;
+}
+.search-input-wrapper input { font-size: 0.95rem !important; }
+
+/* Botões minimal */
+.btn, .btn-primary, .comprar, .btn-hero-primary, .login-link {
+  border-radius: var(--radius-pill) !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+  padding: 10px 20px !important;
+  box-shadow: none !important;
+  transition: all 0.15s !important;
+  border: none !important;
+}
+.btn-primary, .comprar, .btn-hero-primary, .login-link {
+  background: var(--accent-primary) !important;
+  color: white !important;
+}
+.btn-primary:hover, .comprar:hover, .btn-hero-primary:hover { background: var(--accent-primary-hover) !important; transform: none !important; }
+.btn-secondary { background: var(--bg-tertiary) !important; color: var(--text-primary) !important; border: 1px solid var(--border-primary) !important; }
+.btn-secondary:hover { background: var(--bg-secondary) !important; }
+
+/* Cards limpos */
+.card {
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid var(--border-primary) !important;
+  box-shadow: var(--shadow-sm) !important;
+  background: var(--bg-secondary) !important;
+  transition: all 0.2s !important;
+}
+.card:hover { transform: translateY(-2px) !important; box-shadow: var(--shadow-md) !important; border-color: var(--border-strong) !important; }
+.card-image-wrapper { border-radius: var(--radius-lg) var(--radius-lg) 0 0 !important; height: 200px !important; }
+.card img { border-radius: 0 !important; }
+.card h3 { font-weight: 600 !important; font-size: 1rem !important; }
+.preco { color: var(--text-primary) !important; font-weight: 700 !important; font-size: 1.1rem !important; }
+.old-price { color: var(--text-muted) !important; }
+
+/* Genre minimal */
+.genre-card {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-primary) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-sm) !important;
+  padding: 20px !important;
+  gap: 8px !important;
+}
+.genre-card i { color: var(--accent-primary) !important; font-size: 1.5rem !important; }
+.genre-card:hover { background: var(--accent-primary) !important; color: white !important; border-color: var(--accent-primary) !important; transform: translateY(-2px) !important; }
+.genre-card:hover i { color: white !important; }
+
+/* Hero editorial - degradê quente sobre fotos */
+.hero-container {
+  height: 440px !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--border-primary);
+  position: relative !important;
+}
+.hero-image { filter: brightness(0.92) saturate(1.05); }
+[data-theme="light"] .hero-image { filter: brightness(0.88) saturate(1.1); }
+.hero-overlay {
+  background: linear-gradient(90deg, var(--bg-secondary) 0%, color-mix(in srgb, var(--bg-secondary) 85%, transparent) 28%, color-mix(in srgb, var(--accent-primary) 8%, transparent) 55%, rgba(0,0,0,0.45) 100%) !important;
+}
+[data-theme="light"] .hero-overlay {
+  background: linear-gradient(90deg, var(--bg-secondary) 0%, color-mix(in srgb, var(--bg-secondary) 92%, transparent) 32%, rgba(124,58,237,0.08) 58%, rgba(28,25,23,0.55) 100%) !important;
+}
+.hero-content {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  box-shadow: var(--shadow-md);
+  max-width: 560px;
+}
+.hero-content h1 { font-size: 2.45rem !important; font-weight: 800 !important; letter-spacing: -0.025em !important; color: var(--text-primary) !important; text-shadow: none !important; line-height: 1.05 !important; }
+.hero-content p { color: var(--text-secondary) !important; font-size: 0.95rem !important; margin-top: 8px !important; }
+.badge-new { background: linear-gradient(135deg, var(--accent-primary), var(--accent-tertiary)) !important; color: white !important; border-radius: var(--radius-pill) !important; font-size: 0.68rem !important; letter-spacing: 0.08em !important; padding: 5px 10px !important; box-shadow: var(--shadow-sm); }
+
+/* Sections */
+.section-container { max-width: 1280px !important; padding: 0 24px !important; margin: 32px auto !important; }
+.section-title { font-size: 1.4rem !important; font-weight: 700 !important; border: none !important; padding: 0 !important; letter-spacing: -0.02em; }
+.ver-todos { font-size: 0.85rem !important; font-weight: 600 !important; color: var(--accent-primary) !important; }
+
+/* Wishlist - card overlay (apagado por padrão) */
+.wishlist-form:not(.wishlist-detail-form) { position: absolute !important; top: 12px !important; left: 12px !important; z-index: 5 !important; }
+.wishlist-form:not(.wishlist-detail-form) .wishlist-btn {
+  width: 36px !important; height: 36px !important; border-radius: 50% !important;
+  background: rgba(255,255,255,0.95) !important;
+  border: 1px solid var(--border-primary) !important;
+  color: var(--text-muted) !important;
+  opacity: 0.7 !important;
+  box-shadow: var(--shadow-sm) !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+}
+.wishlist-form:not(.wishlist-detail-form) .wishlist-btn:hover { background: white !important; color: var(--text-secondary) !important; opacity: 1 !important; transform: scale(1.08) !important; }
+.wishlist-form:not(.wishlist-detail-form) .wishlist-btn.active { background: var(--accent-danger) !important; color: white !important; border-color: var(--accent-danger) !important; opacity: 1 !important; }
+[data-theme="dark"] .wishlist-form:not(.wishlist-detail-form) .wishlist-btn { background: rgba(30,30,30,0.85) !important; }
+.wishlist-detail-btn { padding: 12px !important; border-radius: 999px !important; border: 1px solid var(--border-primary) !important; background: var(--bg-tertiary) !important; color: var(--text-secondary) !important; font-weight: 600 !important; }
+.wishlist-detail-btn:hover { background: var(--bg-secondary) !important; color: var(--text-primary) !important; }
+.wishlist-detail-btn.active, .wishlist-detail-form .wishlist-btn.active { background: var(--accent-danger) !important; color: white !important; border-color: var(--accent-danger) !important; }
+
+/* Cart / Forms */
+.cart-summary, .table-wrapper, .review-form-card, .form-container, .user-list-container, .chart-section {
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid var(--border-primary) !important;
+  box-shadow: var(--shadow-sm) !important;
+  background: var(--bg-secondary) !important;
+}
+.cart-page-header { margin-top: 80px !important; }
+.cart-page-header h1 { font-size: 1.6rem !important; font-weight: 700 !important; }
+
+/* Promo banner minimal */
+.promo-banner { background: var(--bg-tertiary) !important; color: var(--text-primary) !important; border: 1px solid var(--border-primary); border-radius: var(--radius-lg) !important; margin: 24px !important; padding: 32px !important; }
+.promo-banner h2 { color: var(--text-primary) !important; }
+.btn-banner { background: var(--accent-primary) !important; color: white !important; border-radius: var(--radius-pill) !important; }
+
+/* Scroll */
+.products-scroll { gap: 16px !important; padding: 8px 2px !important; }
+.products-grid { gap: 20px !important; }
+
+/* Footer minimal */
+footer { background: var(--bg-secondary) !important; border-top: 1px solid var(--border-primary) !important; color: var(--text-secondary) !important; }
+
+/* Apenas um botão tema por tela - Senior */
+.theme-toggle-header { display: flex !important; }
+#theme-toggle-sidebar { display: none !important; }
+.user-dropdown-menu .theme-toggle-list { display: none !important; }
+@media (max-width: 768px) {
+  header { padding: 0 16px !important; }
+  .hero-container { height: 360px !important; }
+  .hero-content h1 { font-size: 1.8rem !important; }
+  /* Mobile: esconde header tema, mostra sidebar tema */
+  .theme-toggle-header { display: none !important; }
+  #theme-toggle-sidebar { display: flex !important; }
+  .user-dropdown-menu .theme-toggle-list { display: flex !important; }
+}
+@media (min-width: 769px) {
+  #theme-toggle-sidebar { display: none !important; }
+  .user-dropdown-menu .theme-toggle-list { display: none !important; }
+}
+
+/* Estrelas duplicadas - esconde pseudo-elemento quando <i> existe */
+.rating-input label:before { display: none !important; }
+.rating-input label i { display: inline-block !important; }
+
+/* Logo padronizado 40px em todas as páginas */
+.logo-link img, #logo-image { height: 40px !important; width: auto !important; max-height: 40px !important; object-fit: contain; }
+
+/* Busca centralizada - header flex */
+header { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 16px !important; }
+.header-left { flex: 0 0 auto !important; }
+.search-container-relative { flex: 1 !important; max-width: 640px !important; margin: 0 auto !important; display: flex !important; justify-content: center !important; }
+.search-container-relative .search-form { width: 100% !important; max-width: 560px !important; }
+
+/* Hero progress */
+.hero-progress { position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: rgba(255,255,255,0.2); z-index: 10; }
+.hero-progress-bar { height: 100%; width: 0%; background: var(--accent-primary); transition: width 0.1s linear; }

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cupons - Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  @vite(['resources/css/admin.css','resources/js/tema.js'])
+</head>
+<body>
+  @!component('components/menu-trigger')
+  @!component('components/mobile-menu')
+  @!component('components/btn-theme')
+  <main class="main-content">
+    <div class="user-list-container">
+      <header class="list-header">
+        <div><h1>Cupons de Desconto</h1><p>Gerencie cupons da loja</p></div>
+        <a href="{{ route('coupons.create') }}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Novo Cupom</a>
+      </header>
+      <div class="table-wrapper">
+        <table class="user-table">
+          <thead><tr><th>Código</th><th>Tipo</th><th>Valor</th><th>Mínimo</th><th>Usos</th><th>Expira</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody>
+            @each(coupon in coupons)
+              <tr>
+                <td><strong>{{ coupon.code }}</strong></td>
+                <td>{{ coupon.discountType === 'percent' ? 'Porcentagem' : 'Fixo' }}</td>
+                <td>{{ coupon.discountType === 'percent' ? coupon.discountValue + '%' : 'R$ ' + coupon.discountValue }}</td>
+                <td>R$ {{ coupon.minPurchase || 0 }}</td>
+                <td>{{ coupon.usedCount }}{{ coupon.maxUses ? '/' + coupon.maxUses : '' }}</td>
+                <td>{{ coupon.expiresAt ? coupon.expiresAt.toFormat('dd/MM/yyyy') : '—' }}</td>
+                <td>{{ coupon.isActive && !coupon.isExpired() ? 'Ativo' : 'Inativo' }}</td>
+                <td>
+                  <form method="POST" action="{{ route('coupons.destroy', { id: coupon.id }) }}" onsubmit="return confirm('Remover cupom?')">
+                    {{ csrfField() }}<button type="submit" class="btn-action btn-delete-sm"><i class="fa-solid fa-trash"></i></button>
+                  </form>
+                </td>
+              </tr>
+            @end
+          </tbody>
+        </table>
+        @if(coupons.length === 0)
+          <p style="text-align:center; padding:2rem; color:var(--text-secondary)">Nenhum cupom. Crie com CODES como BEMVINDO10, GAMER20</p>
+        @endif
+      </div>
+    </div>
+  </main>
+</body>
+</html>

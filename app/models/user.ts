@@ -20,6 +20,24 @@ export default class User extends BaseModel {
   @column()
   declare is_admin: boolean
 
+  @column()
+  declare avatar: string | null
+
+  @column()
+  declare phone: string | null
+
+  @column()
+  declare address: string | null
+
+  @column()
+  declare city: string | null
+
+  @column()
+  declare bio: string | null
+
+  @column.dateTime()
+  declare emailVerifiedAt: DateTime | null
+
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
 

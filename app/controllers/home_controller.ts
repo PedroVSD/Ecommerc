@@ -7,39 +7,47 @@ let imagesCache: Record<string, CacheEntry> = {}
 const CACHE_TTL_MS = 1000 * 60 * 60 // 1 hora
 
 export default class HomeController {
-    public async index({ view, auth }: HttpContext) {
+    public async index({ view }: HttpContext) {
+      const apiKey = env.get('RAWG_API_KEY')
 
-      await auth.check()
-      const apiKey = env.get('RAWG_API_KEY') // Sua chave RAWG
-
+      // Imagens estáticas para preview (sem depender só da RAWG)
       let destaques = [
         {
-          id: 101, // ID do produto no SEU banco (para o link funcionar)
+          id: 101,
           title: 'God of War: Ragnarök',
           description: 'O Fimbulwinter já começou. Junte-se a Kratos e Atreus.',
           price: '299,90',
-          image: 'default_hero.jpg' // Será substituída pela API
+          image: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1600&auto=format&fit=crop&q=80',
         },
         {
           id: 9,
           title: 'Red Dead Redemption 2',
           description: 'Retorne como Arthur Morgan e a gangue Van der Linde.',
           price: '159,90',
-          image: 'default_hero.jpg'
+          image: 'https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=1600&auto=format&fit=crop&q=80',
         },
         {
           id: 102,
           title: 'Battlefield 2042',
           description: 'Um jogo de tiro em primeira pessoa que marca o retorno à guerra total.',
           price: '349,90',
-          image: 'default_hero.jpg'
-        }
+          image: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=1600&auto=format&fit=crop&q=80',
+        },
+        {
+          id: 103,
+          title: 'Elden Ring',
+          description: 'Levante-se, Maculado, e seja guiado pela graça.',
+          price: '349,90',
+          image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600&auto=format&fit=crop&q=80',
+        },
       ]
 
-      // Buscar imagens na RAWG com cache TTL e timeout
+      // Buscar imagens na RAWG (apenas se não for estática de preview)
       if (apiKey) {
         await Promise.all(
           destaques.map(async (game) => {
+            // Mantém imagem estática do preview se já for Unsplash
+            if (game.image && game.image.includes('unsplash.com')) return
             const cached = imagesCache[game.title]
             if (cached && cached.expires > Date.now()) {
               game.image = cached.url
@@ -68,13 +76,28 @@ export default class HomeController {
           })
         )
       }
-      const ofertas = await Product.query()
-        .orderBy('price', 'asc')
-        .limit(4)
+      const ofertas = await Product.query().orderBy('price', 'asc').limit(4)
+      const maisVendidos = await Product.query().orderBy('createdAt', 'asc').limit(4)
+      const lancamentos = await Product.query().orderBy('created_at', 'desc').limit(4)
 
-      const maisVendidos = await Product.query()
-        .orderBy('createdAt', 'asc')
-        .limit(4)
-    return view.render('pages/home', { destaques, ofertas, maisVendidos })
+      // Mais avaliados via média de reviews
+      const maisAvaliados = await Product.query()
+        .withCount('reviews')
+        .preload('reviews')
+        .orderBy('created_at', 'desc')
+        .limit(8)
+        .then((products) =>
+          products
+            .map((p) => {
+              const avg = p.reviews.length ? p.reviews.reduce((a, r) => a + r.rating, 0) / p.reviews.length : 0
+              return { product: p, avg, count: p.reviews.length }
+            })
+            .sort((a, b) => b.avg - a.avg || b.count - a.count)
+            .slice(0, 4)
+            .map((x) => x.product)
+        )
+        .catch(() => maisVendidos)
+
+    return view.render('pages/home', { destaques, ofertas, maisVendidos, lancamentos, maisAvaliados })
   }
 }

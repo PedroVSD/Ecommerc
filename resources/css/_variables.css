@@ -1,80 +1,74 @@
+/* Tipografia Senior - Inter + Instrument Sans + JetBrains para números */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
+
 /* =======================================================
-   DESIGN TOKENS - Variáveis CSS Globais
+   DESIGN TOKENS - Moderno, Quente e Sofisticado (2026)
    ======================================================= */
 
 :root {
-  /* === TEMA CLARO (Default) === */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Instrument Sans', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* === TEMA CLARO - Papel editorial com contraste === */
+  --bg-primary: #F6F3EF;        /* warm stone 50 - acinzentado quente, não branco puro */
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #F5F1E8;        /* warm stone 100 - hover creme */
+  --bg-accent-subtle: #FEF3C7;
   
-  /* Backgrounds */
-  --bg-primary: #F2F3F5;        /* Fundo principal da página */
-  --bg-secondary: #FFFFFF;      /* Fundo de cards, formulários, headers */
+  --text-primary: #1C1917;
+  --text-secondary: #57534E;    /* stone-600 - mais escuro para contraste */
+  --text-muted: #78716C;         /* stone-500 - mais visível */
+  --text-on-accent: #FFFFFF;
   
-  /* Textos */
-  --text-primary: #1E1E1E;      /* Texto principal */
-  --text-secondary: #6B7280;    /* Texto secundário, ícones, placeholders */
-  --text-on-accent: #FFFFFF;    /* Texto sobre botões/backgrounds coloridos */
+  --border-primary: #E7E5E4;    /* stone-200 - agora visível */
+  --border-strong: #D6D3D1;     /* stone-300 */
   
-  /* Bordas */
-  --border-primary: #E5E7EB;    /* Bordas sutis */
-  
-  /* Cores de Acento */
-  --accent-primary: #0F26A6;    /* Azul principal */
-  --accent-secondary: #F62313;  /* Vermelho */
-  --accent-danger: #F60E1D;     /* Vermelho (erros/deletar) */
-  --accent-warning: #F97316;    /* Laranja (avisos) */
-  --accent-rating: #F97316;     /* Laranja (ratings) */
-  --accent-success: #10B981;    /* Verde (sucesso) */
+  /* Acentos - pôr do sol editorial */
+  --accent-primary: #7C3AED;    /* violet-600 - sofisticado, não corporate */
+  --accent-primary-hover: #6D28D9;
+  --accent-primary-light: #EDE9FE; /* violet-100 */
+  --accent-secondary: #F59E0B;  /* amber-500 - quente, complementar */
+  --accent-tertiary: #EC4899;   /* pink-500 - para gradientes */
+  --accent-danger: #E11D48;     /* rose-600 */
+  --accent-warning: #F59E0B;
+  --accent-rating: #F59E0B;     /* amber mantém */
+  --accent-success: #059669;    /* emerald-600 - mais profundo */
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgba(28,25,23,0.06), 0 1px 2px rgba(28,25,23,0.04);
+  --shadow-md: 0 4px 12px rgba(28,25,23,0.08), 0 2px 4px rgba(28,25,23,0.04);
+  --shadow-lg: 0 16px 24px rgba(28,25,23,0.10), 0 4px 8px rgba(28,25,23,0.06);
 }
 
 [data-theme="dark"] {
-  /* === TEMA ESCURO === */
+  --bg-primary: #0C0A09;        /* stone-950 - quente, não azul */
+  --bg-secondary: #1C1917;      /* stone-900 */
+  --bg-tertiary: #292524;       /* stone-800 */
+  --bg-accent-subtle: #1C1917;
   
-  /* Backgrounds */
-  /*--bg-primary: #0F172A;*/
-  /*--bg-secondary: #1E293B;*/
-  --bg-primary: #0D0D0D;
-  --bg-secondary: #10151C;
-  
-  /* Textos */
-  --text-primary: #FCFFFF;
-  --text-secondary: #9CA3AF;
+  --text-primary: #FAFAF9;      /* stone-50 - quente */
+  --text-secondary: #A8A29E;    /* stone-400 */
+  --text-muted: #78716C;        /* stone-500 */
   --text-on-accent: #FFFFFF;
   
-  /* Bordas */
-  --border-primary: #374151;
+  --border-primary: #292524;    /* stone-800 */
+  --border-strong: #44403C;     /* stone-700 */
   
-  /* Cores de Acento (versões mais claras para dark mode) */
-  --accent-primary: #0F26A6;
-  --accent-secondary: #F87171;
-  --accent-danger: #F87171;
-  --accent-warning: #FB923C;
-  --accent-rating: #FB923C;
+  --accent-primary: #8B5CF6;    /* violet-500 - luminoso no escuro */
+  --accent-primary-hover: #A78BFA;
+  --accent-primary-light: #2E1065;
+  --accent-secondary: #FBBF24;  /* amber-400 */
+  --accent-tertiary: #F472B6;
+  --accent-danger: #FB7185;
+  --accent-warning: #FBBF24;
+  --accent-rating: #FBBF24;
   --accent-success: #34D399;
-}
-/*Cores da F1*/
 
-rbr{
---cor01: #FFFB01;
---cor03: #FBE63F;
-
---cor02: #0F26A6;
-
---cor04: #F62313;
---cor05: #F60E1D;
-
---cor06: #10151C;
---cor10: #1D2B44;
---cor11: #2D3347;
-
---cor07: #DDDBE5;
---cor08: #DCE5EE;
---cor09: #FCFFFF;
-}
-
-mercedes{
---cor01:#6BBFB7 ;
---cor02:#9BF2EA ;
---cor03:#F0F2F2 ;
---cor04:#262626 ;
---cor05:#0D0D0D ;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md: 0 8px 16px rgba(0,0,0,0.5);
+  --shadow-lg: 0 16px 32px rgba(0,0,0,0.6);
 }

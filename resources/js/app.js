@@ -1,55 +1,84 @@
+// Hero Carousel - Dinâmico com imagens estáticas
 let heroIndex = 0;
-const slides = document.querySelectorAll('.hero-slide');
-const dots = document.querySelectorAll('.dot');
-let autoSlideInterval;
+let autoSlideInterval = null;
+
+function getHeroElements() {
+  return {
+    slides: document.querySelectorAll('.hero-slide'),
+    dots: document.querySelectorAll('.dot'),
+    container: document.querySelector('.hero-container'),
+  }
+}
 
 function showHeroSlide(n) {
-    if (slides.length === 0 || dots.length === 0) return
-    if (n >= slides.length) heroIndex = 0;
-    if (n < 0) heroIndex = slides.length - 1;
-
-    // Remove classe active de todos
-    slides.forEach(slide => slide.classList.remove('active'));
-    dots.forEach(dot => dot.classList.remove('active'));
-
-    // Adiciona no atual
-    if (slides[heroIndex]) slides[heroIndex].classList.add('active');
-    if (dots[heroIndex]) dots[heroIndex].classList.add('active');
+  const { slides, dots } = getHeroElements();
+  if (slides.length === 0) return;
+  if (n >= slides.length) heroIndex = 0;
+  if (n < 0) heroIndex = slides.length - 1;
+  slides.forEach(s => s.classList.remove('active'));
+  dots.forEach(d => d.classList.remove('active'));
+  if (slides[heroIndex]) slides[heroIndex].classList.add('active');
+  if (dots[heroIndex]) dots[heroIndex].classList.add('active');
+  // Anima barra de progresso
+  const bar = document.querySelector('.hero-progress-bar');
+  if (bar) {
+    bar.style.transition = 'none';
+    bar.style.width = '0%';
+    void bar.offsetWidth;
+    bar.style.transition = 'width 4.5s linear';
+    bar.style.width = '100%';
+  }
 }
 
 function moveHeroSlide(n) {
-    heroIndex += n;
-    showHeroSlide(heroIndex);
-    resetAutoSlide(); // Reseta o timer se o usuário clicar
+  heroIndex += n;
+  showHeroSlide(heroIndex);
+  resetAutoSlide();
 }
 
 function currentHeroSlide(n) {
-    heroIndex = n;
-    showHeroSlide(heroIndex);
-    resetAutoSlide();
+  heroIndex = n;
+  showHeroSlide(heroIndex);
+  resetAutoSlide();
 }
 
 function startAutoSlide() {
-    if (slides.length === 0) return
-    autoSlideInterval = setInterval(() => {
-        heroIndex++;
-        showHeroSlide(heroIndex);
-    }, 5000); // Troca a cada 5 segundos
+  const { slides } = getHeroElements();
+  if (slides.length <= 1) return;
+  clearInterval(autoSlideInterval);
+  autoSlideInterval = setInterval(() => {
+    heroIndex++;
+    showHeroSlide(heroIndex);
+  }, 4500);
 }
 
 function resetAutoSlide() {
-    clearInterval(autoSlideInterval);
-    startAutoSlide();
+  clearInterval(autoSlideInterval);
+  startAutoSlide();
 }
 
-// Expõe globalmente para onclick inline
-// @ts-ignore
-window.moveHeroSlide = moveHeroSlide
-// @ts-ignore
-window.currentHeroSlide = currentHeroSlide
+window.moveHeroSlide = moveHeroSlide;
+window.currentHeroSlide = currentHeroSlide;
 
-// Inicia apenas se houver slides
-if (slides.length > 0) startAutoSlide();
+document.addEventListener('DOMContentLoaded', () => {
+  const { slides, container } = getHeroElements();
+  if (slides.length > 0) {
+    showHeroSlide(0);
+    startAutoSlide();
+    // Pausa no hover - UX senior
+    if (container) {
+      container.addEventListener('mouseenter', () => clearInterval(autoSlideInterval));
+      container.addEventListener('mouseleave', () => startAutoSlide());
+      // Swipe touch
+      let startX = 0;
+      container.addEventListener('touchstart', e => startX = e.touches[0].clientX, { passive: true });
+      container.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 50) moveHeroSlide(dx > 0 ? -1 : 1);
+      });
+    }
+  }
+});
 //Parte da busca dos jogos na API
 
 document.addEventListener('DOMContentLoaded', () => {

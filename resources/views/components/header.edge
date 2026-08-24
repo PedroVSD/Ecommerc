@@ -1,11 +1,6 @@
-<head>
-    @vite(['resources/js/busca.js'])
-</head>
 <header>
-  <input type="checkbox" id="menu-toggle" class="menu-toggle">
-
   <div class="header-left">
-    <label for="menu-toggle" class="hamburger-button">
+    <label for="menu-toggle" class="hamburger-button" aria-label="Abrir menu">
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -16,18 +11,14 @@
     <a href="{{ route('home') }}" class="logo-link">
       <img src="{{ asset('images/Logo.svg') }}" alt="Logo do site" id="logo-image">
     </a>
-
   </div>
 
-
   <div class="search-container-relative">
-
-    <form action="{{ route('products.search') }}" method="GET" class="search-form">
+    <form action="{{ route('products.search.tela') }}" method="GET" class="search-form">
       <div class="search-input-wrapper">
         <input type="text" name="q" id="live-search-input" placeholder="Buscar jogos..." value="{{ term || '' }}"
-          autocomplete="off" required>
-
-        <button type="submit" class="search-icon-button">
+          autocomplete="off">
+        <button type="submit" class="search-icon-button" aria-label="Buscar">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em" height="1em" fill="currentColor">
             <path
               d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z" />
@@ -35,14 +26,14 @@
         </button>
       </div>
     </form>
-
     <div id="live-search-results" class="search-dropdown"></div>
-
   </div>
 
-  @!component('components/btn-menu-perfil')
-
-  @!component('components/mobile-menu')
-
-  <label for="menu-toggle" class="overlay"></label>
+  <div style="display:flex; align-items:center; gap:12px;">
+    @!component('components/btn-theme')
+    @!component('components/btn-menu-perfil')
+  </div>
 </header>
+@vite(['resources/js/busca.js'])
+{{-- Menu lateral fora do header --}}
+@!component('components/mobile-menu')

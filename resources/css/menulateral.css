@@ -1,110 +1,56 @@
-/* =======================================================
-   CORREÇÃO DOS BOTÕES DE TEMA (Sidebar e Menu Usuário)
-   ======================================================= */
-
-/* --- 1. LÓGICA DE VISIBILIDADE (A Mágica) --- */
-/* Isso faz com que apareça APENAS o botão de trocar (Oposto do atual) */
-
-/* Garante que o container interno (span) alinhe o ícone e texto */
-.theme-toggle-list span {
-    display: flex;
-    align-items: center;
-    width: 100%;
+/* Menu lateral - Redesign minimalista */
+.menu-panel {
+  width: 300px;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-primary);
+  padding: 24px 16px;
+  box-shadow: var(--shadow-lg);
 }
-
-/* Se o site está CLARO, esconde o SOL (opção atual) e mostra a LUA */
-[data-theme="light"] .theme-toggle-list .sun {
-    display: none !important;
+.menu-panel .close-button {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-primary);
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.2s;
 }
-
-/* Se o site está ESCURO, esconde a LUA (opção atual) e mostra o SOL */
-[data-theme="dark"] .theme-toggle-list .moon {
-    display: none !important;
+.menu-panel .close-button:hover { background: var(--bg-secondary); color: var(--text-primary); transform: rotate(90deg); }
+.menu-nav ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.menu-nav .nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.15s;
 }
-
-
-/* --- 2. ESTILO PARA A SIDEBAR (Menu Lateral Esquerdo) --- */
-/* Esse bloco faz o botão parecer um item nativo da sidebar */
-
-.sidebar .theme-toggle-list {
-    background: none;
-    border: none;
-    width: 100%;
-    text-align: left;
-    padding: 1rem 1.5rem; /* Mesmo padding dos outros links */
-    
-    color: var(--text-secondary); /* Cor cinza padrão */
-    font-family: 'Poppins', sans-serif;
-    font-size: 1rem;
-    cursor: pointer;
-    
-    display: flex;
-    align-items: center;
-    transition: background-color 0.2s, color 0.2s;
+.menu-nav .nav-item:hover { background: var(--bg-tertiary); }
+.menu-nav .nav-item.active { background: var(--accent-primary); color: white; }
+.menu-nav .nav-item.active i { color: white; }
+.menu-nav .nav-item i { width: 20px; text-align: center; color: var(--text-muted); font-size: 1rem; }
+.menu-nav .nav-item-logout {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: none; border: none;
+  color: var(--accent-danger); font-weight: 600; cursor: pointer;
 }
+.menu-nav .nav-item-logout:hover { background: color-mix(in srgb, var(--accent-danger) 10%, transparent); }
+.theme-toggle-list { font-weight: 500; }
+[data-theme="light"] .theme-toggle-list .sun { display: none !important; }
+[data-theme="dark"] .theme-toggle-list .moon { display: none !important; }
 
-/* Ícone da Sidebar */
-.sidebar .theme-toggle-list i {
-    font-size: 1.4rem;
-    min-width: 30px;
-    text-align: center;
-    margin-right: 0; /* O espaçamento é feito pelo texto, igual aos links */
+/* Hamburger minimal */
+.hamburger-button {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.2s;
 }
-
-/* Texto da Sidebar (Animação de aparecer/sumir) */
-.sidebar .theme-toggle-list .nav-text {
-    margin-left: 1.5rem;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-    white-space: nowrap;
-}
-
-/* Mostra o texto quando passa o mouse na sidebar */
-.sidebar:hover .theme-toggle-list .nav-text {
-    opacity: 1;
-}
-
-/* Hover do botão na Sidebar (Fica Azul) */
-.sidebar .theme-toggle-list:hover {
-    background-color: var(--accent-primary);
-    color: var(--text-on-accent);
-}
-
-
-/* --- 3. ESTILO PARA O DROPDOWN (Menu de Usuário Direito) --- */
-/* Esse bloco conserta o botão dentro do menu do perfil */
-
-.user-dropdown-menu .theme-toggle-list {
-    width: 100%;
-    text-align: left;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 12px 20px;
-    display: flex;
-    align-items: center;
-    
-    font-family: inherit;
-    font-size: 0.95rem;
-    color: var(--text-primary); /* Texto normal */
-    transition: all 0.2s ease;
-}
-
-/* Ícone do Dropdown */
-.user-dropdown-menu .theme-toggle-list i {
-    width: 24px;
-    text-align: center;
-    margin-right: 12px;
-    font-size: 1.1rem;
-    color: var(--text-secondary);
-}
-
-/* Hover do botão no Dropdown (Fundo sutil + Texto Azul) */
-.user-dropdown-menu .theme-toggle-list:hover {
-    background-color: var(--bg-primary);
-    color: var(--accent-primary);
-}
-
-.user-dropdown-menu .theme-toggle-list:hover i {
-    color: var(--accent-primary);
-}
+.hamburger-button:hover { background: var(--bg-tertiary); border-color: var(--border-primary); }

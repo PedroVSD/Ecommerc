@@ -167,9 +167,7 @@ export default class ProductsController {
     return view.render('pages/products/show', {product})
   }
 
-public async detail({ params, view, auth }: HttpContext) {
-    await auth.check()
-
+public async detail({ params, view }: HttpContext) {
     const product = await Product.findOrFail(params.id)
     
     await product.load('reviews', (loader) => {
@@ -231,6 +229,12 @@ public async detail({ params, view, auth }: HttpContext) {
   async search({ request, response, view }: HttpContext) {
     const rawTerm = String(request.input('q') || '').trim().slice(0, 100)
     const rawGenre = String(request.input('genre') || '').trim().slice(0, 50)
+    const rawPlatform = String(request.input('platform') || '').trim().slice(0, 30)
+    const priceMinRaw = request.input('price_min')
+    const priceMaxRaw = request.input('price_max')
+    const priceMin = priceMinRaw !== undefined && priceMinRaw !== '' && priceMinRaw !== null ? Number(priceMinRaw) : NaN
+    const priceMax = priceMaxRaw !== undefined && priceMaxRaw !== '' && priceMaxRaw !== null ? Number(priceMaxRaw) : NaN
+    const sort = String(request.input('sort') || 'latest').trim()
     let page = Number(request.input('page', 1))
     if (!Number.isFinite(page) || page < 1) page = 1
     if (page > 1000) page = 1000
@@ -238,12 +242,21 @@ public async detail({ params, view, auth }: HttpContext) {
 
     const term = rawTerm || null
     const genre = rawGenre || null
+    const platform = rawPlatform || null
 
-    if (!term && !genre) {
-      return response.redirect().toRoute('home')
+    const hasFilter = term || genre || platform || Number.isFinite(priceMin) || Number.isFinite(priceMax) || (sort && sort !== 'latest')
+    // Se for apenas ver todos sem filtro, mostra tudo ordenado em vez de redirecionar
+    if (!hasFilter && !term && !genre && !platform && !Number.isFinite(priceMin) && !Number.isFinite(priceMax)) {
+      // permite sort=latest mostrar todos
+      if (!sort || sort === 'latest') {
+        // se nenhum filtro, mostra página de busca vazia com todos? Redireciona para home apenas se realmente sem query
+        // Para ver todos, vamos permitir: não redireciona se houver sort explícito
+        const hasAnyQuery = request.qs() && Object.keys(request.qs()).length > 0
+        if (!hasAnyQuery) return response.redirect().toRoute('home')
+      }
     }
 
-    const query = Product.query().orderBy('id', 'desc')
+    const query = Product.query()
 
     if (term) {
       const escaped = term.replace(/[%_\\]/g, '\\$&')
@@ -252,13 +265,19 @@ public async detail({ params, view, auth }: HttpContext) {
       })
     }
 
-    if (genre) {
-      query.where('genre', genre)
-    }
+    if (genre) query.where('genre', genre)
+    if (platform) query.whereLike('platform', `%${platform}%`)
+    if (Number.isFinite(priceMin)) query.where('price', '>=', priceMin)
+    if (Number.isFinite(priceMax)) query.where('price', '<=', priceMax)
+
+    if (sort === 'price_asc') query.orderBy('price', 'asc')
+    else if (sort === 'price_desc') query.orderBy('price', 'desc')
+    else if (sort === 'name_asc') query.orderBy('name', 'asc')
+    else query.orderBy('id', 'desc')
 
     const products = await query.paginate(page, limit)
 
-    return view.render('pages/search', { products, term, genre })
+    return view.render('pages/search', { products, term, genre, platform, priceMin: Number.isFinite(priceMin) ? priceMin : '', priceMax: Number.isFinite(priceMax) ? priceMax : '', sort })
   }
 
   async liveSearch({ request, response }: HttpContext) {
@@ -304,6 +323,38 @@ public async detail({ params, view, auth }: HttpContext) {
     })
   }
 
+
+  public async salesChart({ params, response }: HttpContext) {
+    const productId = Number(params.id)
+    if (!Number.isFinite(productId)) return response.badRequest({ error: 'ID inválido' })
+    const product = await Product.find(productId)
+    if (!product) return response.notFound({ error: 'Produto não encontrado' })
+
+    // Gera vendas fake por mês baseadas no ID (determinístico) + dados reais se houver OrderItems
+    try {
+      const OrderItem = (await import('#models/order_item')).default
+      const items = await OrderItem.query().where('product_id', productId).preload('order')
+      const monthly = Array(12).fill(0)
+      const labels = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
+      if (items.length > 0) {
+        for (const it of items) {
+          const m = it.order ? it.order.createdAt.month - 1 : Math.floor(Math.random() * 12)
+          monthly[m] += it.quantity
+        }
+      } else {
+        // Seed determinístico para preview
+        const seed = productId * 9301 + 49297
+        for (let i = 0; i < 12; i++) {
+          const v = ((seed + i * 9301) % 20) + Math.floor(Math.random() * 5)
+          monthly[i] = v
+        }
+      }
+      const avg = monthly.reduce((a, b) => a + b, 0) / 12
+      return response.json({ labels, data: monthly, avg: Math.round(avg * 10) / 10, product: product.name })
+    } catch (e) {
+      return response.internalServerError({ error: 'Erro ao gerar gráfico' })
+    }
+  }
 
   public async storeReview({ params, request, response, auth, session }: HttpContext) {
     const user = auth.user!

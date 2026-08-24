@@ -2,7 +2,9 @@ const savedTheme = localStorage.getItem("theme") || "dark";
 document.documentElement.setAttribute("data-theme", savedTheme);
 
 document.addEventListener("DOMContentLoaded", () => {
-    const buttons = document.querySelectorAll('.theme-toggle, .theme-toggle-mobile, .theme-toggle-list');
+    const buttons = document.querySelectorAll('.theme-toggle, .theme-toggle-header, .theme-toggle-mobile, .theme-toggle-list');
+    const userToggle = document.getElementById('user-dropdown-toggle');
+    const userMenu = document.querySelector('.user-menu-container');
     
     const logoImg = document.getElementById("logo-image");
     const logoSVG = document.getElementById("svg-logo");
@@ -30,4 +32,17 @@ document.addEventListener("DOMContentLoaded", () => {
             updateImages(next);
         });
     });
+
+    // Fecha menu do usuário ao clicar fora
+    if (userToggle && userMenu) {
+        document.addEventListener('click', (e) => {
+            if (!userMenu.contains(e.target)) {
+                userToggle.checked = false;
+            }
+        });
+        // Esc fecha
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') userToggle.checked = false;
+        });
+    }
 });

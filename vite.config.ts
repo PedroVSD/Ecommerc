@@ -13,6 +13,13 @@ export default defineConfig({
                   , 'resources/css/perfil.css'
                   , 'resources/css/list.css'
                   , 'resources/css/main.css'
+                  , 'resources/css/admin.css'
+                  , 'resources/css/home.css'
+                  , 'resources/css/preview.css'
+                  , 'resources/js/carrinho.js'
+                  , 'resources/js/busca.js'
+                  , 'resources/js/tema.js'
+                  , 'resources/js/wishlist.js'
                   ],
 
       /**

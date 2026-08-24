@@ -1,114 +1,139 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🎮Criar Conta - Vai jogando</title>
-
-  <link rel="preconnect" href="https://fonts.bunny.net">
-  <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700,700i" rel="stylesheet" />
-
+  <title>Criar conta — Ainda Games</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Sans:wght@600;700&display=swap" rel="stylesheet">
   @vite(['resources/css/app.css', 'resources/js/tema.js'])
-
+  <style>
+    .auth-page { min-height: 100vh; display: grid; grid-template-columns: 1.05fr 0.95fr; background: var(--bg-primary); }
+    .auth-promo { background: linear-gradient(135deg, #0C0A09 0%, #1C1917 50%, #7C3AED 100%); color: white; display: flex; flex-direction: column; justify-content: center; padding: 48px; position: relative; overflow: hidden; }
+    .auth-promo::before { content: ""; position: absolute; inset: 0; background: radial-gradient(600px circle at 20% 20%, rgba(254,243,199,0.15), transparent 60%); }
+    .auth-promo h1 { font-family: var(--font-display); font-size: 2.3rem; line-height: 1.15; font-weight: 800; position: relative; }
+    .auth-promo h1 u { text-decoration: none; background: linear-gradient(90deg,#F59E0B,#EC4899); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .auth-card { display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--bg-primary); }
+    .auth-form { width: 100%; max-width: 440px; background: var(--bg-secondary); border: 1px solid var(--border-primary); border-radius: 16px; padding: 24px; box-shadow: var(--shadow-md); }
+    .auth-theme-wrap .theme-toggle-header { display: flex !important; }
+    @media (max-width: 900px) { .auth-page { grid-template-columns: 1fr; } .auth-promo { display: none; } }
+  </style>
 </head>
-
 <body>
+  <div style="position:fixed; top:16px; left:16px; z-index:20; display:flex; gap:10px;">
+    <a href="{{ route('home') }}" style="width:42px; height:42px; border-radius:50%; background:var(--bg-secondary); border:1px solid var(--border-primary); color:var(--text-primary); display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:var(--shadow-sm);" title="Home"><i class="fa-solid fa-house"></i></a>
+    <button id="auth-theme-toggle2" aria-label="Tema" style="width:42px; height:42px; border-radius:50%; background:var(--bg-secondary); border:1px solid var(--border-primary); color:var(--text-secondary); display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:var(--shadow-sm);">
+      <span class="auth-sun2"><i class="fa-solid fa-sun"></i></span>
+      <span class="auth-moon2" style="display:none;"><i class="fa-solid fa-moon"></i></span>
+    </button>
+  </div>
+  <script>
+    (function(){
+      const btn=document.getElementById('auth-theme-toggle2');
+      const sun=btn?.querySelector('.auth-sun2'), moon=btn?.querySelector('.auth-moon2');
+      function upd(t){ if(sun) sun.style.display=t==='light'?'block':'none'; if(moon) moon.style.display=t==='dark'?'block':'none'; }
+      upd(localStorage.getItem('theme')||'dark');
+      btn?.addEventListener('click', ()=>{
+        const cur=document.documentElement.getAttribute('data-theme');
+        const nxt=cur==='dark'?'light':'dark';
+        localStorage.setItem('theme',nxt); document.documentElement.setAttribute('data-theme',nxt); upd(nxt);
+        const logo=document.getElementById('logo-image'); if(logo) logo.src=nxt==='light'?'/images/Logolight.svg':'/images/Logo.svg';
+      });
+    })();
+  </script>
+  <main class="auth-page">
+    <section class="auth-promo">
+      <div style="position: relative;">
+        <h1>Vem aproveitar<br>os melhores preços.<br><u>Vai jogando.</u></h1>
+        <p style="color:rgba(255,255,255,0.85); margin-top:10px;">Crie sua conta em segundos. Mesmos dados de antes.</p>
+        <ul style="margin-top:16px; color:rgba(255,255,255,0.9); font-size:0.9rem; line-height:1.6; padding-left:18px;">
+          <li>Wishlist e carrinho salvos</li>
+          <li>Histórico e cupons</li>
+          <li>Checkout seguro</li>
+        </ul>
+      </div>
+    </section>
 
-  <main class="login-container">
-
-    <div class="login-box sigunp-layout">
-
-      <section class="promo-section">
-        @!component('components/btn-theme')
-        <h1 class="promo-title">
-          Vem aproveitar os melhores preços dos jogos.<br>Vai criando e <br><u>Vai jogando.</u>
-        </h1>
-      </section>
-
-      <section class="form-section singup-form">
-        <div class="signup-header">
-          <img src="/images/Logo.svg" alt="Logo da Ainda Games" class="signup-logo-icon" id="logo-image">
-          <span class="signup-brand-name">Ainda games</span>
-        </div>
+    <section class="auth-card">
+      <div class="auth-form">
+        <div style="display:flex; align-items:center; gap:10px; justify-content:center; margin-bottom:12px; font-weight:700;"><img src="/images/Logo.svg" alt="Logo" style="height:26px;" id="logo-image"><span>Ainda Games</span></div>
+        <h2 style="text-align:center; margin:0; font-size:1.25rem; font-weight:700;">Criar conta</h2>
+        <p style="text-align:center; color:var(--text-secondary); font-size:0.85rem; margin:4px 0 14px;">Leva 30 segundos • 18+ anos</p>
 
         <form action="{{ route('users.store') }}" method="POST">
-
           {{ csrfField() }}
 
-          <div class="form-group">
-            <div class="input-wrapper">
-              <span class="input-icon">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.206" />
-                </svg>
-              </span>
-              <input type="email" name="email" class="form-input" placeholder="Email">
+          @if(flashMessages.has('error'))
+            <div style="background: color-mix(in srgb, var(--accent-danger) 10%, transparent); border:1px solid var(--accent-danger); color:var(--accent-danger); padding:10px; border-radius:10px; margin-bottom:12px; font-size:0.9rem; text-align:center;">{{ flashMessages.get('error') }}</div>
+          @endif
+          @if(flashMessages.has('errors'))
+            <div style="background: color-mix(in srgb, var(--accent-danger) 10%, transparent); border:1px solid var(--accent-danger); color:var(--accent-danger); padding:10px; border-radius:10px; margin-bottom:12px; font-size:0.85rem;">
+              @each(key in Object.keys(flashMessages.get('errors')))
+                @each(msg in flashMessages.get('errors')[key])
+                  <div>• {{ msg }}</div>
+                @end
+              @end
             </div>
-          </div>
-          <div class="form-group">
-            <div class="input-wrapper">
-              <span class="input-icon">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-                </svg>
-              </span>
-              <input type="text" name="name" class="form-input" placeholder="Nome">
-            </div>
-          </div>
-          <div class="form-group">
-            <div class="input-wrapper">
-              <span class="input-icon">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
-                  </path>
-                </svg>
-              </span>
-              <input type="password" name="password" class="form-input" placeholder="Senha">
-            </div>
-          </div>
-          <div class="form-group">
-            <div class="input-wrapper">
-              <span class="input-icon">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
-                  </path>
-                </svg>
-              </span>
-              <input type="password" name="password_confirmation" class="form-input" placeholder="Confirmar senha">
-            </div>
-          </div>
-          <div class="form-group">
-            <div class="input-wrapper">
+          @endif
 
-            </div>
-          </div>
-          <div class="form-group">
+          <div class="form-group" style="margin-bottom:12px;">
+            <label class="form-label">Nome *</label>
             <div class="input-wrapper">
-              <span class="input-icon">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                </svg>
-              </span>
-              <input type="date" name="birth_date" class="form-input" placeholder="Data de Nascimento">
+              <span class="input-icon"><i class="fa-regular fa-user"></i></span>
+              <input type="text" name="name" class="form-input" placeholder="Seu nome" required value="{{ old('name') || '' }}">
+            </div>
+            @inputError('name')
+              <span style="color:var(--accent-danger); font-size:0.8rem; margin-top:4px; display:block;">{{ $messages.join(', ') }}</span>
+            @end
+          </div>
+
+          <div class="form-group" style="margin-bottom:12px;">
+            <label class="form-label">Email *</label>
+            <div class="input-wrapper">
+              <span class="input-icon"><i class="fa-regular fa-envelope"></i></span>
+              <input type="email" name="email" class="form-input" placeholder="seu@email.com" required value="{{ old('email') || '' }}">
+            </div>
+            @inputError('email')
+              <span style="color:var(--accent-danger); font-size:0.8rem; margin-top:4px; display:block;">{{ $messages.join(', ') }}</span>
+            @end
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group" style="margin-bottom:12px;">
+              <label class="form-label">Senha *</label>
+              <div class="input-wrapper">
+                <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+                <input type="password" name="password" class="form-input" placeholder="•••••" required>
+              </div>
+              @inputError('password')
+                <span style="color:var(--accent-danger); font-size:0.8rem; margin-top:4px; display:block;">{{ $messages.join(', ') }}</span>
+              @end
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+              <label class="form-label">Confirmar *</label>
+              <div class="input-wrapper">
+                <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+                <input type="password" name="password_confirmation" class="form-input" placeholder="•••••" required>
+              </div>
             </div>
           </div>
-          @inputError('password')
-            <span class="error-message error-message-create">{{ $messages.join(', ') }}</span>
-          @end
-          <button type="submit" class="btn-submit">
-            Vai criando
-          </button>
+
+          <div class="form-group" style="margin-bottom:14px;">
+            <label class="form-label">Data de nascimento * <span style="font-weight:400; color:var(--text-secondary);">(18+)</span></label>
+            <div class="input-wrapper">
+              <span class="input-icon"><i class="fa-regular fa-calendar"></i></span>
+              <input type="date" name="birth_date" class="form-input" required max="{{ new Date().toISOString().split('T')[0] }}">
+            </div>
+            @inputError('birth_date')
+              <span style="color:var(--accent-danger); font-size:0.8rem; margin-top:4px; display:block;">{{ $messages.join(', ') }}</span>
+            @end
+          </div>
+
+          <button type="submit" class="btn-submit" style="border-radius:999px; padding:12px; font-weight:700; width:100%;">Vai criando — entrar direto</button>
+          <p style="text-align:center; font-size:0.85rem; margin-top:10px; color:var(--text-secondary);">Já tem conta? <a href="{{ route('auth.showLogin') }}" style="color:var(--accent-primary); font-weight:600; text-decoration:none;">Entrar</a></p>
         </form>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
-
 </body>
-
 </html>

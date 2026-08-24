@@ -11,5 +11,10 @@ export const updateUserValidator = vine.compile(
       .nullable()
       .optional(),
     password: vine.string().minLength(3).maxLength(100).nullable().optional(),
+    current_password: vine.string().maxLength(100).nullable().optional(),
+    phone: vine.string().trim().maxLength(20).nullable().optional(),
+    address: vine.string().trim().maxLength(200).nullable().optional(),
+    city: vine.string().trim().maxLength(100).nullable().optional(),
+    bio: vine.string().trim().maxLength(500).nullable().optional(),
   })
 )

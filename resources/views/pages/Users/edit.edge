@@ -11,46 +11,104 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   
-  @vite(['resources/css/admin.css', 'resources/js/tema.js'])
+  @vite(['resources/css/admin.css', 'resources/css/preview.css', 'resources/js/tema.js'])
 </head>
 
 <body>
 
-  @!component('components/menu-trigger')
   @!component('components/mobile-menu')
-  @!component('components/btn-theme')
 
-  <main class="main-content">
-    <div class="form-container">
-      <header class="list-header">
-        <h1>Editar Usuário: {{ user.name }}</h1>
-        <p>Altere os detalhes do usuário abaixo.</p>
-      </header>
+  <main class="main-content" style="max-width: 880px; margin: 0 auto; padding: 24px;">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+      <a href="{{ route('home') }}" style="color:var(--text-secondary); text-decoration:none; font-size:0.9rem;"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
+      <span style="color:var(--border-primary);">/</span>
+      <span style="font-weight:600;">Editar perfil</span>
+    </div>
+
+    <div style="background:var(--bg-secondary); border:1px solid var(--border-primary); border-radius:var(--radius-lg); padding:24px; display:flex; gap:20px; align-items:center; margin-bottom:20px;">
+      <div style="position:relative;">
+        @if(user.avatar)
+          <img src="{{ asset('uploads/' + user.avatar) }}" style="width:80px; height:80px; border-radius:50%; object-fit:cover; border:3px solid var(--bg-primary); box-shadow:var(--shadow-sm);">
+        @else
+          <div style="width:80px; height:80px; border-radius:50%; background: linear-gradient(135deg, var(--accent-primary), #818CF8); color:white; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.8rem;">{{ user.name.charAt(0).toUpperCase() }}</div>
+        @endif
+        <span style="position:absolute; bottom:0; right:0; background:var(--accent-success); color:white; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.7rem; border:2px solid var(--bg-secondary);"><i class="fa-solid fa-check"></i></span>
+      </div>
+      <div style="flex:1;">
+        <h1 style="font-size:1.4rem; margin:0; font-weight:700;">{{ user.name }}</h1>
+        <p style="margin:4px 0 0; color:var(--text-secondary); font-size:0.9rem;">{{ user.email }} • {{ user.is_admin ? 'Administrador' : 'Membro desde ' + user.createdAt.toFormat('MM/yyyy') }}</p>
+        <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+          <span style="background:var(--bg-tertiary); border:1px solid var(--border-primary); padding:4px 10px; border-radius:999px; font-size:0.75rem; font-weight:600;"><i class="fa-solid fa-shield-halved"></i> {{ user.is_admin ? 'Admin' : 'Cliente' }}</span>
+          @if(user.city)
+            <span style="background:var(--bg-tertiary); padding:4px 10px; border-radius:999px; font-size:0.75rem;"><i class="fa-solid fa-location-dot"></i> {{ user.city }}</span>
+          @endif
+        </div>
+      </div>
+      <a href="{{ route('users.index') }}" class="btn btn-secondary" style="display:none;">Admin</a>
+    </div>
+
+    <div class="form-container" style="background:var(--bg-secondary); border:1px solid var(--border-primary); border-radius:var(--radius-lg); padding:24px;">
       
-      <form method="POST" action="{{ route('users.update', { id: user.id }) }}">
+      <form method="POST" action="{{ route('users.update', { id: user.id }) }}" enctype="multipart/form-data">
         {{ csrfField() }}
 
         <div class="form-grid">
           <div class="form-group span-2">
-            <label for="name">Nome do Usuário</label>
+            <label for="avatar">Avatar</label>
+            <input type="file" id="avatar" name="avatar" accept="image/*">
+            <small>JPG/PNG/WebP até 2MB</small>
+          </div>
+
+          <div class="form-group">
+            <label for="name">Nome *</label>
             <input type="text" id="name" name="name" value="{{ user.name }}" required>
           </div>
 
-          <div class="form-group span-2">
-            <label for="email">Email</label>
+          <div class="form-group">
+            <label for="email">Email *</label>
             <input type="email" id="email" name="email" value="{{ user.email }}" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Telefone</label>
+            <input type="text" id="phone" name="phone" value="{{ user.phone || '' }}" placeholder="(11) 99999-9999">
           </div>
           
           <div class="form-group">
             <label for="birth_date">Data de Nascimento</label>
             <input type="date" id="birth_date" name="birth_date" 
-                   value="{{ user.birth_date ? user.birth_date.toFormat('yyyy-MM-dd') : '' }}">
+                   value="{{ user.birthDate ? user.birthDate.toFormat('yyyy-MM-dd') : '' }}">
+          </div>
+
+          <div class="form-group">
+            <label for="city">Cidade</label>
+            <input type="text" id="city" name="city" value="{{ user.city || '' }}" placeholder="São Paulo">
+          </div>
+
+          <div class="form-group span-2">
+            <label for="address">Endereço</label>
+            <input type="text" id="address" name="address" value="{{ user.address || '' }}" placeholder="Rua, número, bairro">
+          </div>
+
+          <div class="form-group span-2">
+            <label for="bio">Bio</label>
+            <textarea id="bio" name="bio" rows="3" placeholder="Conte um pouco sobre você...">{{ user.bio || '' }}</textarea>
+            <small>{{ user.bio ? user.bio.length : 0 }}/500</small>
+          </div>
+
+          <div class="form-group span-2" style="border-top:1px solid var(--border-primary); padding-top:1rem; margin-top:1rem;">
+            <h3 style="font-size:1rem; margin-bottom:0.5rem;"><i class="fa-solid fa-key"></i> Alterar Senha</h3>
+            <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:0.5rem;">Deixe em branco para não alterar.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="current_password">Senha atual</label>
+            <input type="password" id="current_password" name="current_password" placeholder="Necessária para trocar">
           </div>
 
           <div class="form-group">
             <label for="password">Nova Senha</label>
-            <input type="password" id="password" name="password">
-            <small>Deixe em branco para não alterar.</small>
+            <input type="password" id="password" name="password" placeholder="Nova senha">
           </div>
         </div>
 
