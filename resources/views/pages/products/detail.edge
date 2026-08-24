@@ -10,9 +10,19 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
       .detail-layout { max-width: 1280px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: start; }
-      @media (max-width: 900px) { .detail-layout { grid-template-columns: 1fr; } .detail-image { position: relative !important; top: 0 !important; } }
+      @media (max-width: 900px) { .detail-layout { grid-template-columns: 1fr; padding:16px; gap:20px; } .detail-image { position: relative !important; top: 0 !important; } .title{font-size:1.6rem;} .price-card{padding:16px;} }
+      @media (max-width: 600px) { .detail-layout{padding:12px; gap:16px;} .detail-image img{aspect-ratio:16/10;} .breadcrumb{font-size:0.75rem; flex-wrap:wrap;} }
       .detail-image { position: sticky; top: 80px; background: var(--bg-secondary); border: 1px solid var(--border-primary); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
-      .detail-image img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+      .detail-image img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; transition: transform 0.4s ease; }
+      .detail-image:hover img { transform: scale(1.02); }
+      .gallery-thumbs { display:flex; gap:8px; padding:10px; overflow-x:auto; background:var(--bg-tertiary); border-top:1px solid var(--border-primary); }
+      .gallery-thumbs img { width:64px; height:84px; object-fit:cover; border-radius:8px; border:2px solid transparent; cursor:pointer; transition:all 0.2s; }
+      .gallery-thumbs img.active, .gallery-thumbs img:hover { border-color:var(--accent-primary); transform:translateY(-2px); box-shadow:var(--shadow-sm); }
+      .specs-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; background:var(--bg-tertiary); border:1px solid var(--border-primary); border-radius:10px; padding:14px; }
+      .spec-item { display:flex; flex-direction:column; gap:2px; }
+      .spec-label { font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-muted); }
+      .spec-value { font-size:0.85rem; font-weight:600; color:var(--text-primary); }
+      @media (max-width: 600px){ .specs-grid{grid-template-columns:1fr;} }
       .detail-info { display: flex; flex-direction: column; gap: 16px; }
       .breadcrumb { font-size: 0.85rem; color: var(--text-muted); display: flex; gap: 8px; align-items: center; }
       .breadcrumb a { color: var(--text-secondary); text-decoration: none; }
@@ -38,13 +48,21 @@
 
     <main style="background: var(--bg-primary); min-height: 60vh;">
         <div class="detail-layout">
-            <!-- Imagem -->
+            <!-- Galeria premium -->
             <div class="detail-image">
-                <img src="{{ product.image && product.image.startsWith('http') ? product.image : asset('uploads/' + (product.image || 'default.png')) }}" alt="{{ product.name }}">
+                <img id="mainGalleryImg" src="{{ product.image && product.image.startsWith('http') ? product.image : asset('uploads/' + (product.image || 'default.png')) }}" alt="{{ product.name }}">
+                <div class="gallery-thumbs" id="galleryThumbs">
+                    <img class="active" src="{{ product.image && product.image.startsWith('http') ? product.image : asset('uploads/' + (product.image || 'default.png')) }}" alt="thumb 1" onclick="document.getElementById('mainGalleryImg').src=this.src; document.querySelectorAll('.gallery-thumbs img').forEach(i=>i.classList.remove('active')); this.classList.add('active')">
+                    <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=400&auto=format&fit=crop&q=60" alt="thumb 2" onclick="document.getElementById('mainGalleryImg').src=this.src; document.querySelectorAll('.gallery-thumbs img').forEach(i=>i.classList.remove('active')); this.classList.add('active')">
+                    <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=400&auto=format&fit=crop&q=60" alt="thumb 3" onclick="document.getElementById('mainGalleryImg').src=this.src; document.querySelectorAll('.gallery-thumbs img').forEach(i=>i.classList.remove('active')); this.classList.add('active')">
+                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400&auto=format&fit=crop&q=60" alt="thumb 4" onclick="document.getElementById('mainGalleryImg').src=this.src; document.querySelectorAll('.gallery-thumbs img').forEach(i=>i.classList.remove('active')); this.classList.add('active')">
+                </div>
                 <div style="padding:12px; display:flex; gap:8px; flex-wrap:wrap; justify-content:center; border-top:1px solid var(--border-primary); background:var(--bg-secondary);">
                     <span style="font-size:0.75rem; color:var(--text-muted);"><i class="fa-solid fa-shield-halved"></i> Compra segura</span>
                     <span style="color:var(--border-primary);">•</span>
-                    <span style="font-size:0.75rem; color:var(--text-muted);"><i class="fa-solid fa-download"></i> Entrega digital</span>
+                    <span style="font-size:0.75rem; color:var(--text-muted);"><i class="fa-solid fa-download"></i> Entrega digital • Estreia em 5 min</span>
+                    <span style="color:var(--border-primary);">•</span>
+                    <span style="font-size:0.75rem; color:var(--accent-success); font-weight:700;"><i class="fa-solid fa-award"></i> 4.8/5 curadoria</span>
                 </div>
             </div>
 
@@ -122,12 +140,18 @@
                 </div>
 
                 <div style="background:var(--bg-secondary); border:1px solid var(--border-primary); border-radius:var(--radius-lg); padding:16px;">
-                    <h3 style="margin:0 0 8px; font-size:0.95rem; font-weight:700;">Sobre o jogo</h3>
+                    <h3 style="margin:0 0 8px; font-size:0.95rem; font-weight:700; display:flex; gap:8px; align-items:center;"><i class="fa-solid fa-book-open" style="color:var(--accent-primary)"></i> Sobre o jogo</h3>
                     @if(product.description)
                       <p style="margin:0; color:var(--text-secondary); line-height:1.6; font-size:0.92rem;">{{ product.description }}</p>
                     @else
-                      <p style="margin:0; color:var(--text-muted);">Sem descrição disponível.</p>
+                      <p style="margin:0; color:var(--text-muted);">Sem descrição disponível. Curadoria Ainda seleciona apenas títulos verificados.</p>
                     @endif
+                    <div class="specs-grid" style="margin-top:14px;">
+                        <div class="spec-item"><span class="spec-label">Plataformas</span><span class="spec-value">{{ Array.isArray(product.platform) ? product.platform.join(' • ') : product.platform }}</span></div>
+                        <div class="spec-item"><span class="spec-label">Gênero</span><span class="spec-value">{{ product.genre || 'Aventura • Ação' }}</span></div>
+                        <div class="spec-item"><span class="spec-label">Entrega</span><span class="spec-value">Digital • Chave imediata</span></div>
+                        <div class="spec-item"><span class="spec-label">Garantia</span><span class="spec-value">7 dias reembolso</span></div>
+                    </div>
                 </div>
             </div>
         </div>

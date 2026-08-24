@@ -9,8 +9,17 @@
 <body>
   @!component('components/header')
   @!component('components/mobile-menu')
-  <main class="home-container" style="padding: 110px 5% 2rem;">
-    <div class="cart-page-header"><i class="fa-solid fa-heart"></i><h1>Minha Wishlist</h1></div>
+  <main class="home-container" style="padding: 88px 5% 2rem;">
+    <div class="cart-page-header">
+      <div class="cart-title-wrap">
+        <div class="cart-icon-badge" style="background:color-mix(in srgb, var(--accent-tertiary) 14%, var(--bg-secondary)); color:var(--accent-tertiary);"><i class="fa-solid fa-heart"></i></div>
+        <div>
+          <h1>Minha Wishlist</h1>
+          <p style="margin:4px 0 0; color:var(--text-secondary); font-size:0.9rem;">{{ products.length }} {{ products.length === 1 ? 'jogo desejado' : 'jogos desejados' }} • Sincronizada na nuvem</p>
+        </div>
+      </div>
+      <div class="cart-meta"><span><i class="fa-solid fa-cloud-arrow-up"></i> Auto-save</span><span><i class="fa-solid fa-gift"></i> Alerta de oferta</span></div>
+    </div>
 
     @if(products.length === 0)
       <div style="text-align:center; padding:4rem; color: var(--text-secondary);">

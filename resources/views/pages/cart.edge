@@ -1,43 +1,90 @@
 <!DOCTYPE html>
 <html lang="pt-br" data-theme="dark">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Carrinho - Vai Jogando</title>
+    <title>Meu Carrinho — Ainda Games</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     @vite(['resources/js/tema.js', 'resources/css/admin.css', 'resources/css/home.css'])
 </head>
-
 <body>
-
     @!component('components/header')
     @!component('components/mobile-menu')
 
-    <main class="home-container" style="padding: 1rem 5%;">
+    <main class="home-container" style="padding: 0 5% 3rem;">
+        <!-- Stepper premium -->
+        <nav class="cart-stepper" aria-label="Progresso da compra">
+            <ol>
+                <li class="active"><span>1</span> Carrinho</li>
+                <li><span>2</span> Checkout</li>
+                <li><span>3</span> Sucesso</li>
+            </ol>
+            <div class="stepper-line"><div style="width: 33%"></div></div>
+        </nav>
 
         <div class="cart-page-header">
-            <i class="fa-solid fa-cart-shopping"></i>
-            <h1>Meu Carrinho</h1>
+            <div class="cart-title-wrap">
+                <div class="cart-icon-badge"><i class="fa-solid fa-cart-shopping"></i></div>
+                <div>
+                    <h1>Meu Carrinho</h1>
+                    <p style="margin:4px 0 0; color:var(--text-secondary); font-size:0.9rem;">
+                        @if(products.length > 0)
+                            {{ products.length }} {{ products.length === 1 ? 'jogo' : 'jogos' }} • Entrega digital imediata
+                        @else
+                            Sua curadoria vazia — vamos preencher?
+                        @endif
+                    </p>
+                </div>
+            </div>
+            @if(products.length > 0)
+                <div class="cart-meta">
+                    <span><i class="fa-solid fa-shield-halved"></i> Compra segura</span>
+                    <span><i class="fa-solid fa-bolt"></i> Entrega em 5 min</span>
+                </div>
+            @endif
         </div>
 
         @if(products.length === 0)
-        <div style="text-align: center; padding: 4rem; color: var(--text-secondary);">
-            <i class="fa-solid fa-bag-shopping" style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+        <section class="cart-empty-premium">
+            <div class="empty-art">
+                <div class="empty-circle">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </div>
+                <div class="empty-glow"></div>
+            </div>
             <h3>Seu carrinho está vazio</h3>
-            <p>Bora encher ele de jogos?</p>
-            <a href="{{ route('home') }}" class="btn btn-primary" style="margin-top: 1rem;">Ver Loja</a>
-        </div>
+            <p>Explore nossa curadoria editorial — ofertas, lançamentos e mais avaliados com até 30% OFF.</p>
+            <div class="empty-actions">
+                <a href="{{ route('home') }}" class="btn btn-primary"><i class="fa-solid fa-compass"></i> Explorar jogos</a>
+                <a href="{{ route('wishlist.index') }}" class="btn btn-secondary"><i class="fa-regular fa-heart"></i> Ver wishlist</a>
+            </div>
+            <div class="trust-row">
+                <span><i class="fa-solid fa-lock"></i> Stripe seguro</span>
+                <span><i class="fa-solid fa-rotate"></i> 7 dias reembolso</span>
+                <span><i class="fa-solid fa-headset"></i> Suporte 24h</span>
+            </div>
+        </section>
+
+        <section class="section-container" style="margin:2rem auto;">
+            <h4 style="font-size:0.9rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted); margin-bottom:12px;">Talvez você curta</h4>
+            <div class="products-grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:1rem; opacity:0.95;">
+                <!-- Fallback estático premium enquanto não há recomendação -->
+                <article class="card" style="min-width:auto;"><div class="card-image-wrapper" style="height:160px;"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&auto=format&fit=crop&q=60" alt="Teaser"><span class="discount-badge">-30%</span></div><div class="card-content"><h3 style="font-size:0.95rem; height:2.2rem;">Descubra ofertas</h3><p class="plataforma">Curadoria Still</p><div class="price-row"><span class="preco">R$ 99,90</span></div><div class="card-actions"><a href="{{ route('home') }}" class="comprar" style="flex:1;">Explorar</a></div></div></article>
+            </div>
+        </section>
         @else
 
         <div class="cart-layout">
-
-            <div class="table-wrapper" style="flex: 2;">
+            <div class="table-wrapper">
+                <div class="table-head-premium">
+                    <h3 style="margin:0; font-size:1rem; font-weight:700; display:flex; gap:8px; align-items:center;"><i class="fa-solid fa-layer-group" style="color:var(--accent-primary)"></i> Itens ({{ products.length }})</h3>
+                    <span style="font-size:0.85rem; color:var(--text-muted);">Edição e quantidade</span>
+                </div>
                 <table class="user-table">
                     <thead>
                         <tr>
                             <th>Produto</th>
-                            <th>Preço Unit.</th>
+                            <th>Preço</th>
                             <th>Qtd</th>
                             <th>Total</th>
                             <th></th>
@@ -50,44 +97,37 @@
                                 <div class="user-info">
                                     <img src="{{ item.image && item.image.startsWith('http') ? item.image : asset('uploads/' + (item.image || 'default.png')) }}"
                                         class="avatar-sm"
-                                        style="border-radius: 4px; aspect-ratio: 3/4; object-fit: cover;">
-                                    <div>
-                                        <strong>{{ item.name }}</strong><br>
-                                        <small style="color: var(--text-secondary)">{{ item.platform }}</small>
+                                        style="border-radius:10px; aspect-ratio:3/4; object-fit:cover; width:64px; height:84px; border:1px solid var(--border-primary); box-shadow:var(--shadow-sm);">
+                                    <div style="display:flex; flex-direction:column; gap:4px;">
+                                        <strong style="font-size:0.95rem; line-height:1.2;">{{ item.name }}</strong>
+                                        <span class="platform-badge pc-style" style="width:fit-content; font-size:0.65rem; padding:3px 8px;">{{ item.platform }}</span>
+                                        <small style="color:var(--accent-success); font-weight:600;"><i class="fa-solid fa-check"></i> Em estoque • Digital</small>
                                     </div>
                                 </div>
                             </td>
-                            <td>R$ {{ item.price.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) }}</td>
+                            <td style="white-space:nowrap;">R$ {{ item.price.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) }}<div style="font-size:0.75rem; color:var(--text-muted);">PIX -5%</div></td>
                             <td>
                                 <div class="quantity-controls">
-
                                     <form action="{{ route('cart.update', { id: item.id }) }}" method="POST" style="display:inline">
                                         {{ csrfField() }}
                                         <input type="hidden" name="action" value="dec">
-                                        <button type="submit" class="qty-btn" aria-label="Diminuir quantidade">
-                                            <i class="fa-solid fa-minus"></i>
-                                        </button>
+                                        <button type="submit" class="qty-btn" aria-label="Diminuir"><i class="fa-solid fa-minus"></i></button>
                                     </form>
-
                                     <span class="qty-value">{{ item.quantity }}</span>
-
                                     <form action="{{ route('cart.update', { id: item.id }) }}" method="POST" style="display:inline">
                                         {{ csrfField() }}
                                         <input type="hidden" name="action" value="inc">
-                                        <button type="submit" class="qty-btn" aria-label="Aumentar quantidade">
-                                            <i class="fa-solid fa-plus"></i>
-                                        </button>
+                                        <button type="submit" class="qty-btn" aria-label="Aumentar"><i class="fa-solid fa-plus"></i></button>
                                     </form>
-
                                 </div>
                             </td>
-                            <td style="color: var(--accent-success); font-weight: bold;">
+                            <td style="color: var(--accent-success); font-weight:800; white-space:nowrap;">
                                 R$ {{ item.total.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) }}
                             </td>
                             <td>
                                 <form action="{{ route('cart.remove', { id: item.id }) }}" method="POST" style="display:inline">
                                     {{ csrfField() }}
-                                    <button type="submit" class="btn-action btn-delete-sm" title="Remover">
+                                    <button type="submit" class="btn-action btn-delete-sm" title="Remover" style="width:36px;height:36px;border-radius:999px;border:1px solid var(--border-primary);background:var(--bg-primary);color:var(--text-secondary);">
                                         <i class="fa-solid fa-trash"></i>
                                     </button>
                                 </form>
@@ -96,60 +136,78 @@
                         @end
                     </tbody>
                 </table>
+                <div class="table-foot-premium">
+                    <span><i class="fa-solid fa-truck-fast"></i> Entrega digital • Chave na sua biblioteca em até 5 minutos</span>
+                    <a href="{{ route('home') }}" style="color:var(--accent-primary); font-weight:600; text-decoration:none;">← Continuar comprando</a>
+                </div>
             </div>
 
-            <div class="cart-summary">
-                <h3>Resumo do Pedido</h3>
+            <aside class="cart-summary">
+                <div class="summary-head">
+                    <h3>Resumo do Pedido</h3>
+                    <span class="summary-badge">{{ products.length }} {{ products.length === 1 ? 'item' : 'itens' }}</span>
+                </div>
                 <div class="summary-row">
                     <span>Subtotal</span>
                     <span>R$ {{ subtotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) }}</span>
                 </div>
                 @if(appliedCoupon)
-                  <div class="summary-row" style="color: var(--accent-success);">
-                    <span>Cupom {{ appliedCoupon.code }} ({{ appliedCoupon.discountType === 'percent' ? appliedCoupon.discountValue + '%' : 'R$ ' + appliedCoupon.discountValue }})</span>
+                  <div class="summary-row" style="color: var(--accent-success); background: color-mix(in srgb, var(--accent-success) 8%, transparent); padding:8px 10px; border-radius:8px; border:1px dashed color-mix(in srgb, var(--accent-success) 20%, transparent);">
+                    <span style="display:flex; gap:6px; align-items:center;"><i class="fa-solid fa-ticket"></i> {{ appliedCoupon.code }} ({{ appliedCoupon.discountType === 'percent' ? appliedCoupon.discountValue + '%' : 'R$ ' + appliedCoupon.discountValue }})</span>
                     <span>- R$ {{ discount.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) }}</span>
                   </div>
                 @endif
                 @if(!appliedCoupon)
-                  <form action="{{ route('coupon.apply') }}" method="POST" style="display:flex; gap:8px; margin: 1rem 0;">
+                  <form action="{{ route('coupon.apply') }}" method="POST" class="coupon-form">
                     {{ csrfField() }}
-                    <input type="text" name="code" placeholder="Cupom (ex: BEMVINDO10)" style="flex:1; padding:10px; border:1px solid var(--border-primary); border-radius:8px; background: var(--bg-primary); color: var(--text-primary);" />
-                    <button type="submit" class="btn btn-secondary" style="white-space:nowrap;">Aplicar</button>
+                    <div class="coupon-input-wrap">
+                        <i class="fa-solid fa-tag"></i>
+                        <input type="text" name="code" placeholder="Cupom — ex: BEMVINDO10" />
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Aplicar</button>
                   </form>
+                  <p style="font-size:0.75rem; color:var(--text-muted); margin:0;">Dica: <strong>BEMVINDO10</strong> para 10% OFF</p>
                 @else
                   <form action="{{ route('coupon.remove') }}" method="POST">
                     {{ csrfField() }}
-                    <button type="submit" class="btn btn-secondary" style="width:100%; font-size:0.9rem;">Remover cupom {{ appliedCoupon.code }}</button>
+                    <button type="submit" class="btn btn-ghost" style="width:100%;"><i class="fa-solid fa-xmark"></i> Remover {{ appliedCoupon.code }}</button>
                   </form>
                 @endif
-                <hr style="border-color: var(--border-primary); margin: 1rem 0;">
+                <hr style="border-color: var(--border-primary); margin: 0.5rem 0;">
                 <div class="summary-row total">
                     <span>Total</span>
-                    <span style="color: var(--accent-success);">R$ {{ total.toLocaleString('pt-BR', {
-                        minimumFractionDigits: 2 }) }}</span>
+                    <span style="color: var(--accent-success); font-size:1.35rem;">R$ {{ total.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) }}</span>
                 </div>
+                <div style="font-size:0.75rem; color:var(--text-muted); text-align:center;">ou 12x de R$ {{ (total/12).toLocaleString('pt-BR',{minimumFractionDigits:2}) }} sem juros</div>
 
                 <form action="{{ route('checkout.create') }}" method="POST">
                     {{ csrfField() }}
-
-                    <button type="submit" class="btn btn-primary"
-                        style="width: 100%; margin-top: 1.5rem; justify-content: center; padding: 12px; font-size: 1.1rem;">
-                        <i class="fa-solid fa-credit-card"></i> Finalizar Compra
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem; justify-content: center; padding: 14px; font-size: 1.05rem; box-shadow: var(--shadow-md);">
+                        <i class="fa-solid fa-lock"></i> Pagar com Stripe
                     </button>
                 </form>
-                <a href="{{ route('home') }}" class="btn btn-secondary"
-                    style="width: 100%; margin-top: 0.5rem; justify-content: center;">
-                    Continuar Comprando
+                <a href="{{ route('home') }}" class="btn btn-secondary" style="width: 100%; justify-content: center; background:transparent; border:1px solid var(--border-primary);">
+                    Continuar comprando
                 </a>
-            </div>
 
+                <div class="trust-grid">
+                    <span><i class="fa-solid fa-shield-halved"></i> Compra 100% segura</span>
+                    <span><i class="fa-solid fa-download"></i> Entrega digital</span>
+                    <span><i class="fa-solid fa-rotate"></i> 7 dias reembolso</span>
+                    <span><i class="fa-solid fa-headset"></i> Suporte humano</span>
+                </div>
+                <div class="pay-row">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-brands fa-cc-amex"></i>
+                    <i class="fa-brands fa-cc-paypal"></i>
+                    <i class="fa-solid fa-qrcode"></i> <small>Pix</small>
+                </div>
+            </aside>
         </div>
         @endif
-
     </main>
 
     @include('components/footer')
-
 </body>
-
 </html>

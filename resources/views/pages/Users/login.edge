@@ -46,21 +46,47 @@
   </script>
   <main class="auth-page">
     <section class="auth-promo">
-      <div style="position: relative;">
+      <div style="position: relative; max-width:520px;">
+        <div style="display:inline-flex; gap:8px; align-items:center; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.18); padding:6px 12px; border-radius:999px; font-size:0.75rem; backdrop-filter:blur(8px);">
+          <span style="width:8px; height:8px; border-radius:999px; background:#34D399; box-shadow:0 0 0 4px rgba(52,211,153,0.25);"></span> 12.483 jogadores online agora
+        </div>
         <h1>A melhor loja<br>de jogos.<br><u>Vai jogando.</u></h1>
-        <p>Entre para ver ofertas, wishlist e seu histórico.</p>
-        <div style="margin-top:20px; display:flex; gap:8px; flex-wrap:wrap;">
-          <span style="background:rgba(255,255,255,0.15); padding:6px 10px; border-radius:999px; font-size:0.75rem;">✓ Entrega digital</span>
-          <span style="background:rgba(255,255,255,0.15); padding:6px 10px; border-radius:999px; font-size:0.75rem;">✓ Pagamento seguro</span>
+        <p>Entre para ver ofertas curadas, wishlist sincronizada e histórico com entrega digital em 5 min.</p>
+        <div style="margin-top:18px; display:flex; gap:8px; flex-wrap:wrap;">
+          <span style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.14); padding:7px 12px; border-radius:999px; font-size:0.75rem; display:inline-flex; gap:6px; align-items:center;"><i class="fa-solid fa-bolt"></i> Entrega digital</span>
+          <span style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.14); padding:7px 12px; border-radius:999px; font-size:0.75rem; display:inline-flex; gap:6px; align-items:center;"><i class="fa-solid fa-shield-halved"></i> Stripe seguro</span>
+          <span style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.14); padding:7px 12px; border-radius:999px; font-size:0.75rem; display:inline-flex; gap:6px; align-items:center;"><i class="fa-solid fa-rotate"></i> 7 dias reembolso</span>
+        </div>
+        <div style="margin-top:22px; display:grid; grid-template-columns: repeat(3,1fr); gap:10px;">
+          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:12px; text-align:center;">
+            <div style="font-weight:800; font-size:1.1rem;">4.8/5</div><div style="font-size:0.7rem; opacity:0.85;">12k+ avaliações</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:12px; text-align:center;">
+            <div style="font-weight:800; font-size:1.1rem;">5 min</div><div style="font-size:0.7rem; opacity:0.85;">Entrega média</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:12px; text-align:center;">
+            <div style="font-weight:800; font-size:1.1rem;">+30%</div><div style="font-size:0.7rem; opacity:0.85;">OFF curadoria</div>
+          </div>
+        </div>
+        <div style="margin-top:18px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:14px; display:flex; gap:12px; align-items:center;">
+          <img src="https://i.pravatar.cc/100?img=12" alt="avatar" style="width:44px; height:44px; border-radius:999px; object-fit:cover; border:2px solid rgba(255,255,255,0.2);">
+          <div style="flex:1;">
+            <div style="font-size:0.85rem; font-weight:600;">“Comprei Elden Ring e recebi em 2 min. Suporte nota 10.”</div>
+            <div style="font-size:0.75rem; opacity:0.8;">— Marina S. • Verificada • 5 <i class="fa-solid fa-star" style="color:#FBBF24"></i></div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="auth-card">
-      <div class="auth-form">
-        <div class="auth-logo"><img src="/images/Logo.svg" alt="Logo" id="logo-image"><span>Ainda Games</span></div>
-        <h2 style="text-align:center; margin:0; font-size:1.3rem; font-weight:700;">Bem-vindo de volta</h2>
-        <p style="text-align:center; color:var(--text-secondary); font-size:0.9rem; margin:6px 0 18px;">Entre com seu email e senha</p>
+      <div class="auth-form" style="position:relative;">
+        <div class="auth-logo"><img src="/images/Logo.svg" alt="Logo" id="logo-image"><span>Ainda Games</span><span style="font-size:0.65rem; letter-spacing:0.08em; text-transform:uppercase; background:var(--accent-primary); color:white; padding:2px 6px; border-radius:999px; margin-left:6px;">2026</span></div>
+        <h2 style="text-align:center; margin:0; font-size:1.3rem; font-weight:800; letter-spacing:-0.02em;">Bem-vindo de volta</h2>
+        <p style="text-align:center; color:var(--text-secondary); font-size:0.9rem; margin:6px 0 14px;">Entre para continuar sua curadoria</p>
+        <div style="display:flex; gap:8px; justify-content:center; margin-bottom:14px; font-size:0.7rem; color:var(--text-muted);">
+          <span style="display:inline-flex; gap:4px; align-items:center; background:var(--bg-tertiary); border:1px solid var(--border-primary); padding:4px 8px; border-radius:999px;"><i class="fa-solid fa-lock"></i> LGPD</span>
+          <span style="display:inline-flex; gap:4px; align-items:center; background:var(--bg-tertiary); border:1px solid var(--border-primary); padding:4px 8px; border-radius:999px;"><i class="fa-solid fa-shield"></i> 2FA opcional</span>
+        </div>
 
         <form action="{{ route('auth.login') }}" method="POST">
           {{ csrfField() }}

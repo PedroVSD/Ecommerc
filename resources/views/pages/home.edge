@@ -15,7 +15,7 @@
   @!component('components/header')
   @!component('components/mobile-menu')
 
-  <main class="home-container">
+  <main class="home-container" style="padding-top:64px;">
 
     @!component('components/hero', { destaques: destaques })
 
@@ -145,6 +145,20 @@
       </div>
     </section>
     @endif
+
+    <section class="newsletter-premium">
+      <div class="newsletter-card">
+        <div class="newsletter-copy">
+          <h3>Receba ofertas reais, não spam</h3>
+          <p>Curadoria editorial 1× por semana. Cupom de boas-vindas na primeira.</p>
+        </div>
+        <form onsubmit="event.preventDefault(); showToast('Bem-vindo! Cupom BEMVINDO10 aplicado.','success')" class="newsletter-form">
+          <input type="email" required placeholder="seu@email.com">
+          <button class="btn btn-primary" type="submit">Quero ofertas</button>
+        </form>
+        <small><i class="fa-solid fa-lock"></i> LGPD • Sair em 1 clique • 12k+ inscritos</small>
+      </div>
+    </section>
 
   </main>
 

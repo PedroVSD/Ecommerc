@@ -1,3 +1,53 @@
-<footer>
-  <p>&copy; 2025 Vai Jogando. Todos os direitos reservados.</p>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex; align-items:center; gap:10px; font-weight:800; font-family:var(--font-display); font-size:1.1rem;">
+        <img src="/images/Logo.svg" alt="Ainda" style="height:28px; filter: brightness(1.1);"> Ainda Games
+      </div>
+      <p style="margin:10px 0 0; color:var(--text-secondary); font-size:0.9rem; line-height:1.6; max-width:36ch;">
+        Curadoria editorial de jogos premium. Entrega digital imediata, pagamento seguro Stripe e suporte humano.
+      </p>
+      <div class="footer-pay">
+        <span><i class="fa-brands fa-cc-visa"></i></span>
+        <span><i class="fa-brands fa-cc-mastercard"></i></span>
+        <span><i class="fa-brands fa-cc-amex"></i></span>
+        <span><i class="fa-brands fa-cc-paypal"></i></span>
+        <span class="pay-pix"><i class="fa-solid fa-qrcode"></i> Pix</span>
+      </div>
+    </div>
+
+    <nav class="footer-col">
+      <h4>Loja</h4>
+      <a href="{{ route('products.search.tela', {}, {qs:{sort:'latest'}}) }}">Novidades</a>
+      <a href="{{ route('products.search.tela', {}, {qs:{sort:'price_asc'}}) }}">Ofertas</a>
+      <a href="{{ route('products.genre',{name:'Action'}) }}">Ação</a>
+      <a href="{{ route('products.genre',{name:'RPG'}) }}">RPG</a>
+    </nav>
+
+    <nav class="footer-col">
+      <h4>Conta</h4>
+      <a href="{{ route('wishlist.index') }}">Wishlist</a>
+      <a href="{{ route('cart.index') }}">Carrinho</a>
+      <a href="{{ route('orders.history') }}">Meus pedidos</a>
+      <a href="{{ route('auth.showLogin') }}">Entrar</a>
+    </nav>
+
+    <div class="footer-col footer-news">
+      <h4>Newsletter curada</h4>
+      <p style="color:var(--text-secondary); font-size:0.85rem;">1 e-mail por semana com ofertas reais. Sem spam.</p>
+      <form onsubmit="event.preventDefault(); showToast('Inscrito! Verifique seu e-mail.','success')" style="display:flex; gap:8px; margin-top:10px;">
+        <input type="email" required placeholder="seu@email.com" style="flex:1; padding:10px 12px; border-radius:999px; border:1px solid var(--border-primary); background:var(--bg-primary); color:var(--text-primary);">
+        <button class="btn btn-primary" style="border-radius:999px; white-space:nowrap;">Assinar</button>
+      </form>
+      <div class="footer-trust">
+        <span><i class="fa-solid fa-lock"></i> LGPD</span>
+        <span><i class="fa-solid fa-shield-halved"></i> Stripe</span>
+        <span><i class="fa-solid fa-award"></i> 4.8/5</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Ainda Games — CNPJ 00.000.000/0001-00 • Feito com curadoria editorial em São Paulo • <a href="#">Termos</a> • <a href="#">Privacidade</a> • <a href="#">Suporte</a></p>
+  </div>
 </footer>
