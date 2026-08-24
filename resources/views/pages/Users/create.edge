@@ -58,7 +58,7 @@
       <div class="auth-form">
         <div style="display:flex; align-items:center; gap:10px; justify-content:center; margin-bottom:12px; font-weight:700;"><img src="/images/Logo.svg" alt="Logo" style="height:26px;" id="logo-image"><span>Ainda Games</span></div>
         <h2 style="text-align:center; margin:0; font-size:1.25rem; font-weight:700;">Criar conta</h2>
-        <p style="text-align:center; color:var(--text-secondary); font-size:0.85rem; margin:4px 0 14px;">Leva 30 segundos • 18+ anos</p>
+        <p style="text-align:center; color:var(--text-secondary); font-size:0.85rem; margin:4px 0 14px;">Leva 30 segundos</p>
 
         <form action="{{ route('users.store') }}" method="POST">
           {{ csrfField() }}
@@ -119,10 +119,10 @@
           </div>
 
           <div class="form-group" style="margin-bottom:14px;">
-            <label class="form-label">Data de nascimento * <span style="font-weight:400; color:var(--text-secondary);">(18+)</span></label>
+            <label class="form-label">Data de nascimento *</label>
             <div class="input-wrapper">
               <span class="input-icon"><i class="fa-regular fa-calendar"></i></span>
-              <input type="date" name="birth_date" class="form-input" required max="{{ new Date().toISOString().split('T')[0] }}">
+              <input type="date" name="birth_date" class="form-input" required max="{{ new Date().toISOString().split('T')[0] }}" value="{{ old('birth_date') || '' }}">
             </div>
             @inputError('birth_date')
               <span style="color:var(--accent-danger); font-size:0.8rem; margin-top:4px; display:block;">{{ $messages.join(', ') }}</span>

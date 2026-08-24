@@ -16,38 +16,16 @@ export default class UsersController {
   async store({ request, response, session, auth }: HttpContext) {
     const payload = await request.validateUsing(createUserValidator)
 
-    let user: User | null = null
-    try {
-      user = await User.create({
-        name: payload.name,
-        email: payload.email,
-        password: payload.password,
-        birthDate: DateTime.fromJSDate(payload.birth_date),
-      })
-    } catch (error) {
-      console.log('[UsersController.store] User.create error', error)
-      session.flash('error', 'Erro ao criar conta. Verifique os dados.')
-      return response.redirect().back()
-    }
+    const user = await User.create({
+      name: payload.name,
+      email: payload.email,
+      password: payload.password,
+      birthDate: DateTime.fromJSDate(payload.birth_date),
+    })
 
-    // Tenta login automático (não falha o cadastro se falhar)
-    try {
-      console.log('[UsersController.store] Tentando auto-login para', user!.email, 'id', user!.id)
-      await auth.use('web').login(user!)
-      console.log('[UsersController.store] Auto-login OK, isAuthenticated', auth.isAuthenticated, 'user', auth.user?.email)
-      session.flash('success', `Bem-vindo, ${user!.name}! Conta criada com sucesso.`)
-    } catch (loginError) {
-      console.log('[UsersController.store] Auto-login failed', loginError)
-      session.flash('success', 'Conta criada! Faça login para continuar.')
-      return response.redirect().toRoute('auth.showLogin')
-    }
+    EmailService.sendWelcomeEmail({ name: user.name, email: user.email }).catch(() => {})
 
-    // Email assíncrono (não bloqueia)
-    EmailService.sendWelcomeEmail({ name: user!.name, email: user!.email }).catch((e) =>
-      console.warn('[UsersController] Email falhou', e)
-    )
-
-    console.log('[UsersController.store] Redirecionando para home, session', session)
+    await auth.use('web').login(user)
     return response.redirect().toRoute('home')
   }
 

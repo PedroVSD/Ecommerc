@@ -86,7 +86,7 @@ router.group(() => {
  }).prefix('/admin').use([middleware.auth(), middleware.admin()]) 
 // ^^^ AQUI A MÁGICA: Verifica Login E Verifica se é Admin
 
-//Rota do carrinho + cupom
+//Rota do carrinho + cupom - permite visitante (sessão) e logado (DB) - silent auth checa sem bloquear
 router.group(() => {
   router.get('/', [CartController, 'index']).as('cart.index')     // Ver o carrinho
   router.post('/add', [CartController, 'add']).as('cart.add')     // Adicionar item
@@ -94,7 +94,7 @@ router.group(() => {
   router.post('/update/:id', [CartController, 'updateQuantity']).as('cart.update')
   router.post('/cupom/aplicar', [CouponsController, 'apply']).as('coupon.apply')
   router.post('/cupom/remover', [CouponsController, 'remove']).as('coupon.remove')
-}).prefix('/carrinho').use(middleware.auth())
+}).prefix('/carrinho').use(middleware.silent())
 
 // Wishlist - check é público (retorna false se não logado) para não deslogar ao verificar
 router.get('/wishlist/check/:id', [WishlistsController, 'check']).as('wishlist.check')
