@@ -1,24 +1,26 @@
 // app/Controllers/Http/ProductsController.ts
 import type { HttpContext } from '@adonisjs/core/http'
 import Product from '#models/product'
-import { productValidator } from '#validators/product_validator'
-import app from '@adonisjs/core/services/app' 
+import { productValidator, reviewValidator } from '#validators/product_validator'
+import app from '@adonisjs/core/services/app'
 import { cuid } from '@adonisjs/core/helpers'
 import env from '#start/env'
 import Review from '#models/review'
+import fs from 'node:fs/promises'
+import path from 'node:path'
 
 export default class ProductsController {
 
   /*O list se refere ao show, mas quando tento acessar a rota /list, o servidor reclama que não tem o método show, sendo que o método é index.
   Quando muda para o show, funciona, mas quando salvo o produto fala que não tem o index. */
   async index({ view, request }: HttpContext) {
-    const page = request.input('page', 1)
-    
+    let page = Number(request.input('page', 1))
+    if (!Number.isFinite(page) || page < 1) page = 1
+    if (page > 1000) page = 1000
+
     const limit = 20
 
-    const products = await Product.query()
-      .orderBy('id', 'desc')
-      .paginate(page, limit)
+    const products = await Product.query().orderBy('id', 'desc').paginate(page, limit)
 
     return view.render('pages/products/list', { products })
   }
@@ -28,35 +30,50 @@ export default class ProductsController {
   }
 
   async store({ request, response, session }: HttpContext) {
-
     const payload = await request.validateUsing(productValidator)
     const imageFile = request.file('image', {
       size: '2mb',
-      extnames: ['jpg', 'png', 'jpeg', 'webp']
+      extnames: ['jpg', 'png', 'jpeg', 'webp'],
     })
 
-    const apiImageUrl = request.input('api_image_url')
+    let apiImageUrl: string | null = request.input('api_image_url')
+    if (apiImageUrl) {
+      try {
+        const url = new URL(apiImageUrl)
+        if (!['http:', 'https:'].includes(url.protocol)) apiImageUrl = null
+      } catch {
+        apiImageUrl = null
+      }
+    }
 
-    let finalImage = null
+    let finalImage: string | null = null
 
     if (imageFile) {
       if (!imageFile.isValid) {
-        session.flash('error', 'Imagem inválida ou muito grande (Max 2MB)')
+        session.flash('error', imageFile.errors[0]?.message || 'Imagem inválida ou muito grande (Max 2MB)')
         return response.redirect().back()
       }
-      const imageName = `${cuid()}.${imageFile.extname}`
+      const ext = (imageFile.extname || '').toLowerCase()
+      if (!ext || !['jpg', 'png', 'jpeg', 'webp'].includes(ext)) {
+        session.flash('error', 'Extensão de imagem não permitida.')
+        return response.redirect().back()
+      }
+      const imageName = `${cuid()}.${ext}`
       await imageFile.move(app.makePath('public/uploads'), {
-        name: imageName
+        name: imageName,
       })
       finalImage = imageName
-    
     } else if (apiImageUrl) {
       finalImage = apiImageUrl
     }
 
     await Product.create({
-      ...payload,
-      image: finalImage
+      name: payload.name,
+      price: payload.price,
+      platform: payload.platform,
+      description: payload.description ?? null,
+      genre: payload.genre ?? null,
+      image: finalImage,
     })
 
     session.flash('success', 'Produto criado com sucesso!')
@@ -75,27 +92,58 @@ export default class ProductsController {
 
     const imageFile = request.file('image', {
       size: '2mb',
-      extnames: ['jpg', 'png', 'jpeg', 'webp']
+      extnames: ['jpg', 'png', 'jpeg', 'webp'],
     })
-    
-    const apiImageUrl = request.input('api_image_url')
+
+    let apiImageUrl: string | null = request.input('api_image_url')
+    if (apiImageUrl) {
+      try {
+        const url = new URL(apiImageUrl)
+        if (!['http:', 'https:'].includes(url.protocol)) apiImageUrl = null
+      } catch {
+        apiImageUrl = null
+      }
+    }
+
+    const oldImage = product.image
 
     if (imageFile) {
       if (!imageFile.isValid) {
-        session.flash('error', 'Imagem inválida')
+        session.flash('error', imageFile.errors[0]?.message || 'Imagem inválida')
         return response.redirect().back()
       }
-      const imageName = `${cuid()}.${imageFile.extname}`
+      const ext = (imageFile.extname || '').toLowerCase()
+      if (!ext || !['jpg', 'png', 'jpeg', 'webp'].includes(ext)) {
+        session.flash('error', 'Extensão de imagem não permitida.')
+        return response.redirect().back()
+      }
+      const imageName = `${cuid()}.${ext}`
       await imageFile.move(app.makePath('public/uploads'), {
-        name: imageName
+        name: imageName,
       })
       product.image = imageName
-    
+      // Remove imagem local antiga
+      if (oldImage && !oldImage.startsWith('http')) {
+        try {
+          await fs.unlink(path.join(app.makePath('public/uploads'), oldImage))
+        } catch {}
+      }
     } else if (apiImageUrl) {
       product.image = apiImageUrl
+      if (oldImage && !oldImage.startsWith('http')) {
+        try {
+          await fs.unlink(path.join(app.makePath('public/uploads'), oldImage))
+        } catch {}
+      }
     }
 
-    product.merge(payload)
+    product.merge({
+      name: payload.name,
+      price: payload.price,
+      platform: payload.platform,
+      description: payload.description ?? null,
+      genre: payload.genre ?? null,
+    })
     await product.save()
 
     session.flash('success', 'Produto atualizado com sucesso!')
@@ -104,7 +152,13 @@ export default class ProductsController {
 
   async destroy({ params, response }: HttpContext) {
     const product = await Product.findOrFail(params.id)
+    const oldImage = product.image
     await product.delete()
+    if (oldImage && !oldImage.startsWith('http')) {
+      try {
+        await fs.unlink(path.join(app.makePath('public/uploads'), oldImage))
+      } catch {}
+    }
     return response.redirect().toRoute('products.index')
   }
   async show({ params, view }: HttpContext){
@@ -130,14 +184,29 @@ public async detail({ params, view, auth }: HttpContext) {
 
 
   public async searchGame({ request, response }: HttpContext) {
-    const name = request.input('name')
+    const name = String(request.input('name') || '').trim()
     const apiKey = env.get('RAWG_API_KEY')
 
-    if (!name) return response.badRequest({ error: 'Nome é obrigatório' })
+    if (!apiKey) {
+      return response.internalServerError({ error: 'RAWG_API_KEY não configurada' })
+    }
+    if (!name || name.length < 2 || name.length > 100) {
+      return response.badRequest({ error: 'Nome é obrigatório (2-100 caracteres)' })
+    }
 
     try {
-      const apiResponse = await fetch(`https://api.rawg.io/api/games?key=${apiKey}&search=${name}&page_size=1`)
-      const data = await apiResponse.json()
+      const controller = new AbortController()
+      const timeout = setTimeout(() => controller.abort(), 5000)
+      const apiResponse = await fetch(
+        `https://api.rawg.io/api/games?key=${apiKey}&search=${encodeURIComponent(name)}&page_size=1`,
+        { signal: controller.signal }
+      )
+      clearTimeout(timeout)
+
+      if (!apiResponse.ok) {
+        return response.internalServerError({ error: 'Erro ao consultar RAWG' })
+      }
+      const data: any = await apiResponse.json()
 
       if (!data.results || data.results.length === 0) {
         return response.notFound({ error: 'Jogo não encontrado' })
@@ -146,33 +215,40 @@ public async detail({ params, view, auth }: HttpContext) {
       const game = data.results[0]
 
       return response.json({
-        name: game.name,
-        image: game.background_image,
-        description: `Lançado em: ${game.released}. Avaliação: ${game.rating}/5. Gêneros: ${game.genres.map((g: any) => g.name).join(', ')}.`,
-        platforms: game.platforms.map((p: any) => p.platform.name)
+        name: String(game.name || '').slice(0, 150),
+        image: game.background_image || null,
+        description: `Lançado em: ${game.released || 'N/A'}. Avaliação: ${game.rating ?? 'N/A'}/5. Gêneros: ${Array.isArray(game.genres) ? game.genres.map((g: any) => g.name).join(', ') : 'N/A'}.`,
+        platforms: Array.isArray(game.platforms) ? game.platforms.map((p: any) => p.platform.name) : [],
       })
-
-    } catch (error) {
+    } catch (error: any) {
+      if (error.name === 'AbortError') {
+        return response.internalServerError({ error: 'Timeout ao conectar com RAWG' })
+      }
       return response.internalServerError({ error: 'Erro ao conectar com RAWG' })
     }
   }
 
   async search({ request, response, view }: HttpContext) {
-    const term = request.input('q')
-    const genre = request.input('genre')
-    const page = request.input('page', 1)
+    const rawTerm = String(request.input('q') || '').trim().slice(0, 100)
+    const rawGenre = String(request.input('genre') || '').trim().slice(0, 50)
+    let page = Number(request.input('page', 1))
+    if (!Number.isFinite(page) || page < 1) page = 1
+    if (page > 1000) page = 1000
     const limit = 20
 
+    const term = rawTerm || null
+    const genre = rawGenre || null
+
     if (!term && !genre) {
-      return response.redirect().toRoute('home') 
+      return response.redirect().toRoute('home')
     }
 
     const query = Product.query().orderBy('id', 'desc')
 
     if (term) {
+      const escaped = term.replace(/[%_\\]/g, '\\$&')
       query.where((q) => {
-        q.where('name', 'LIKE', `%${term}%`)
-         .orWhere('description', 'LIKE', `%${term}%`)
+        q.whereLike('name', `%${escaped}%`).orWhereLike('description', `%${escaped}%`)
       })
     }
 
@@ -186,60 +262,81 @@ public async detail({ params, view, auth }: HttpContext) {
   }
 
   async liveSearch({ request, response }: HttpContext) {
-    const term = request.input('q')
+    const term = String(request.input('q') || '').trim().slice(0, 100)
 
-    if (!term) {
+    if (!term || term.length < 2) {
       return response.json([])
     }
 
-    const products = await Product.query()
-      .where('name', 'LIKE', `%${term}%`)
-      .limit(5)
+    const escaped = term.replace(/[%_\\]/g, '\\$&')
+    const products = await Product.query().whereLike('name', `%${escaped}%`).limit(5)
 
     return response.json(products)
   }
 
   public async filterByGenre({ params, view }: HttpContext) {
-    const genreName = params.name
+    const raw = String(params.name || '').trim().slice(0, 50)
+    if (!raw) {
+      return view.render('pages/products/genre', { products: [], genre: '' })
+    }
+    const genreName = raw
 
     const products = await Product.query()
       .whereRaw('LOWER(genre) = ?', [genreName.toLowerCase()])
       .orderBy('name', 'asc')
 
     if (products.length === 0) {
+      const escaped = genreName.replace(/[%_\\]/g, '\\$&')
       const fallback = await Product.query()
-        .whereLike('genre', `%${genreName}%`)
-        .orWhere('description', 'LIKE', `%${genreName}%`)
+        .whereLike('genre', `%${escaped}%`)
+        .orWhereLike('description', `%${escaped}%`)
         .orderBy('name', 'asc')
 
       return view.render('pages/products/genre', {
         products: fallback,
-        genre: genreName
+        genre: genreName,
       })
     }
 
     return view.render('pages/products/genre', {
       products,
-      genre: genreName
+      genre: genreName,
     })
   }
 
 
-public async storeReview({ params, request, response, auth, session }: HttpContext) {
+  public async storeReview({ params, request, response, auth, session }: HttpContext) {
     const user = auth.user!
-    const productId = params.id
-    const data = request.only(['rating', 'comment'])
-
-    if (!data.rating) {
-      session.flash('error', 'Por favor, escolha uma nota de 1 a 5.')
+    const productId = Number(params.id)
+    if (!Number.isFinite(productId)) {
+      session.flash('error', 'Produto inválido.')
       return response.redirect().back()
     }
 
+    const product = await Product.find(productId)
+    if (!product) {
+      session.flash('error', 'Produto não encontrado.')
+      return response.redirect().back()
+    }
+
+    const payload = await request.validateUsing(reviewValidator)
+
+    // Anti-spam: verifica se já avaliou (permite apenas 1 por produto, ou limite de tempo)
+    const existing = await Review.query()
+      .where('user_id', user.id)
+      .where('product_id', productId)
+      .first()
+    if (existing) {
+      session.flash('error', 'Você já avaliou este produto.')
+      return response.redirect().back()
+    }
+
+    // Limite simples: max 5 reviews por usuário por hora poderia ser contado, aqui só bloqueia duplicata
     await Review.create({
       userId: user.id,
-      productId: Number(productId),
-      rating: Number(data.rating),
-      comment: data.comment,
+      productId,
+      rating: payload.rating,
+      comment: payload.comment ?? null,
     })
 
     session.flash('success', 'Obrigado pela sua avaliação!')

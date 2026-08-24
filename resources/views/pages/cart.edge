@@ -61,17 +61,23 @@
                             <td>
                                 <div class="quantity-controls">
 
-                                    <a href="{{ route('cart.update', { id: item.id, action: 'dec' }) }}"
-                                        class="qty-btn">
-                                        <i class="fa-solid fa-minus"></i>
-                                    </a>
+                                    <form action="{{ route('cart.update', { id: item.id }) }}" method="POST" style="display:inline">
+                                        {{ csrfField() }}
+                                        <input type="hidden" name="action" value="dec">
+                                        <button type="submit" class="qty-btn" aria-label="Diminuir quantidade">
+                                            <i class="fa-solid fa-minus"></i>
+                                        </button>
+                                    </form>
 
                                     <span class="qty-value">{{ item.quantity }}</span>
 
-                                    <a href="{{ route('cart.update', { id: item.id, action: 'inc' }) }}"
-                                        class="qty-btn">
-                                        <i class="fa-solid fa-plus"></i>
-                                    </a>
+                                    <form action="{{ route('cart.update', { id: item.id }) }}" method="POST" style="display:inline">
+                                        {{ csrfField() }}
+                                        <input type="hidden" name="action" value="inc">
+                                        <button type="submit" class="qty-btn" aria-label="Aumentar quantidade">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                    </form>
 
                                 </div>
                             </td>
@@ -79,10 +85,12 @@
                                 R$ {{ item.total.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) }}
                             </td>
                             <td>
-                                <a href="{{ route('cart.remove', { id: item.id }) }}" class="btn-action btn-delete-sm"
-                                    title="Remover">
-                                    <i class="fa-solid fa-trash"></i>
-                                </a>
+                                <form action="{{ route('cart.remove', { id: item.id }) }}" method="POST" style="display:inline">
+                                    {{ csrfField() }}
+                                    <button type="submit" class="btn-action btn-delete-sm" title="Remover">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </form>
                             </td>
                         </tr>
                         @end

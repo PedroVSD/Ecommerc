@@ -4,13 +4,18 @@ import Order from '#models/order'
 import OrderItem from '#models/order_item'
 import env from '#start/env'
 import Stripe from 'stripe'
+import db from '@adonisjs/lucid/services/db'
 
 export default class CheckoutController {
-  
-  // Inicializa o Stripe
-  private stripe = new Stripe(env.get('STRIPE_SECRET_KEY')!, {
-    apiVersion: '2023-10-16',
-  })
+  private getStripe() {
+    const key = env.get('STRIPE_SECRET_KEY')
+    if (!key) {
+      throw new Error('STRIPE_SECRET_KEY não configurada no .env')
+    }
+    return new Stripe(key, {
+      apiVersion: '2025-03-31.basil' as any,
+    })
+  }
 
   /**Redireciona para o Stripe)*/
   async createSession({ auth, response, session }: HttpContext) {
@@ -33,68 +38,107 @@ export default class CheckoutController {
           currency: 'brl',
           product_data: {
             name: item.product.name,
-            // Imagens precisam ser URLs públicas (na internet). 
-            // Localhost não aparece no Stripe, mas não quebra o fluxo.
-            // images: [`http://seusite.com/uploads/${item.product.image}`], 
           },
           // Stripe usa centavos (R$ 10,00 vira 1000)
-          unit_amount: Math.round(item.product.price * 100), 
+          unit_amount: Math.round(item.product.price * 100),
         },
         quantity: item.quantity,
       }
     })
 
-    const sessionStripe = await this.stripe.checkout.sessions.create({
+    const stripe = this.getStripe()
+    const appUrl = env.get('APP_URL') || `http://${env.get('HOST')}:${env.get('PORT')}`
+
+    const sessionStripe = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
       line_items: lineItems,
       mode: 'payment',
-      // URLs de retorno (Sucesso ou Cancelamento)
-      // Ajuste o localhost:3333 se sua porta for diferente
-      success_url: `http://localhost:3333/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `http://localhost:3333/carrinho`,
+      success_url: `${appUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${appUrl}/carrinho`,
       customer_email: user.email,
     })
     if (sessionStripe.url) {
-        return response.redirect(sessionStripe.url)
+      return response.redirect(sessionStripe.url)
     }
-    
+
     return response.redirect().back()
   }
 
-  async success({ request, response, auth, view }: HttpContext) {
+  async success({ request, response, auth, view, session }: HttpContext) {
     const sessionId = request.input('session_id')
     const user = auth.user!
 
-    const cart = await Cart.query()
-        .where('user_id', user.id)
-        .preload('items', (q) => q.preload('product'))
-        .first()
-    if (!cart) {
-        const existingOrder = await Order.findBy('stripe_session_id', sessionId)
-        if (existingOrder) {
-            return view.render('pages/orders/success', { order: existingOrder })
-        }
-        return response.redirect().toRoute('home')
+    if (!sessionId || typeof sessionId !== 'string') {
+      session.flash('error', 'Sessão de pagamento inválida.')
+      return response.redirect().toRoute('home')
     }
 
-    const total = cart.items.reduce((acc, item) => acc + (item.product.price * item.quantity), 0)
+    // Idempotência: se pedido já existe, retorna sem recriar
+    const existingOrder = await Order.findBy('stripe_session_id', sessionId)
+    if (existingOrder) {
+      // Garante que o pedido pertence ao usuário logado
+      if (existingOrder.userId !== user.id && !user.is_admin) {
+        session.flash('error', 'Pedido não pertence a este usuário.')
+        return response.redirect().toRoute('home')
+      }
+      return view.render('pages/orders/success', { order: existingOrder })
+    }
 
-    const order = await Order.create({
-        userId: user.id,
-        stripeSessionId: sessionId,
-        status: 'paid', // Em produção, usaríamos Webhooks para confirmar o 'paid'
-        totalAmount: total
-    })
+    // Verifica efetivamente no Stripe se foi pago
+    try {
+      const stripe = this.getStripe()
+      const stripeSession = await stripe.checkout.sessions.retrieve(sessionId)
+      if (stripeSession.payment_status !== 'paid') {
+        session.flash('error', 'Pagamento ainda não confirmado.')
+        return response.redirect().toRoute('cart.index')
+      }
+      if (stripeSession.customer_email && stripeSession.customer_email !== user.email) {
+        session.flash('error', 'Sessão de pagamento não pertence a este usuário.')
+        return response.redirect().toRoute('home')
+      }
+    } catch (error) {
+      session.flash('error', 'Não foi possível verificar o pagamento. Tente novamente.')
+      return response.redirect().toRoute('cart.index')
+    }
 
-    for (const item of cart.items) {
-        await OrderItem.create({
-            orderId: order.id,
+    const cart = await Cart.query()
+      .where('user_id', user.id)
+      .preload('items', (q) => q.preload('product'))
+      .first()
+
+    if (!cart || cart.items.length === 0) {
+      session.flash('error', 'Carrinho vazio ou já finalizado.')
+      return response.redirect().toRoute('home')
+    }
+
+    const total = cart.items.reduce((acc, item) => acc + item.product.price * item.quantity, 0)
+
+    const order = await db.transaction(async (trx) => {
+      const newOrder = await Order.create(
+        {
+          userId: user.id,
+          stripeSessionId: sessionId,
+          status: 'paid',
+          totalAmount: total,
+        },
+        { client: trx }
+      )
+
+      for (const item of cart.items) {
+        await OrderItem.create(
+          {
+            orderId: newOrder.id,
             productId: item.productId,
             quantity: item.quantity,
-            priceAtPurchase: item.product.price
-        })
-    }
-    await cart.delete()
+            priceAtPurchase: item.product.price,
+          },
+          { client: trx }
+        )
+      }
+      await cart.useTransaction(trx).delete()
+      return newOrder
+    })
+
     return view.render('pages/orders/success', { order })
   }
 }

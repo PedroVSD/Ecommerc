@@ -2,66 +2,94 @@ const input = document.getElementById('live-search-input');
 const resultsBox = document.getElementById('live-search-results');
 let timeout = null;
 
-input.addEventListener('input', function () {
-    const query = this.value;
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+if (input && resultsBox) {
+  input.addEventListener('input', function () {
+    const query = this.value
 
     // Limpa timeout anterior (Debounce - espera parar de digitar)
-    clearTimeout(timeout);
+    clearTimeout(timeout)
 
     if (query.length < 2) {
-        resultsBox.style.display = 'none';
-        resultsBox.innerHTML = '';
-        return;
+      resultsBox.style.display = 'none'
+      resultsBox.innerHTML = ''
+      return
     }
 
     //Deboucing
     timeout = setTimeout(async () => {
-        try {
-            const response = await fetch(`/api/live-search?q=${encodeURIComponent(query)}`);
-            const games = await response.json();
+      try {
+        const response = await fetch(`/api/live-search?q=${encodeURIComponent(query)}`)
+        const games = await response.json()
 
-            if (games.length > 0) {
-                let html = '';
+        resultsBox.innerHTML = ''
 
-                games.forEach(game => {
-                    // Lógica da Imagem
-                    const imgUrl = game.image && game.image.startsWith('http')
-                        ? game.image
-                        : `/uploads/${game.image || 'default.png'}`;
-                    html += `
-              <a href="/products/${game.id}" class="search-item">
-                <img src="${imgUrl}" alt="${game.name}">
-                <div class="search-info">
-                  <span class="search-title">${game.name}</span>
-                  <span class="search-price">R$ ${parseFloat(game.price).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
-                </div>
-              </a>
-            `;
-                });
+        if (games.length > 0) {
+          games.forEach((game) => {
+            const imgUrl =
+              game.image && game.image.startsWith('http')
+                ? game.image
+                : `/uploads/${game.image || 'default.png'}`
 
-                // Link para ver todos os resultados
-                html += `
-            <a href="/search?q=${encodeURIComponent(query)}" class="search-view-all">
-              Ver todos os resultados para "${query}"
-            </a>
-          `;
+            const item = document.createElement('a')
+            item.href = `/products/${game.id}`
+            item.className = 'search-item'
 
-                resultsBox.innerHTML = html;
-                resultsBox.style.display = 'block';
-            } else {
-                resultsBox.innerHTML = `<div class="search-no-results">Nenhum jogo encontrado.</div>`;
-                resultsBox.style.display = 'block';
-            }
+            const img = document.createElement('img')
+            img.src = imgUrl
+            img.alt = game.name
 
-        } catch (error) {
-            console.error('Erro na busca:', error);
+            const info = document.createElement('div')
+            info.className = 'search-info'
+
+            const title = document.createElement('span')
+            title.className = 'search-title'
+            title.textContent = game.name
+
+            const price = document.createElement('span')
+            price.className = 'search-price'
+            price.textContent = `R$ ${parseFloat(game.price).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`
+
+            info.appendChild(title)
+            info.appendChild(price)
+            item.appendChild(img)
+            item.appendChild(info)
+            resultsBox.appendChild(item)
+          })
+
+          // Link para ver todos os resultados - href escapado, texto via textContent
+          const viewAll = document.createElement('a')
+          viewAll.href = `/search?q=${encodeURIComponent(query)}`
+          viewAll.className = 'search-view-all'
+          viewAll.textContent = `Ver todos os resultados para "${query}"`
+          resultsBox.appendChild(viewAll)
+
+          resultsBox.style.display = 'block'
+        } else {
+          const noResults = document.createElement('div')
+          noResults.className = 'search-no-results'
+          noResults.textContent = 'Nenhum jogo encontrado.'
+          resultsBox.appendChild(noResults)
+          resultsBox.style.display = 'block'
         }
-    }, 300);
-});
+      } catch (error) {
+        console.error('Erro na busca:', error)
+      }
+    }, 300)
+  })
 
-// Fechar ao clicar fora
-document.addEventListener('click', function (e) {
+  // Fechar ao clicar fora
+  document.addEventListener('click', function (e) {
     if (!input.contains(e.target) && !resultsBox.contains(e.target)) {
-        resultsBox.style.display = 'none';
+      resultsBox.style.display = 'none'
     }
-});
+  })
+}

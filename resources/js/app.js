@@ -4,6 +4,7 @@ const dots = document.querySelectorAll('.dot');
 let autoSlideInterval;
 
 function showHeroSlide(n) {
+    if (slides.length === 0 || dots.length === 0) return
     if (n >= slides.length) heroIndex = 0;
     if (n < 0) heroIndex = slides.length - 1;
 
@@ -12,8 +13,8 @@ function showHeroSlide(n) {
     dots.forEach(dot => dot.classList.remove('active'));
 
     // Adiciona no atual
-    slides[heroIndex].classList.add('active');
-    dots[heroIndex].classList.add('active');
+    if (slides[heroIndex]) slides[heroIndex].classList.add('active');
+    if (dots[heroIndex]) dots[heroIndex].classList.add('active');
 }
 
 function moveHeroSlide(n) {
@@ -29,6 +30,7 @@ function currentHeroSlide(n) {
 }
 
 function startAutoSlide() {
+    if (slides.length === 0) return
     autoSlideInterval = setInterval(() => {
         heroIndex++;
         showHeroSlide(heroIndex);
@@ -40,8 +42,14 @@ function resetAutoSlide() {
     startAutoSlide();
 }
 
-// Inicia
-startAutoSlide();
+// Expõe globalmente para onclick inline
+// @ts-ignore
+window.moveHeroSlide = moveHeroSlide
+// @ts-ignore
+window.currentHeroSlide = currentHeroSlide
+
+// Inicia apenas se houver slides
+if (slides.length > 0) startAutoSlide();
 //Parte da busca dos jogos na API
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -52,11 +60,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Garante que o container comece escondido
     if (previewContainer) previewContainer.style.display = 'none';
 
-    if (btnSearch) {
+    if (btnSearch && inputName) {
         btnSearch.addEventListener('click', async () => {
-            const query = inputName.value;
-            if (!query) {
-                alert('Por favor, digite o nome do jogo primeiro.');
+            const query = inputName.value.trim();
+            if (!query || query.length < 2) {
+                alert('Por favor, digite o nome do jogo (min 2 caracteres).');
                 return;
             }
 

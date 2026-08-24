@@ -1,6 +1,7 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import User from '#models/user'
 import { createUserValidator } from '#validators/create_user_validator'
+import { updateUserValidator } from '#validators/update_user_validator'
 import { DateTime } from 'luxon'
 
 export default class UsersController {
@@ -44,31 +45,42 @@ export default class UsersController {
       return response.redirect().back()
     }
 
-    const data = request.only(['name', 'email', 'birth_date'])
+    const payload = await request.validateUsing(updateUserValidator)
 
-    if (!data.birth_date) {
-      data.birth_date = null
+    // Verifica email único ignorando o próprio usuário
+    const emailExists = await User.query()
+      .where('email', payload.email)
+      .whereNot('id', user.id)
+      .first()
+    if (emailExists) {
+      session.flash('error', 'Este e-mail já está em uso.')
+      return response.redirect().back()
     }
 
-    user.merge(data)
+    user.name = payload.name
+    user.email = payload.email
 
-    const newPassword = request.input('password')
-    if (newPassword && newPassword.trim() !== '') {
-      user.password = newPassword
+    if (payload.birth_date) {
+      user.birthDate = DateTime.fromJSDate(payload.birth_date)
+    } else if (payload.birth_date === null) {
+      user.birthDate = null
     }
-    
+
+    if (payload.password && payload.password.trim() !== '') {
+      user.password = payload.password
+    }
+
     try {
       await user.save()
       session.flash('success', 'Usuário atualizado com sucesso')
 
       if (auth.user?.is_admin && auth.user.id !== user.id) {
-         return response.redirect().toRoute('users.index')
+        return response.redirect().toRoute('users.index')
       }
 
       return response.redirect().toRoute('home')
-
     } catch (error) {
-      session.flash('error', 'Failed to update user')
+      session.flash('error', 'Falha ao atualizar usuário.')
       return response.redirect().back()
     }
   }

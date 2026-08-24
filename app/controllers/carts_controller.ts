@@ -21,7 +21,7 @@ export default class CartController {
 
   // 1. Exibi o Carrinho
   async index({ session, view, auth }: HttpContext) {
-    let products = []
+    let products: any[] = []
 
     if (auth.isAuthenticated) {
       const cart = await this.getOrCreateUserCart(auth.user!.id)
@@ -65,30 +65,48 @@ export default class CartController {
     const productId = parseInt(request.input('productId'))
     const target = request.input('target')
 
+    if (!productId || Number.isNaN(productId)) {
+      session.flash('error', 'Produto inválido.')
+      return response.redirect().back()
+    }
+
+    const product = await Product.find(productId)
+    if (!product) {
+      session.flash('error', 'Produto não encontrado.')
+      return response.redirect().back()
+    }
+
     if (auth.isAuthenticated) {
       const cart = await this.getOrCreateUserCart(auth.user!.id)
-      
+
       const existingItem = await CartItem.query()
         .where('cart_id', cart.id)
         .where('product_id', productId)
         .first()
 
       if (existingItem) {
+        if (existingItem.quantity >= 99) {
+          session.flash('error', 'Quantidade máxima atingida.')
+          return response.redirect().back()
+        }
         existingItem.quantity += 1
         await existingItem.save()
       } else {
         await CartItem.create({
           cartId: cart.id,
           productId: productId,
-          quantity: 1
+          quantity: 1,
         })
       }
-
     } else {
       let cart = session.get('cart', [])
       const index = cart.findIndex((item: any) => item.productId == productId)
 
       if (index > -1) {
+        if (cart[index].quantity >= 99) {
+          session.flash('error', 'Quantidade máxima atingida.')
+          return response.redirect().back()
+        }
         cart[index].quantity += 1
       } else {
         cart.push({ productId, quantity: 1 })
@@ -97,43 +115,59 @@ export default class CartController {
     }
 
     session.flash('success', 'Produto adicionado!')
-    
+
     if (target === 'checkout') {
-        return response.redirect().toRoute('cart.index')
+      return response.redirect().toRoute('cart.index')
     }
     return response.redirect().back()
   }
 
-  async updateQuantity({ params, session, response, auth }: HttpContext) {
+  async updateQuantity({ params, request, session, response, auth }: HttpContext) {
     const productId = parseInt(params.id)
-    const action = params.action
+    const action = request.input('action') || params.action
+
+    if (!productId || Number.isNaN(productId) || !['inc', 'dec'].includes(action)) {
+      session.flash('error', 'Ação inválida.')
+      return response.redirect().back()
+    }
 
     if (auth.isAuthenticated) {
-        const cart = await this.getOrCreateUserCart(auth.user!.id)
-        const item = await CartItem.query()
-            .where('cart_id', cart.id)
-            .where('product_id', productId)
-            .first()
+      const cart = await this.getOrCreateUserCart(auth.user!.id)
+      const item = await CartItem.query()
+        .where('cart_id', cart.id)
+        .where('product_id', productId)
+        .first()
 
-        if (item) {
-            if (action === 'inc') item.quantity += 1
-            if (action === 'dec') item.quantity -= 1
-            
-            if (item.quantity <= 0) await item.delete()
-            else await item.save()
+      if (item) {
+        if (action === 'inc') {
+          if (item.quantity >= 99) {
+            session.flash('error', 'Quantidade máxima atingida.')
+            return response.redirect().back()
+          }
+          item.quantity += 1
         }
+        if (action === 'dec') item.quantity -= 1
 
+        if (item.quantity <= 0) await item.delete()
+        else await item.save()
+      }
     } else {
-        let cart = session.get('cart', [])
-        const itemIndex = cart.findIndex((item: any) => item.productId === productId)
+      let cart = session.get('cart', [])
+      const itemIndex = cart.findIndex((item: any) => item.productId === productId)
 
-        if (itemIndex > -1) {
-            if (action === 'inc') cart[itemIndex].quantity += 1
-            if (action === 'dec') cart[itemIndex].quantity -= 1
-            
-            if (cart[itemIndex].quantity <= 0) cart.splice(itemIndex, 1)
+      if (itemIndex > -1) {
+        if (action === 'inc') {
+          if (cart[itemIndex].quantity >= 99) {
+            session.flash('error', 'Quantidade máxima atingida.')
+            return response.redirect().back()
+          }
+          cart[itemIndex].quantity += 1
         }
-        session.put('cart', cart)
+        if (action === 'dec') cart[itemIndex].quantity -= 1
+
+        if (cart[itemIndex].quantity <= 0) cart.splice(itemIndex, 1)
+      }
+      session.put('cart', cart)
     }
 
     return response.redirect().back()
@@ -142,18 +176,20 @@ export default class CartController {
   async remove({ params, session, response, auth }: HttpContext) {
     const productId = parseInt(params.id)
 
-    if (auth.isAuthenticated) {
-        const cart = await this.getOrCreateUserCart(auth.user!.id)
-        await CartItem.query()
-            .where('cart_id', cart.id)
-            .where('product_id', productId)
-            .delete()
-    } else {
-        let cart = session.get('cart', [])
-        cart = cart.filter((item: any) => item.productId != productId)
-        session.put('cart', cart)
+    if (!productId || Number.isNaN(productId)) {
+      session.flash('error', 'Produto inválido.')
+      return response.redirect().back()
     }
-    
+
+    if (auth.isAuthenticated) {
+      const cart = await this.getOrCreateUserCart(auth.user!.id)
+      await CartItem.query().where('cart_id', cart.id).where('product_id', productId).delete()
+    } else {
+      let cart = session.get('cart', [])
+      cart = cart.filter((item: any) => item.productId != productId)
+      session.put('cart', cart)
+    }
+
     return response.redirect().back()
   }
 }

@@ -24,9 +24,9 @@ const OrdersController = () => import('#controllers/orders_controller')
 router.get('/', [HomeController, 'index']).as('home')
 // Busca
 router.get('/api/live-search', [ProductsController, 'liveSearch']).as('products.search')
-router.get('/search', [ProductsController, 'search']).as('products.search.tela').use(middleware.auth())
-//Rota para buscar dados dos jogos
-router.get('/api/search-game', [ProductsController, 'searchGame'])
+router.get('/search', [ProductsController, 'search']).as('products.search.tela')
+//Rota para buscar dados dos jogos (admin only - protege cota da RAWG)
+router.get('/api/search-game', [ProductsController, 'searchGame']).use([middleware.auth(), middleware.admin()])
 
 // qualquer um possa ver o jogo, sem login.
 router.get('/products/:id', [ProductsController, 'detail']).as('products.detail')
@@ -83,8 +83,8 @@ router.group(() => {
 router.group(() => {
   router.get('/', [CartController, 'index']).as('cart.index')     // Ver o carrinho
   router.post('/add', [CartController, 'add']).as('cart.add')     // Adicionar item
-  router.get('/remove/:id', [CartController, 'remove']).as('cart.remove') // Remover item
-  router.get('/update/:id/:action', [CartController, 'updateQuantity']).as('cart.update')
+  router.post('/remove/:id', [CartController, 'remove']).as('cart.remove') // Remover item
+  router.post('/update/:id', [CartController, 'updateQuantity']).as('cart.update')
 }).prefix('/carrinho').use(middleware.auth())
 
 //Rotas do stripe

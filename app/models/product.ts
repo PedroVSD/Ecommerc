@@ -26,9 +26,17 @@ export default class Product extends BaseModel {
   @column({
     // Quando salvar no banco: Converte o Array ['PC', 'PS5'] para String '["PC","PS5"]'
     prepare: (value: string[]) => JSON.stringify(value),
-    
-    // Quando ler do banco: Converte a String '["PC","PS5"]' de volta para Array
-    consume: (value: string) => JSON.parse(value || '[]'),
+
+    // Quando ler do banco: Converte a String '["PC","PS5"]' de volta para Array com fallback seguro
+    consume: (value: string | null) => {
+      if (!value) return []
+      try {
+        const parsed = JSON.parse(value)
+        return Array.isArray(parsed) ? parsed : []
+      } catch {
+        return []
+      }
+    },
   })
   declare platform: string[]
 

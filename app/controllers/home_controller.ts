@@ -1,13 +1,13 @@
 import type { HttpContext } from '@adonisjs/core/http'
-import { platform } from 'os'
-import { title } from 'process'
 import Product from '#models/product'
 import env from '#start/env'
 
-let imagesCache: Record<string, string> = {}
+type CacheEntry = { url: string; expires: number }
+let imagesCache: Record<string, CacheEntry> = {}
+const CACHE_TTL_MS = 1000 * 60 * 60 // 1 hora
 
 export default class HomeController {
-    public async index({ view, request, response, auth }: HttpContext) {
+    public async index({ view, auth }: HttpContext) {
 
       await auth.check()
       const apiKey = env.get('RAWG_API_KEY') // Sua chave RAWG
@@ -36,31 +36,38 @@ export default class HomeController {
         }
       ]
 
-      // Buscar imagens na RAWG
-      await Promise.all(destaques.map(async (game) => {
-      
-        if (imagesCache[game.title]) {
-          game.image = imagesCache[game.title]
-          // console.log(`Usando cache para: ${game.title}`) // Teste da imagem vindo da API
-          return
-        }
+      // Buscar imagens na RAWG com cache TTL e timeout
+      if (apiKey) {
+        await Promise.all(
+          destaques.map(async (game) => {
+            const cached = imagesCache[game.title]
+            if (cached && cached.expires > Date.now()) {
+              game.image = cached.url
+              return
+            }
 
-        // Busca na API se a img não estiver no cache
-        try {
-          const response = await fetch(`https://api.rawg.io/api/games?key=${apiKey}&search=${encodeURIComponent(game.title)}&page_size=1`)
-          const data = await response.json()
+            try {
+              const controller = new AbortController()
+              const timeout = setTimeout(() => controller.abort(), 4000)
+              const resp = await fetch(
+                `https://api.rawg.io/api/games?key=${apiKey}&search=${encodeURIComponent(game.title)}&page_size=1`,
+                { signal: controller.signal }
+              )
+              clearTimeout(timeout)
+              if (!resp.ok) return
+              const data: any = await resp.json()
 
-          if (data.results && data.results.length > 0) {
-            const imageUrl = data.results[0].background_image
-            
-            game.image = imageUrl
-
-            imagesCache[game.title] = imageUrl
-          }
-        } catch (error) {
-          console.error(`Erro ao buscar na API: ${game.title}`)
-        }
-      }))
+              if (data.results && data.results.length > 0 && data.results[0].background_image) {
+                const imageUrl: string = data.results[0].background_image
+                game.image = imageUrl
+                imagesCache[game.title] = { url: imageUrl, expires: Date.now() + CACHE_TTL_MS }
+              }
+            } catch (error) {
+              console.error(`Erro ao buscar na API: ${game.title}`)
+            }
+          })
+        )
+      }
       const ofertas = await Product.query()
         .orderBy('price', 'asc')
         .limit(4)
