@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const forms = document.querySelectorAll('.wishlist-form');
+  const forms = document.querySelectorAll('.wishlist-form, .wishlist-form-card, .wishlist-detail-form');
 
   // Inicializa estado via API check (apenas se logado)
   forms.forEach(async (form) => {
@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const match = action.match(/\/wishlist\/toggle\/(\d+)/);
     if (!match) return;
     const productId = match[1];
-    const btn = form.querySelector('.wishlist-btn');
+    const btn = form.querySelector('.wishlist-btn, .wishlist-btn-card, .wishlist-detail-btn');
     const icon = btn?.querySelector('i');
     if (!btn || !icon) return;
 
@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
   forms.forEach((form) => {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const btn = form.querySelector('.wishlist-btn');
+      const btn = form.querySelector('.wishlist-btn, .wishlist-btn-card, .wishlist-detail-btn');
       const icon = btn?.querySelector('i');
       if (!btn) return;
 

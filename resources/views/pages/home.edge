@@ -7,17 +7,73 @@
   <title>Vai Jogando Games</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-  @vite(['resources/js/tema.js', 'resources/css/admin.css', 'resources/css/home.css', 'resources/css/preview.css', 'resources/js/carrinho.js', 'resources/js/wishlist.js', 'resources/js/genre-filter.js'])
+  @vite(['resources/css/paleta-home-test.css', 'resources/js/app.js', 'resources/js/tema.js', 'resources/css/admin.css', 'resources/css/home.css', 'resources/css/preview.css', 'resources/js/carrinho.js', 'resources/js/wishlist.js', 'resources/js/genre-filter.js'])
 </head>
 
-<body>
+<body class="home-paleta-test">
 
   @!component('components/header')
   @!component('components/mobile-menu')
 
   <main class="home-container" style="padding-top:64px;">
 
-    @!component('components/hero', { destaques: destaques })
+    {{-- TESTE: Paleta 1 (Arcade) + Layout Paleta 2 (Indie) + Cards Paleta 1 — remover este bloco e reativar hero abaixo para voltar ao original --}}
+    <section class="indie-hero">
+      <div class="indie-hero-center" id="indieHeroCenter">
+        @each((item, index) in destaques)
+          <div class="indie-slide {{ index===0 ? 'active' : '' }}" data-index="{{ index }}">
+            <div class="indie-slide-bg" style="background-image:url('{{ item.image }}')"></div>
+            <div class="indie-slide-overlay"></div>
+            <div class="indie-slide-content">
+              <span class="badge-new" style="background:var(--accent-primary); color:white; padding:4px 8px; border-radius:4px; font-size:0.65rem; font-weight:800; letter-spacing:0.06em;">EM DESTAQUE</span>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.description }}</p>
+              <div class="indie-slide-actions">
+                <a href="{{ route('products.detail', { id: item.id }) }}" class="btn-indie-primary">Comprar — R$ {{ item.price }}</a>
+                <a href="{{ route('products.search.tela', {}, { qs: { q: item.title } }) }}" class="btn-indie-secondary">Ver detalhes</a>
+              </div>
+            </div>
+          </div>
+        @end
+        <div class="indie-dots" id="indieDots">
+          @each((item, index) in destaques)
+            <span class="dot {{ index===0 ? 'active':'' }}" data-i="{{ index }}"></span>
+          @end
+        </div>
+        <div class="indie-progress"><div class="indie-progress-bar" id="indieProgressBar"></div></div>
+      </div>
+      <div class="indie-hero-right">
+        <div class="promo-card teal">
+          <h4>PROMOÇÃO DA SEMANA</h4>
+          <p>ATÉ<br>70% OFF</p>
+          <a href="{{ route('products.search.tela', {}, { qs: { sort: 'price_asc' } }) }}">VER OFERTAS</a>
+        </div>
+        <div class="promo-card coral">
+          <h4>CLUBE LEVEL UP</h4>
+          <p>Ofertas exclusivas<br>todo mês</p>
+          <a href="{{ route('products.search.tela') }}">SAIBA MAIS</a>
+        </div>
+        <div class="promo-card mustard">
+          <h4>VALE-PRESENTE</h4>
+          <p>O presente perfeito<br>para gamers</p>
+          <a href="{{ route('products.search.tela') }}">COMPRAR</a>
+        </div>
+      </div>
+    </section>
+    <script>
+      // slider indie com barrinha de tempo 10s
+      (function(){
+        const slides=document.querySelectorAll('.indie-slide'); const dots=document.querySelectorAll('#indieDots .dot'); const bar=document.getElementById('indieProgressBar'); let i=0; let timer=null; if(!slides.length) return;
+        function animateBar(){ if(!bar) return; bar.style.transition='none'; bar.style.width='0%'; void bar.offsetWidth; bar.style.transition='width 10s linear'; bar.style.width='100%'; }
+        function show(n){ i=(n+slides.length)%slides.length; slides.forEach(s=>s.classList.remove('active')); dots.forEach(d=>d.classList.remove('active')); slides[i].classList.add('active'); if(dots[i]) dots[i].classList.add('active'); animateBar(); }
+        function start(){ clearInterval(timer); timer=setInterval(()=>show(i+1),10000); animateBar(); }
+        dots.forEach((d,idx)=> d.addEventListener('click',()=>{ show(idx); start(); }));
+        const center=document.getElementById('indieHeroCenter'); if(center){ center.addEventListener('mouseenter',()=>clearInterval(timer)); center.addEventListener('mouseleave',()=>start()); }
+        start();
+      })();
+    </script>
+    {{-- FIM TESTE — hero original abaixo comentado para fácil revert --}}
+    {{-- @!component('components/hero', { destaques: destaques }) --}}
 
     <section class="section-container">
       <h2 class="section-title">Navegue por Gênero</h2>

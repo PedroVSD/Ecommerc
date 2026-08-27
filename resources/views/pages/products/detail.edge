@@ -6,14 +6,12 @@
     <title>{{ product.name }} — Ainda Games</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Sans:wght@600;700&display=swap" rel="stylesheet">
-    @vite(['resources/js/tema.js', 'resources/css/admin.css', 'resources/css/home.css', 'resources/css/preview.css', 'resources/js/carrinho.js', 'resources/js/wishlist.js'])
+    @vite(['resources/css/paleta-home-test.css', 'resources/js/tema.js', 'resources/css/admin.css', 'resources/css/home.css', 'resources/css/preview.css', 'resources/js/carrinho.js', 'resources/js/wishlist.js'])
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-      .detail-layout { max-width: 1280px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: start; }
-      @media (max-width: 900px) { .detail-layout { grid-template-columns: 1fr; padding:16px; gap:20px; } .detail-image { position: relative !important; top: 0 !important; } .title{font-size:1.6rem;} .price-card{padding:16px;} }
-      @media (max-width: 600px) { .detail-layout{padding:12px; gap:16px;} .detail-image img{aspect-ratio:16/10;} .breadcrumb{font-size:0.75rem; flex-wrap:wrap;} }
+      .detail-layout { max-width: 1280px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 1.55fr 0.75fr; gap: 28px; align-items: start; }
       .detail-image { position: sticky; top: 80px; background: var(--bg-secondary); border: 1px solid var(--border-primary); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
-      .detail-image img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; transition: transform 0.4s ease; }
+      .detail-image img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; transition: transform 0.4s ease; }
       .detail-image:hover img { transform: scale(1.02); }
       .gallery-thumbs { display:flex; gap:8px; padding:10px; overflow-x:auto; background:var(--bg-tertiary); border-top:1px solid var(--border-primary); }
       .gallery-thumbs img { width:64px; height:84px; object-fit:cover; border-radius:8px; border:2px solid transparent; cursor:pointer; transition:all 0.2s; }
@@ -22,7 +20,6 @@
       .spec-item { display:flex; flex-direction:column; gap:2px; }
       .spec-label { font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-muted); }
       .spec-value { font-size:0.85rem; font-weight:600; color:var(--text-primary); }
-      @media (max-width: 600px){ .specs-grid{grid-template-columns:1fr;} }
       .detail-info { display: flex; flex-direction: column; gap: 16px; }
       .breadcrumb { font-size: 0.85rem; color: var(--text-muted); display: flex; gap: 8px; align-items: center; }
       .breadcrumb a { color: var(--text-secondary); text-decoration: none; }
@@ -38,6 +35,52 @@
       .pc-style { background: var(--accent-primary); color: white; border-color: var(--accent-primary); }
       .xbox-style { background: #107C10; color: white; border-color: #107C10; }
       .switch-style { background: #E60012; color: white; border-color: #E60012; }
+      /* Carrossel detalhe — mais horizontal, menos vertical */
+      .detail-carousel-viewport { position:relative; overflow:hidden; background: var(--bg-tertiary); aspect-ratio: 16/9; }
+      .detail-carousel-track { display:flex; height:100%; transition: transform 0.45s cubic-bezier(0.2,0.8,0.2,1); will-change:transform; }
+      .detail-carousel-slide { min-width:100%; flex:0 0 100%; height:100%; }
+      .detail-carousel-slide img { width:100%; height:100%; aspect-ratio:16/9; object-fit:cover; display:block; }
+      .detail-carousel-nav { position:absolute; top:50%; transform:translateY(-50%); width:38px; height:38px; border-radius:999px; border:1px solid var(--border-primary); background: color-mix(in srgb, var(--bg-secondary) 88%, transparent); backdrop-filter: blur(8px); color:var(--text-primary); display:grid; place-items:center; cursor:pointer; z-index:2; box-shadow:var(--shadow-sm); transition: all 0.18s; }
+      .detail-carousel-nav:hover { background:var(--bg-secondary); border-color:var(--border-strong); }
+      .detail-carousel-nav.prev{ left:10px; } .detail-carousel-nav.next{ right:10px; }
+      .detail-carousel-dots { position:absolute; left:50%; bottom:10px; transform:translateX(-50%); display:flex; gap:6px; z-index:2; }
+      .detail-carousel-dots .dot { width:8px; height:8px; border-radius:999px; background:rgba(255,255,255,0.55); border:1px solid rgba(255,255,255,0.35); cursor:pointer; transition: all 0.2s; }
+      .detail-carousel-dots .dot.active { background:var(--accent-primary); transform:scale(1.25); border-color:var(--accent-primary); }
+      /* Relacionados carrossel */
+      .related-carousel-section { max-width:1280px; margin:0 auto; padding:0 24px 24px; }
+      .related-header { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
+      .related-header h2 { font-size:1.1rem; font-weight:800; margin:0; display:flex; gap:8px; align-items:center; }
+      .related-nav { display:flex; gap:8px; }
+      .related-nav button { width:36px; height:36px; border-radius:999px; border:1px solid var(--border-primary); background:var(--bg-secondary); color:var(--text-secondary); cursor:pointer; display:grid; place-items:center; transition:all 0.18s; }
+      .related-nav button:hover { background:var(--bg-tertiary); color:var(--text-primary); border-color:var(--border-strong); }
+      .related-scroll { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 12px; scrollbar-width:thin; }
+      .related-scroll::-webkit-scrollbar{ height:6px; }
+      .related-scroll::-webkit-scrollbar-thumb{ background:var(--border-strong); border-radius:999px; }
+      .related-scroll .card { scroll-snap-align:start; flex:0 0 260px; }
+      /* ===== MOBILE: preço atrelado abaixo da foto (sem sobreposição) ===== */
+      @media (max-width: 900px) {
+        .detail-layout { display:flex; flex-direction:column; gap:0; padding:16px; }
+        .detail-info { display:contents; }
+        .breadcrumb { order:1; width:100%; margin-bottom:12px; }
+        .detail-info .title { order:2; }
+        .detail-info .rating-row { order:3; }
+        .detail-info .platform-row { order:4; margin-bottom:14px; }
+        .detail-image { order:5; position:relative !important; top:0 !important; width:100%; border-radius:16px 16px 0 0 !important; border-bottom:none !important; box-shadow:var(--shadow-sm); }
+        .detail-carousel-viewport{ aspect-ratio:16/10 !important; }
+        .detail-carousel-slide img { aspect-ratio:16/10 !important; height:100% !important; }
+        .detail-image .trust-footer { border-radius:0; border-bottom:none; }
+        .price-card { order:6; width:100%; border-radius:0 0 16px 16px !important; margin-top:0; border-top:1px solid var(--border-primary) !important; box-shadow:var(--shadow-sm); padding:16px; }
+        .detail-info .about-card { order:7; width:100%; margin-top:16px; }
+        .related-carousel-section{ order:8; width:100%; padding:0 16px 16px; }
+        .related-scroll .card{ flex:0 0 200px; }
+        .title{font-size:1.6rem;}
+      }
+      @media (max-width: 600px) {
+        .detail-layout{padding:12px;}
+        .breadcrumb{font-size:0.75rem; flex-wrap:wrap;}
+        .specs-grid{grid-template-columns:1fr;}
+        .related-carousel-section{ padding:0 12px 12px; }
+      }
     </style>
 </head>
 <body>
@@ -48,16 +91,28 @@
 
     <main style="background: var(--bg-primary); min-height: 60vh;">
         <div class="detail-layout">
-            <!-- Galeria premium -->
-            <div class="detail-image">
-                <img id="mainGalleryImg" src="{{ product.image && product.image.startsWith('http') ? product.image : asset('uploads/' + (product.image || 'default.png')) }}" alt="{{ product.name }}">
-                <div class="gallery-thumbs" id="galleryThumbs">
-                    <img class="active" src="{{ product.image && product.image.startsWith('http') ? product.image : asset('uploads/' + (product.image || 'default.png')) }}" alt="thumb 1" onclick="document.getElementById('mainGalleryImg').src=this.src; document.querySelectorAll('.gallery-thumbs img').forEach(i=>i.classList.remove('active')); this.classList.add('active')">
-                    <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=400&auto=format&fit=crop&q=60" alt="thumb 2" onclick="document.getElementById('mainGalleryImg').src=this.src; document.querySelectorAll('.gallery-thumbs img').forEach(i=>i.classList.remove('active')); this.classList.add('active')">
-                    <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=400&auto=format&fit=crop&q=60" alt="thumb 3" onclick="document.getElementById('mainGalleryImg').src=this.src; document.querySelectorAll('.gallery-thumbs img').forEach(i=>i.classList.remove('active')); this.classList.add('active')">
-                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400&auto=format&fit=crop&q=60" alt="thumb 4" onclick="document.getElementById('mainGalleryImg').src=this.src; document.querySelectorAll('.gallery-thumbs img').forEach(i=>i.classList.remove('active')); this.classList.add('active')">
+            <!-- Galeria premium — carrossel -->
+            <div class="detail-image" id="detailCarouselRoot">
+                <div class="detail-carousel-viewport">
+                    <div class="detail-carousel-track" id="detailTrack">
+                        <div class="detail-carousel-slide"><img src="{{ product.image && product.image.startsWith('http') ? product.image : asset('uploads/' + (product.image || 'default.png')) }}" alt="{{ product.name }}"></div>
+                        @if(screenshots && screenshots.length > 0)
+                          @each(url in screenshots)
+                            <div class="detail-carousel-slide"><img src="{{ url }}" alt="screenshot"></div>
+                          @end
+                        @else
+                          <div class="detail-carousel-slide"><img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=800&auto=format&fit=crop&q=60" alt="screenshot 2"></div>
+                          <div class="detail-carousel-slide"><img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=800&auto=format&fit=crop&q=60" alt="screenshot 3"></div>
+                          <div class="detail-carousel-slide"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&auto=format&fit=crop&q=60" alt="screenshot 4"></div>
+                        @endif
+                    </div>
+                    <button class="detail-carousel-nav prev" aria-label="Anterior" onclick="detailCarouselMove(-1)">&#10094;</button>
+                    <button class="detail-carousel-nav next" aria-label="Próximo" onclick="detailCarouselMove(1)">&#10095;</button>
+                    <div class="detail-carousel-dots" id="detailDots"></div>
+                    <div class="detail-progress"><div class="detail-progress-bar" id="detailProgressBar"></div></div>
                 </div>
-                <div style="padding:12px; display:flex; gap:8px; flex-wrap:wrap; justify-content:center; border-top:1px solid var(--border-primary); background:var(--bg-secondary);">
+                <div class="gallery-thumbs" id="galleryThumbs"></div>
+                <div class="trust-footer" style="padding:12px; display:flex; gap:8px; flex-wrap:wrap; justify-content:center; border-top:1px solid var(--border-primary); background:var(--bg-secondary);">
                     <span style="font-size:0.75rem; color:var(--text-muted);"><i class="fa-solid fa-shield-halved"></i> Compra segura</span>
                     <span style="color:var(--border-primary);">•</span>
                     <span style="font-size:0.75rem; color:var(--text-muted);"><i class="fa-solid fa-download"></i> Entrega digital • Estreia em 5 min</span>
@@ -83,7 +138,7 @@
                     <span style="color:var(--accent-success); font-weight:600;"><i class="fa-solid fa-check"></i> Em estoque</span>
                 </div>
 
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <div class="platform-row" style="display:flex; gap:8px; flex-wrap:wrap;">
                     @each(plat in product.platform)
                       @if(plat === 'Playstation 5')
                         <span class="platform-badge ps-style">PS5</span>
@@ -139,7 +194,7 @@
                     </div>
                 </div>
 
-                <div style="background:var(--bg-secondary); border:1px solid var(--border-primary); border-radius:var(--radius-lg); padding:16px;">
+                <div class="about-card" style="background:var(--bg-secondary); border:1px solid var(--border-primary); border-radius:var(--radius-lg); padding:16px;">
                     <h3 style="margin:0 0 8px; font-size:0.95rem; font-weight:700; display:flex; gap:8px; align-items:center;"><i class="fa-solid fa-book-open" style="color:var(--accent-primary)"></i> Sobre o jogo</h3>
                     @if(product.description)
                       <p style="margin:0; color:var(--text-secondary); line-height:1.6; font-size:0.92rem;">{{ product.description }}</p>
@@ -155,6 +210,29 @@
                 </div>
             </div>
         </div>
+
+        @if(relacionados && relacionados.length > 0)
+        <section class="related-carousel-section">
+            <div class="related-header">
+                <h2><i class="fa-solid fa-fire" style="color:var(--accent-primary)"></i> Você também pode gostar <span style="background:var(--bg-tertiary); border:1px solid var(--border-primary); padding:2px 8px; border-radius:999px; font-size:0.7rem; color:var(--text-muted); font-weight:700;">{{ relacionados.length }} jogos</span></h2>
+                <div class="related-nav">
+                    <button onclick="relatedScroll(-1)" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button onclick="relatedScroll(1)" aria-label="Próximo"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="related-scroll" id="relatedScroll">
+              @each(p in relacionados)
+                @!component('components/game-card', {
+                  id: p.id,
+                  title: p.name,
+                  platform: Array.isArray(p.platform) ? p.platform.join(', ') : p.platform,
+                  price: p.price.toLocaleString('pt-BR', { minimumFractionDigits: 2 }),
+                  image: p.image && p.image.startsWith('http') ? p.image : asset('uploads/' + (p.image || 'default.png'))
+                })
+              @end
+            </div>
+        </section>
+        @endif
 
         <!-- Gráfico + Reviews - Redesign Senior -->
         <div style="max-width:1280px; margin:0 auto; padding:0 24px 32px; display:grid; gap:20px;">
@@ -295,5 +373,57 @@ document.querySelectorAll('.rating-input label').forEach(l=>{
     });
   });
 });
+// ===== Carrossel galeria detalhe (track + dots + thumbs) =====
+(function(){
+  const track = document.getElementById('detailTrack');
+  const dotsWrap = document.getElementById('detailDots');
+  const thumbsWrap = document.getElementById('galleryThumbs');
+  if (!track) return;
+  const slides = track.querySelectorAll('.detail-carousel-slide');
+  let idx = 0;
+  let timer = null;
+  function renderDots(){
+    if (!dotsWrap) return;
+    dotsWrap.innerHTML='';
+    slides.forEach((_,i)=>{
+      const d=document.createElement('span'); d.className='dot'+(i===idx?' active':''); d.onclick=()=>go(i); dotsWrap.appendChild(d);
+    });
+  }
+  function renderThumbs(){
+    if (!thumbsWrap) return;
+    thumbsWrap.innerHTML='';
+    slides.forEach((s,i)=>{
+      const img=s.querySelector('img'); if(!img) return;
+      const t=document.createElement('img'); t.src=img.src; t.alt='thumb '+(i+1);
+      if(i===idx) t.classList.add('active');
+      t.onclick=()=>go(i); thumbsWrap.appendChild(t);
+    });
+  }
+  function animateBar(){ const bar=document.getElementById('detailProgressBar'); if(!bar) return; bar.style.transition='none'; bar.style.width='0%'; void bar.offsetWidth; bar.style.transition='width 5s linear'; bar.style.width='100%'; }
+  function go(n){
+    idx=(n+slides.length)%slides.length;
+    track.style.transform='translateX(-'+(idx*100)+'%)';
+    renderDots(); renderThumbs(); animateBar();
+    restart();
+  }
+  window.detailCarouselMove = (d)=> go(idx+d);
+  function start(){ clearInterval(timer); timer=setInterval(()=>go(idx+1), 5000); animateBar(); }
+  function restart(){ clearInterval(timer); start(); }
+  // init
+  renderDots(); renderThumbs();
+  const viewport=document.querySelector('.detail-carousel-viewport');
+  if(viewport){
+    viewport.addEventListener('mouseenter',()=>clearInterval(timer));
+    viewport.addEventListener('mouseleave',start);
+    let sx=0; viewport.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+    viewport.addEventListener('touchend',e=>{ const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>50) go(idx+(dx>0?-1:1)); });
+  }
+  start();
+})();
+window.relatedScroll=(dir)=>{
+  const el=document.getElementById('relatedScroll');
+  if(!el) return;
+  el.scrollBy({left: dir*320, behavior:'smooth'});
+};
 </script>
 </html>

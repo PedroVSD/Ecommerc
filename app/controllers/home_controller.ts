@@ -10,7 +10,7 @@ export default class HomeController {
     public async index({ view }: HttpContext) {
       const apiKey = env.get('RAWG_API_KEY')
 
-      // Imagens estáticas para preview (sem depender só da RAWG)
+      // Imagens estáticas para preview (sem depender só da RAWG) — 7 itens para carrossel dinâmico
       let destaques = [
         {
           id: 101,
@@ -39,6 +39,27 @@ export default class HomeController {
           description: 'Levante-se, Maculado, e seja guiado pela graça.',
           price: '349,90',
           image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600&auto=format&fit=crop&q=80',
+        },
+        {
+          id: 104,
+          title: 'Cyberpunk 2077: Phantom Liberty',
+          description: 'Entre em Night City. Torne-se uma lenda cyberpunk.',
+          price: '199,90',
+          image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1600&auto=format&fit=crop&q=80',
+        },
+        {
+          id: 105,
+          title: 'The Witcher 3: Wild Hunt',
+          description: 'Torne-se Geralt de Rívia, o maior caçador de monstros.',
+          price: '99,90',
+          image: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=1600&auto=format&fit=crop&q=80',
+        },
+        {
+          id: 106,
+          title: 'Horizon Forbidden West',
+          description: 'Explore terras distantes e enfrente máquinas colossais.',
+          price: '279,90',
+          image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1600&auto=format&fit=crop&q=80',
         },
       ]
 

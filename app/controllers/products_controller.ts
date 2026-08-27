@@ -175,8 +175,48 @@ public async detail({ params, view }: HttpContext) {
       loader.orderBy('created_at', 'desc')
     })
 
+    // Carrossel "Relacionados" — mesmo gênero ou plataforma, fallback aleatório
+    let relacionados: any[] = []
+    try {
+      const q = Product.query().whereNot('id', product.id).limit(8)
+      if (product.genre) q.where('genre', product.genre)
+      relacionados = await q.orderBy('created_at', 'desc')
+      if (relacionados.length < 4) {
+        const extra = await Product.query().whereNot('id', product.id).whereNotIn('id', relacionados.map(r=>r.id)).orderByRaw('RANDOM()').limit(8 - relacionados.length)
+        relacionados = [...relacionados, ...extra]
+      }
+    } catch { relacionados = [] }
+
+    // Screenshots RAWG para carrossel da galeria
+    let screenshots: string[] = []
+    const apiKey = env.get('RAWG_API_KEY')
+    if (apiKey && product.name) {
+      try {
+        const ctrl = new AbortController()
+        const to = setTimeout(()=>ctrl.abort(), 4000)
+        const search = await fetch(`https://api.rawg.io/api/games?key=${apiKey}&search=${encodeURIComponent(product.name)}&page_size=1`, { signal: ctrl.signal })
+        clearTimeout(to)
+        if (search.ok) {
+          const data: any = await search.json()
+          const game = data.results?.[0]
+          if (game?.id) {
+            const ctrl2 = new AbortController()
+            const to2 = setTimeout(()=>ctrl2.abort(), 4000)
+            const ss = await fetch(`https://api.rawg.io/api/games/${game.id}/screenshots?key=${apiKey}`, { signal: ctrl2.signal })
+            clearTimeout(to2)
+            if (ss.ok) {
+              const ssData: any = await ss.json()
+              screenshots = (ssData.results || []).slice(0,6).map((r:any)=>r.image).filter(Boolean)
+            }
+            // fallback usa background_image_additional
+            if (screenshots.length === 0 && game.background_image_additional) screenshots = [game.background_image_additional]
+          }
+        }
+      } catch {}
+    }
+
     return view.render('pages/products/detail', { 
-      product
+      product, relacionados, screenshots
     })
   }
 

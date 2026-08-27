@@ -10,63 +10,63 @@
   --font-display: 'Instrument Sans', 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* === TEMA CLARO - Papel editorial com contraste === */
-  --bg-primary: #F6F3EF;        /* warm stone 50 - acinzentado quente, não branco puro */
+  /* === PALETA 1 — ARCADE RETRÔ (global) === */
+  --bg-primary: #FFFDF7;
   --bg-secondary: #FFFFFF;
-  --bg-tertiary: #F5F1E8;        /* warm stone 100 - hover creme */
-  --bg-accent-subtle: #FEF3C7;
+  --bg-tertiary: #F2EEE3;
+  --bg-accent-subtle: #FDF0D5;
   
-  --text-primary: #1C1917;
-  --text-secondary: #57534E;    /* stone-600 - mais escuro para contraste */
-  --text-muted: #78716C;         /* stone-500 - mais visível */
+  --text-primary: #242321;
+  --text-secondary: #6D6860;
+  --text-muted: #AAA69B;
   --text-on-accent: #FFFFFF;
   
-  --border-primary: #E7E5E4;    /* stone-200 - agora visível */
-  --border-strong: #D6D3D1;     /* stone-300 */
+  --border-primary: #E8E0D0;
+  --border-strong: #D6CFC0;
   
-  /* Acentos - pôr do sol editorial */
-  --accent-primary: #7C3AED;    /* violet-600 - sofisticado, não corporate */
-  --accent-primary-hover: #6D28D9;
-  --accent-primary-light: #EDE9FE; /* violet-100 */
-  --accent-secondary: #F59E0B;  /* amber-500 - quente, complementar */
-  --accent-tertiary: #EC4899;   /* pink-500 - para gradientes */
-  --accent-danger: #E11D48;     /* rose-600 */
-  --accent-warning: #F59E0B;
-  --accent-rating: #F59E0B;     /* amber mantém */
-  --accent-success: #059669;    /* emerald-600 - mais profundo */
+  /* Acentos Arcade */
+  --accent-primary: #D94F3D;
+  --accent-primary-hover: #C43A28;
+  --accent-primary-light: #FDE8E5;
+  --accent-secondary: #287C78;
+  --accent-tertiary: #E5A03B;
+  --accent-danger: #D94F3D;
+  --accent-warning: #E5A03B;
+  --accent-rating: #E5A03B;
+  --accent-success: #287C78;
 
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-pill: 999px;
-  --shadow-sm: 0 1px 3px rgba(28,25,23,0.06), 0 1px 2px rgba(28,25,23,0.04);
-  --shadow-md: 0 4px 12px rgba(28,25,23,0.08), 0 2px 4px rgba(28,25,23,0.04);
-  --shadow-lg: 0 16px 24px rgba(28,25,23,0.10), 0 4px 8px rgba(28,25,23,0.06);
+  --shadow-sm: 0 1px 3px rgba(36,35,33,0.06);
+  --shadow-md: 0 8px 24px rgba(36,35,33,0.08);
+  --shadow-lg: 0 16px 32px rgba(36,35,33,0.10);
 }
 
 [data-theme="dark"] {
-  --bg-primary: #0C0A09;        /* stone-950 - quente, não azul */
-  --bg-secondary: #1C1917;      /* stone-900 */
-  --bg-tertiary: #292524;       /* stone-800 */
-  --bg-accent-subtle: #1C1917;
+  --bg-primary: #171817;
+  --bg-secondary: #242321;
+  --bg-tertiary: #383837;
+  --bg-accent-subtle: #242321;
   
-  --text-primary: #FAFAF9;      /* stone-50 - quente */
-  --text-secondary: #A8A29E;    /* stone-400 */
-  --text-muted: #78716C;        /* stone-500 */
+  --text-primary: #F2EEE3;
+  --text-secondary: #AAA69B;
+  --text-muted: #6D6860;
   --text-on-accent: #FFFFFF;
   
-  --border-primary: #292524;    /* stone-800 */
-  --border-strong: #44403C;     /* stone-700 */
+  --border-primary: #383837;
+  --border-strong: #6D6860;
   
-  --accent-primary: #8B5CF6;    /* violet-500 - luminoso no escuro */
-  --accent-primary-hover: #A78BFA;
-  --accent-primary-light: #2E1065;
-  --accent-secondary: #FBBF24;  /* amber-400 */
-  --accent-tertiary: #F472B6;
-  --accent-danger: #FB7185;
-  --accent-warning: #FBBF24;
-  --accent-rating: #FBBF24;
-  --accent-success: #34D399;
+  --accent-primary: #E35B47;
+  --accent-primary-hover: #D94F3D;
+  --accent-primary-light: #3A201C;
+  --accent-secondary: #3D9993;
+  --accent-tertiary: #E8B648;
+  --accent-danger: #E35B47;
+  --accent-warning: #E8B648;
+  --accent-rating: #E8B648;
+  --accent-success: #3D9993;
 
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
   --shadow-md: 0 8px 16px rgba(0,0,0,0.5);

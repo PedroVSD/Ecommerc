@@ -19,13 +19,13 @@ function showHeroSlide(n) {
   dots.forEach(d => d.classList.remove('active'));
   if (slides[heroIndex]) slides[heroIndex].classList.add('active');
   if (dots[heroIndex]) dots[heroIndex].classList.add('active');
-  // Anima barra de progresso
+  // Anima barra de progresso — 10s conforme carrossel dinâmico
   const bar = document.querySelector('.hero-progress-bar');
   if (bar) {
     bar.style.transition = 'none';
     bar.style.width = '0%';
     void bar.offsetWidth;
-    bar.style.transition = 'width 4.5s linear';
+    bar.style.transition = 'width 10s linear';
     bar.style.width = '100%';
   }
 }
@@ -49,7 +49,7 @@ function startAutoSlide() {
   autoSlideInterval = setInterval(() => {
     heroIndex++;
     showHeroSlide(heroIndex);
-  }, 4500);
+  }, 10000);
 }
 
 function resetAutoSlide() {

@@ -1,56 +1,57 @@
-<article class="card">
+<article class="card card--paleta1">
   <div class="card-image-wrapper">
-    <a href="{{ route('products.detail', { id: id }) }}">
+    <a href="{{ route('products.detail', { id: id }) }}" aria-label="{{ title }}">
       <img src="{{ image && image.startsWith('http') ? image : asset('uploads/' + (image || 'default.png')) }}" 
-           alt="{{ title }}">
+           alt="{{ title }}" loading="lazy">
     </a>
-    
+
+    {{-- Lista de desejos — canto superior esquerdo, dentro do card (sobre a imagem) --}}
+    <form action="{{ route('wishlist.toggle', { id: id }) }}" method="POST" class="wishlist-form-card wishlist-overlay-tl" title="{{ inWishlist ? 'Remover dos favoritos' : 'Adicionar aos favoritos' }}">
+      {{ csrfField() }}
+      <button type="submit" class="wishlist-btn-card {{ inWishlist ? 'active' : '' }}" aria-label="{{ inWishlist ? 'Remover dos favoritos' : 'Adicionar aos favoritos' }}">
+        <i class="{{ inWishlist ? 'fa-solid' : 'fa-regular' }} fa-heart"></i>
+      </button>
+    </form>
+
     @if(discount)
       <span class="discount-badge">-{{ discount }}%</span>
     @endif
 
-    <form action="{{ route('wishlist.toggle', { id: id }) }}" method="POST" class="wishlist-form">
-      {{ csrfField() }}
-      <button type="submit" class="wishlist-btn {{ inWishlist ? 'active' : '' }}" title="{{ inWishlist ? 'Remover da wishlist' : 'Adicionar à wishlist' }}" aria-label="Wishlist">
-        <i class="{{ inWishlist ? 'fa-solid' : 'fa-regular' }} fa-heart"></i>
-      </button>
-    </form>
-  </div>
-  
-  <div class="card-content">
-    <h3>
-      <a href="{{ route('products.detail', { id: id }) }}" style="text-decoration: none; color: inherit;">
-        {{ title }}
-      </a>
-    </h3>
-    <p class="plataforma">{{ platform }}</p>
-    
-    <div class="rating">
-      <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-    </div>
-  
-    <div class="price-row">
-      @if(oldPrice)
-        <span class="old-price">R$ {{ oldPrice }}</span>
-      @endif
-      <p class="preco">R$ {{ price }}</p>
-    </div>
-
-    <div class="card-actions">
-      
-      <a href="{{ route('products.detail', { id: id }) }}" class="comprar" style="text-decoration: none;">
-        COMPRAR
-      </a>
-
-      <form action="{{ route('cart.add') }}" method="POST" class="ajax-cart-form">
+    {{-- Ações sobre a imagem — logo acima da divisão foto/rodapé, lado direito, lado a lado --}}
+    <div class="card-image-actions">
+      <form action="{{ route('cart.add') }}" method="POST" class="ajax-cart-form" title="Adicionar ao carrinho">
         {{ csrfField() }}
         <input type="hidden" name="productId" value="{{ id }}">
-        <button type="submit" class="carrinho-btn premium-cart" title="Adicionar ao carrinho" aria-label="Adicionar ao carrinho">
+        <button type="submit" class="carrinho-btn overlay-cart" aria-label="Adicionar ao carrinho">
           <i class="fa-solid fa-bag-shopping"></i>
         </button>
       </form>
 
+      <a href="{{ route('products.detail', { id: id }) }}" class="comprar overlay-comprar" aria-label="Comprar {{ title }}">
+        COMPRAR
+      </a>
     </div>
+  </div>
+  
+  <div class="card-content">
+    {{-- Título uppercase estilo Paleta 1 — idêntico à imagem --}}
+    <h3 class="card-title">
+      <a href="{{ route('products.detail', { id: id }) }}">
+        {{ title }}
+      </a>
+    </h3>
 
+    {{-- Linha de preço idêntica à Image 1: R$ preço • R$ antigo riscado • badge amarelo --}}
+    <div class="price-row">
+      <div class="price-main">
+        <span class="preco">R$ {{ price }}</span>
+        @if(oldPrice)
+          <span class="old-price">R$ {{ oldPrice }}</span>
+        @endif
+        @if(discount)
+          <span class="price-discount">-{{ discount }}%</span>
+        @endif
+      </div>
+    </div>
   </div>
 </article>
