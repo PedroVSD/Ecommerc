@@ -1,74 +1,128 @@
-/* Tipografia Senior - Inter + Instrument Sans + JetBrains para números */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
-
 /* =======================================================
-   DESIGN TOKENS - Moderno, Quente e Sofisticado (2026)
+   DESIGN SYSTEM — AINDA GAMES / GRID_01
+   Moderna, elegante, tecnológica, premium
+   Geometria reta • Grid • Tipografia • Contraste
+   Light & Dark intencionais — não apenas inversão
    ======================================================= */
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Sans:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap');
+
 :root {
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  /* Tipografia */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-display: 'Instrument Sans', 'Inter', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  /* === PALETA 1 — ARCADE RETRÔ (global) === */
-  --bg-primary: #FFFDF7;
+  /* Geometria — reta, mínima */
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-pill: 999px; /* deprecated — manter apenas para não quebrar, mas não usar em novos componentes */
+
+  /* Grid */
+  --grid-max: 1280px;
+  --grid-gutter: 24px;
+  --header-h: 64px;
+
+  /* --- LIGHT — claro intencional, limpo, editorial --- */
+  --bg-primary: #F2F2F3;
   --bg-secondary: #FFFFFF;
-  --bg-tertiary: #F2EEE3;
-  --bg-accent-subtle: #FDF0D5;
-  
-  --text-primary: #242321;
-  --text-secondary: #6D6860;
-  --text-muted: #AAA69B;
-  --text-on-accent: #FFFFFF;
-  
-  --border-primary: #E8E0D0;
-  --border-strong: #D6CFC0;
-  
-  /* Acentos Arcade */
-  --accent-primary: #D94F3D;
-  --accent-primary-hover: #C43A28;
-  --accent-primary-light: #FDE8E5;
-  --accent-secondary: #287C78;
-  --accent-tertiary: #E5A03B;
-  --accent-danger: #D94F3D;
-  --accent-warning: #E5A03B;
-  --accent-rating: #E5A03B;
-  --accent-success: #287C78;
+  --bg-tertiary: #E8E8EA;
+  --bg-hover: #EFEFF1;
+  --bg-accent-subtle: #E8EEFF;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-pill: 999px;
-  --shadow-sm: 0 1px 3px rgba(36,35,33,0.06);
-  --shadow-md: 0 8px 24px rgba(36,35,33,0.08);
-  --shadow-lg: 0 16px 32px rgba(36,35,33,0.10);
+  --text-primary: #0A0A0B;
+  --text-secondary: #5E5E63;
+  --text-muted: #8E8E93;
+  --text-on-accent: #FFFFFF;
+
+  --border-primary: #E1E1E3;
+  --border-strong: #C9C9CC;
+  --border-accent: #0F62FE;
+
+  /* Acentos — tecnológico, contido */
+  --accent-primary: #0F62FE;
+  --accent-primary-hover: #0043CE;
+  --accent-primary-light: #E8EEFF;
+  --accent-secondary: #0A0A0B;
+  --accent-secondary-hover: #2A2A2E;
+  --accent-danger: #DA1E28;
+  --accent-success: #0E7A3A;
+  --accent-warning: #FF832B;
+  --accent-rating: #FFB000;
+  --accent-tertiary: #FF832B;
+
+  /* Sombras — mínimas, nítidas (evitar excesso) */
+  --shadow-none: none;
+  --shadow-xs: 0 1px 0 rgba(10,10,11,0.06);
+  --shadow-sm: 0 1px 2px rgba(10,10,11,0.06);
+  --shadow-md: 0 4px 12px rgba(10,10,11,0.08);
+  --shadow-lg: 0 8px 24px rgba(10,10,11,0.10);
+  /* compat */
+  --shadow-sm-compat: var(--shadow-sm);
+
+  /* Aliases compat paleta-home-test */
+  --color-background: var(--bg-primary);
+  --color-surface: var(--bg-secondary);
+  --color-surface-hover: var(--bg-hover);
+  --color-text: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-primary: var(--accent-primary);
+  --color-primary-hover: var(--accent-primary-hover);
+  --color-secondary: var(--accent-secondary);
+  --color-secondary-hover: var(--accent-secondary-hover);
+  --color-accent: var(--accent-tertiary);
+  --color-border: var(--border-primary);
+  --color-discount: var(--accent-danger);
+  --card-radius: var(--radius-sm);
 }
 
+/* --- DARK — escuro sofisticado, intencional, não só invertido --- */
 [data-theme="dark"] {
-  --bg-primary: #171817;
-  --bg-secondary: #242321;
-  --bg-tertiary: #383837;
-  --bg-accent-subtle: #242321;
-  
-  --text-primary: #F2EEE3;
-  --text-secondary: #AAA69B;
-  --text-muted: #6D6860;
-  --text-on-accent: #FFFFFF;
-  
-  --border-primary: #383837;
-  --border-strong: #6D6860;
-  
-  --accent-primary: #E35B47;
-  --accent-primary-hover: #D94F3D;
-  --accent-primary-light: #3A201C;
-  --accent-secondary: #3D9993;
-  --accent-tertiary: #E8B648;
-  --accent-danger: #E35B47;
-  --accent-warning: #E8B648;
-  --accent-rating: #E8B648;
-  --accent-success: #3D9993;
+  --bg-primary: #0A0A0B;
+  --bg-secondary: #141416;
+  --bg-tertiary: #1E1E20;
+  --bg-hover: #252528;
+  --bg-accent-subtle: #111A33;
 
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
-  --shadow-md: 0 8px 16px rgba(0,0,0,0.5);
-  --shadow-lg: 0 16px 32px rgba(0,0,0,0.6);
+  --text-primary: #F5F5F7;
+  --text-secondary: #A1A1A6;
+  --text-muted: #6E6E73;
+  --text-on-accent: #FFFFFF;
+
+  --border-primary: #232326;
+  --border-strong: #38383A;
+  --border-accent: #4C8DFF;
+
+  --accent-primary: #4C8DFF;
+  --accent-primary-hover: #78A9FF;
+  --accent-primary-light: #102040;
+  --accent-secondary: #F5F5F7;
+  --accent-secondary-hover: #E8E8EA;
+  --accent-danger: #FF3B30;
+  --accent-success: #30D158;
+  --accent-warning: #FF9F0A;
+  --accent-rating: #FFD60A;
+  --accent-tertiary: #FF9F0A;
+
+  --shadow-xs: 0 1px 0 rgba(0,0,0,0.4);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.5);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.45);
+  --shadow-lg: 0 16px 40px rgba(0,0,0,0.6);
+
+  --color-background: var(--bg-primary);
+  --color-surface: var(--bg-secondary);
+  --color-surface-hover: var(--bg-hover);
+  --color-text: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-primary: var(--accent-primary);
+  --color-primary-hover: var(--accent-primary-hover);
+  --color-secondary: var(--accent-secondary);
+  --color-secondary-hover: var(--accent-secondary-hover);
+  --color-accent: var(--accent-tertiary);
+  --color-border: var(--border-primary);
+  --color-discount: var(--accent-danger);
 }

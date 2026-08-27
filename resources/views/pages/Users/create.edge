@@ -14,15 +14,15 @@
     .auth-promo h1 { font-family: var(--font-display); font-size: 2.3rem; line-height: 1.15; font-weight: 800; position: relative; }
     .auth-promo h1 u { text-decoration: none; background: linear-gradient(90deg,#F59E0B,#EC4899); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
     .auth-card { display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--bg-primary); }
-    .auth-form { width: 100%; max-width: 440px; background: var(--bg-secondary); border: 1px solid var(--border-primary); border-radius: 16px; padding: 24px; box-shadow: var(--shadow-md); }
+    .auth-form { width: 100%; max-width: 440px; background: var(--bg-secondary); border: 1px solid var(--border-primary); border-radius: var(--radius-xs); padding: 20px; }
     .auth-theme-wrap .theme-toggle-header { display: flex !important; }
     @media (max-width: 900px) { .auth-page { grid-template-columns: 1fr; } .auth-promo { display: none; } }
   </style>
 </head>
 <body>
-  <div style="position:fixed; top:16px; left:16px; z-index:20; display:flex; gap:10px;">
-    <a href="{{ route('home') }}" style="width:42px; height:42px; border-radius:50%; background:var(--bg-secondary); border:1px solid var(--border-primary); color:var(--text-primary); display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:var(--shadow-sm);" title="Home"><i class="fa-solid fa-house"></i></a>
-    <button id="auth-theme-toggle2" aria-label="Tema" style="width:42px; height:42px; border-radius:50%; background:var(--bg-secondary); border:1px solid var(--border-primary); color:var(--text-secondary); display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:var(--shadow-sm);">
+  <div style="position:fixed; top:16px; left:16px; z-index:20; display:flex; gap:8px;">
+    <a href="{{ route('home') }}" style="width:40px; height:40px; border-radius:var(--radius-xs); background:var(--bg-secondary); border:1px solid var(--border-primary); color:var(--text-primary); display:flex; align-items:center; justify-content:center; text-decoration:none;" title="Home"><i class="fa-solid fa-house"></i></a>
+    <button id="auth-theme-toggle2" aria-label="Tema" style="width:40px; height:40px; border-radius:var(--radius-xs); background:var(--bg-secondary); border:1px solid var(--border-primary); color:var(--text-secondary); display:flex; align-items:center; justify-content:center; cursor:pointer;">
       <span class="auth-sun2"><i class="fa-solid fa-sun"></i></span>
       <span class="auth-moon2" style="display:none;"><i class="fa-solid fa-moon"></i></span>
     </button>
@@ -44,27 +44,27 @@
   <main class="auth-page">
     <section class="auth-promo">
       <div style="position: relative; max-width:520px;">
-        <div style="display:inline-flex; gap:8px; align-items:center; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.18); padding:6px 12px; border-radius:999px; font-size:0.75rem; backdrop-filter:blur(8px);">
-          <span style="width:8px; height:8px; border-radius:999px; background:#34D399; box-shadow:0 0 0 4px rgba(52,211,153,0.25);"></span> 30 segundos • Sem cartão
+        <div style="display:inline-flex; gap:8px; align-items:center; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.15); padding:6px 10px; border-radius:var(--radius-xs); font-size:0.70rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;">
+          <span style="width:8px; height:8px; background:#34D399; border:1px solid #34D399;"></span> 30 segundos • Sem cartão
         </div>
         <h1>Vem aproveitar<br>os melhores preços.<br><u>Vai jogando.</u></h1>
         <p style="color:rgba(255,255,255,0.85); margin-top:10px;">Crie sua conta e ganhe cupom de boas-vindas. Wishlist, histórico e checkout Stripe em 1 clique.</p>
         <div style="margin-top:16px; display:grid; gap:10px;">
-          <div style="display:flex; gap:10px; align-items:center; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:10px 12px;">
-            <span style="width:32px; height:32px; border-radius:999px; background:rgba(255,255,255,0.12); display:grid; place-items:center;"><i class="fa-solid fa-heart"></i></span>
+          <div style="display:flex; gap:10px; align-items:center; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:var(--radius-xs); padding:10px 12px;">
+            <span style="width:32px; height:32px; border-radius:var(--radius-xs); background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.15); display:grid; place-items:center;"><i class="fa-solid fa-heart"></i></span>
             <div><div style="font-weight:700; font-size:0.85rem;">Wishlist e carrinho salvos</div><div style="font-size:0.75rem; opacity:0.8;">Sincroniza em todos os dispositivos</div></div>
           </div>
-          <div style="display:flex; gap:10px; align-items:center; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:10px 12px;">
-            <span style="width:32px; height:32px; border-radius:999px; background:rgba(255,255,255,0.12); display:grid; place-items:center;"><i class="fa-solid fa-clock-rotate-left"></i></span>
+          <div style="display:flex; gap:10px; align-items:center; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:var(--radius-xs); padding:10px 12px;">
+            <span style="width:32px; height:32px; border-radius:var(--radius-xs); background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.15); display:grid; place-items:center;"><i class="fa-solid fa-clock-rotate-left"></i></span>
             <div><div style="font-weight:700; font-size:0.85rem;">Histórico e cupons</div><div style="font-size:0.75rem; opacity:0.8;">BEMVINDO10 já na sua conta</div></div>
           </div>
-          <div style="display:flex; gap:10px; align-items:center; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:10px 12px;">
-            <span style="width:32px; height:32px; border-radius:999px; background:rgba(255,255,255,0.12); display:grid; place-items:center;"><i class="fa-solid fa-shield-halved"></i></span>
+          <div style="display:flex; gap:10px; align-items:center; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:var(--radius-xs); padding:10px 12px;">
+            <span style="width:32px; height:32px; border-radius:var(--radius-xs); background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.15); display:grid; place-items:center;"><i class="fa-solid fa-shield-halved"></i></span>
             <div><div style="font-weight:700; font-size:0.85rem;">Checkout seguro Stripe</div><div style="font-size:0.75rem; opacity:0.8;">Pix, cartão e boleto • 7 dias reembolso</div></div>
           </div>
         </div>
         <div style="margin-top:16px; display:flex; gap:8px; align-items:center; font-size:0.75rem; opacity:0.9;">
-          <img src="https://i.pravatar.cc/100?img=32" alt="avatar" style="width:28px; height:28px; border-radius:999px;">
+          <img src="https://i.pravatar.cc/100?img=32" alt="avatar" style="width:28px; height:28px; border-radius:var(--radius-xs);">
           <span>“Criei em segundos e já usei o cupom.” — <strong>Rafael • 5<i class="fa-solid fa-star" style="color:#FBBF24"></i></strong></span>
         </div>
       </div>
@@ -80,10 +80,10 @@
           {{ csrfField() }}
 
           @if(flashMessages.has('error'))
-            <div style="background: color-mix(in srgb, var(--accent-danger) 10%, transparent); border:1px solid var(--accent-danger); color:var(--accent-danger); padding:10px; border-radius:10px; margin-bottom:12px; font-size:0.9rem; text-align:center;">{{ flashMessages.get('error') }}</div>
+            <div style="background: color-mix(in srgb, var(--accent-danger) 10%, transparent); border:1px solid var(--accent-danger); color:var(--accent-danger); padding:10px; border-radius: var(--radius-xs); margin-bottom:12px; font-size:0.9rem; text-align:center;">{{ flashMessages.get('error') }}</div>
           @endif
           @if(flashMessages.has('errors'))
-            <div style="background: color-mix(in srgb, var(--accent-danger) 10%, transparent); border:1px solid var(--accent-danger); color:var(--accent-danger); padding:10px; border-radius:10px; margin-bottom:12px; font-size:0.85rem;">
+            <div style="background: color-mix(in srgb, var(--accent-danger) 10%, transparent); border:1px solid var(--accent-danger); color:var(--accent-danger); padding:10px; border-radius: var(--radius-xs); margin-bottom:12px; font-size:0.85rem;">
               @each(key in Object.keys(flashMessages.get('errors')))
                 @each(msg in flashMessages.get('errors')[key])
                   <div>• {{ msg }}</div>
@@ -145,7 +145,7 @@
             @end
           </div>
 
-          <button type="submit" class="btn-submit" style="border-radius:999px; padding:12px; font-weight:700; width:100%;">Vai criando — entrar direto</button>
+          <button type="submit" class="btn-submit" style="border-radius:var(--radius-xs); padding:12px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; width:100%;">Vai criando — entrar direto</button>
           <p style="text-align:center; font-size:0.85rem; margin-top:10px; color:var(--text-secondary);">Já tem conta? <a href="{{ route('auth.showLogin') }}" style="color:var(--accent-primary); font-weight:600; text-decoration:none;">Entrar</a></p>
         </form>
       </div>

@@ -1,54 +1,90 @@
 /* =======================================================
-   RESET CSS - Normalização Base
+   RESET — Base geométrica, tipográfica, consistente
    ======================================================= */
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
 body {
-  font-family: 'Poppins', 'Instrument Sans', sans-serif;
+  font-family: var(--font-sans);
   background-color: var(--bg-primary);
   color: var(--text-primary);
   min-height: 100vh;
   overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.01em;
 }
 
-/* Remove estilos padrão de listas */
-ul, ol {
-  list-style: none;
+/* Hierarquia tipográfica */
+h1, h2, h3, h4, .section-title, .title, .game-title-public {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-weight: 700;
 }
 
-/* Remove decoração padrão de links */
-a {
-  text-decoration: none;
-  color: inherit;
+h1 { font-size: 2rem; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.05rem; }
+
+p, li, label, input, textarea, select, button {
+  font-family: var(--font-sans);
 }
 
-/* Remove estilos padrão de botões */
+small, .muted, .text-muted {
+  color: var(--text-muted);
+}
+
+/* Remove estilos padrão */
+ul, ol { list-style: none; }
+a { text-decoration: none; color: inherit; }
 button {
   border: none;
   background: none;
   font-family: inherit;
   cursor: pointer;
 }
+img { max-width: 100%; display: block; }
+input, textarea, select { font: inherit; }
 
-/* Melhora renderização de imagens */
-img {
-  max-width: 100%;
-  display: block;
+/* Foco acessível — linha reta, sem glow excessivo */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
 }
 
-/* Remove spin buttons de inputs numéricos */
+/* Seleção */
+::selection {
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Remove spin */
 input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-input[type="number"] {
-  -moz-appearance: textfield;
-  appearance: textfield;
-}
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { appearance: textfield; }

@@ -7,12 +7,12 @@
 <style>
 .theme-toggle-header {
   width: 40px; height: 40px;
-  border-radius: 50%;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--border-primary);
-  background: var(--bg-tertiary);
+  background: var(--bg-secondary);
   color: var(--text-secondary);
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; transition: all 0.2s;
+  display: grid; place-items: center;
+  cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease;
   flex-shrink: 0;
 }
 .theme-toggle-header:hover { background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-strong); }

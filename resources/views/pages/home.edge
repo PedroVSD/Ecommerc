@@ -25,7 +25,7 @@
             <div class="indie-slide-bg" style="background-image:url('{{ item.image }}')"></div>
             <div class="indie-slide-overlay"></div>
             <div class="indie-slide-content">
-              <span class="badge-new" style="background:var(--accent-primary); color:white; padding:4px 8px; border-radius:4px; font-size:0.65rem; font-weight:800; letter-spacing:0.06em;">EM DESTAQUE</span>
+              <span class="badge-new" style="background:var(--accent-primary); color:var(--text-on-accent); padding:4px 8px; border-radius:var(--radius-xs); font-size:0.62rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; border:1px solid var(--accent-primary);">EM DESTAQUE</span>
               <h3>{{ item.title }}</h3>
               <p>{{ item.description }}</p>
               <div class="indie-slide-actions">
@@ -110,7 +110,7 @@
           <h2 class="section-title" style="margin:0;">🔥 Ofertas Imperdíveis</h2>
           <p style="margin:4px 0 0; color:var(--text-secondary); font-size:0.85rem;">Até 30% OFF • Estoque limitado</p>
         </div>
-        <a href="{{ route('products.search.tela', {}, { qs: { sort: 'price_asc' } }) }}" class="ver-todos" style="background:var(--bg-tertiary); padding:6px 12px; border-radius:999px; border:1px solid var(--border-primary); font-size:0.8rem;">Ver todas <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="{{ route('products.search.tela', {}, { qs: { sort: 'price_asc' } }) }}" class="ver-todos" style="background:var(--bg-secondary); padding:6px 10px; border-radius:var(--radius-xs); border:1px solid var(--border-primary); font-size:0.72rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;">Ver todas <i class="fa-solid fa-arrow-right"></i></a>
       </div>
       <div class="products-grid" id="ofertas">
         @each(product in ofertas)
@@ -141,7 +141,7 @@
           <h2 class="section-title" style="margin:0;">🚀 Mais Vendidos</h2>
           <p style="margin:4px 0 0; color:var(--text-secondary); font-size:0.85rem;">Os favoritos da comunidade</p>
         </div>
-        <a href="{{ route('products.search.tela', {}, { qs: { sort: 'latest' } }) }}" class="ver-todos" style="background:var(--bg-tertiary); padding:6px 12px; border-radius:999px; border:1px solid var(--border-primary); font-size:0.8rem;">Ver todas <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="{{ route('products.search.tela', {}, { qs: { sort: 'latest' } }) }}" class="ver-todos" style="background:var(--bg-secondary); padding:6px 10px; border-radius:var(--radius-xs); border:1px solid var(--border-primary); font-size:0.72rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;">Ver todas <i class="fa-solid fa-arrow-right"></i></a>
       </div>
       <div class="products-grid" id="maisVendidos">
         @each(product in maisVendidos)
@@ -163,7 +163,7 @@
           <h2 class="section-title" style="margin:0;">✨ Lançamentos</h2>
           <p style="margin:4px 0 0; color:var(--text-secondary); font-size:0.85rem;">Novidades que acabaram de chegar</p>
         </div>
-        <a href="{{ route('products.search.tela', {}, { qs: { sort: 'latest' } }) }}" class="ver-todos" style="background:var(--bg-tertiary); padding:6px 12px; border-radius:999px; border:1px solid var(--border-primary); font-size:0.8rem;">Ver todas <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="{{ route('products.search.tela', {}, { qs: { sort: 'latest' } }) }}" class="ver-todos" style="background:var(--bg-secondary); padding:6px 10px; border-radius:var(--radius-xs); border:1px solid var(--border-primary); font-size:0.72rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;">Ver todas <i class="fa-solid fa-arrow-right"></i></a>
       </div>
       <div class="products-grid">
         @each(product in lancamentos)
@@ -186,7 +186,7 @@
           <h2 class="section-title" style="margin:0;">⭐ Mais Avaliados</h2>
           <p style="margin:4px 0 0; color:var(--text-secondary); font-size:0.85rem;">Aprovados pela comunidade</p>
         </div>
-        <span style="background:var(--accent-rating); color:white; padding:4px 10px; border-radius:999px; font-size:0.75rem; font-weight:700;"><i class="fa-solid fa-star"></i> Top 4</span>
+        <span style="background:var(--accent-rating); color:white; padding:4px 8px; border-radius:var(--radius-xs); font-size:0.70rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; border:1px solid var(--accent-rating);"><i class="fa-solid fa-star"></i> Top 4</span>
       </div>
       <div class="products-grid">
         @each(product in maisAvaliados)

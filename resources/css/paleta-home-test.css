@@ -1,48 +1,22 @@
-/* PALETA 1 ARCADE — global (site todo). Tokens em _variables.css + template exato enviado */
+/* =======================================================
+   GRID_01 — Loja de Jogos Premium, Geometria Reta
+   Paleta unificada • Tipografia • Grid • Bordas definidas
+   Evita: border-radius excessivo, sombras, gradientes, pill
+   ======================================================= */
 @import url('./_variables.css');
 
-/* =========================================================
-   VARIÁVEIS EXATAS DO TEMPLATE ENVIADO — idêntico
-   ========================================================= */
-:root {
-  --color-background: #F4F0E6;
-  --color-surface: #FFFDF7;
-  --color-surface-hover: #F8F4EA;
-  --color-text: #242321;
-  --color-text-secondary: #6D6860;
-  --color-text-muted: #8A857B;
-  --color-primary: #D94F3D;
-  --color-primary-hover: #C74332;
-  --color-secondary: #287C78;
-  --color-secondary-hover: #216B68;
-  --color-accent: #E5A83B;
-  --color-border: #D8D1C3;
-  --color-discount: #D94F3D;
-  --card-radius: 10px;
-}
-[data-theme="dark"] {
-  --color-background: #171817;
-  --color-surface: #222522;
-  --color-surface-hover: #292D29;
-  --color-text: #F2EEE3;
-  --color-text-secondary: #AAA69B;
-  --color-text-muted: #858278;
-  --color-primary: #E35B47;
-  --color-primary-hover: #F06A56;
-  --color-secondary: #3D9993;
-  --color-secondary-hover: #4BAAA4;
-  --color-accent: #E8B64B;
-  --color-border: #383B37;
-  --color-discount: #E35B47;
+/* Base */
+body {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
 }
 
-/* Fundo idêntico ao template */
-body { background-color: var(--color-background) !important; color: var(--color-text) !important; }
+/* Header — reto, borda 1px, sem glass, sem pill */
 header {
   background: var(--bg-secondary) !important;
   border-bottom: 1px solid var(--border-primary) !important;
-  height: 64px !important;
-  padding: 0 24px !important;
+  height: var(--header-h) !important;
+  padding: 0 var(--grid-gutter) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -51,9 +25,9 @@ header {
   backdrop-filter: none !important;
 }
 .header-left { flex: 0 0 auto !important; display: flex !important; align-items: center !important; gap: 12px !important; }
-.logo-link img, #logo-image { height: 40px !important; width: auto !important; }
+.logo-link img, #logo-image { height: 28px !important; width: auto !important; }
 
-/* ===== BARRA DE PESQUISA — idêntica à Paleta 1 (Image 1) ===== */
+/* Busca — retangular 2px, borda definida, centralizada */
 .search-container-relative {
   flex: 1 !important;
   max-width: 640px !important;
@@ -63,142 +37,305 @@ header {
   justify-content: center !important;
   position: relative !important;
 }
-.search-container-relative .search-form {
-  width: 100% !important;
-  max-width: 600px !important;
-  margin: 0 !important;
-}
+.search-container-relative .search-form { width: 100% !important; max-width: 560px !important; margin: 0 !important; }
 .search-input-wrapper {
   display: flex !important;
   align-items: center !important;
   width: 100% !important;
   height: 40px !important;
   background: var(--bg-tertiary) !important;
-  border: 1px solid transparent !important;
-  border-radius: 8px !important;
+  border: 1px solid var(--border-primary) !important;
+  border-radius: var(--radius-xs) !important;
   padding: 0 4px 0 0 !important;
-  transition: all 0.2s ease !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease !important;
   overflow: hidden !important;
 }
 .search-input-wrapper:focus-within {
   background: var(--bg-secondary) !important;
   border-color: var(--accent-primary) !important;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 14%, transparent) !important;
+  box-shadow: none !important;
 }
 .search-input-wrapper input {
   flex: 1 !important;
   border: none !important;
   background: transparent !important;
   padding: 10px 14px !important;
-  font-size: 0.88rem !important;
+  font-size: 0.875rem !important;
   color: var(--text-primary) !important;
   outline: none !important;
   font-family: var(--font-sans) !important;
+  letter-spacing: -0.01em !important;
 }
-.search-input-wrapper input::placeholder {
-  color: var(--text-muted) !important;
-  font-weight: 500 !important;
-}
+.search-input-wrapper input::placeholder { color: var(--text-muted) !important; font-weight: 400 !important; }
 .search-icon-button {
   flex-shrink: 0 !important;
-  width: 36px !important;
-  height: 36px !important;
+  width: 32px !important;
+  height: 32px !important;
   display: grid !important;
   place-items: center !important;
   background: transparent !important;
   border: none !important;
-  border-radius: 6px !important;
+  border-radius: var(--radius-xs) !important;
   color: var(--text-secondary) !important;
   cursor: pointer !important;
-  transition: all 0.15s !important;
 }
-.search-icon-button:hover { color: var(--accent-primary) !important; background: color-mix(in srgb, var(--accent-primary) 8%, transparent) !important; }
-.search-icon-button svg { width: 18px !important; height: 18px !important; }
+.search-icon-button:hover { color: var(--accent-primary) !important; background: var(--bg-accent-subtle) !important; }
+.search-icon-button svg { width: 16px !important; height: 16px !important; }
 .search-dropdown {
-  border-radius: 8px !important;
+  border-radius: var(--radius-xs) !important;
   border: 1px solid var(--border-primary) !important;
-  box-shadow: 0 12px 32px rgba(0,0,0,0.12) !important;
+  box-shadow: var(--shadow-md) !important;
   background: var(--bg-secondary) !important;
+  margin-top: 6px !important;
 }
-[data-theme="dark"] .search-dropdown { box-shadow: 0 12px 32px rgba(0,0,0,0.45) !important; }
 
-/* Remove espaço vazio entre main e footer */
+/* Botões globais — retos, hierarquia clara, sem pill */
+.btn, .btn-primary, .btn-secondary,
+.promo-card a, .related-nav button,
+.login-link, .header-right .login-link {
+  border-radius: var(--radius-xs) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  font-size: 0.78rem !important;
+}
+.btn, .btn-primary { background: var(--accent-primary) !important; color: var(--text-on-accent) !important; border: 1px solid var(--accent-primary) !important; }
+.btn:hover, .btn-primary:hover { background: var(--accent-primary-hover) !important; border-color: var(--accent-primary-hover) !important; }
+.btn-secondary, .related-nav button {
+  background: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-primary) !important;
+}
+.btn-secondary:hover, .related-nav button:hover { background: var(--bg-tertiary) !important; border-color: var(--border-strong) !important; }
+
+/* Espaçamento footer/main */
 main, .home-container, .detail-layout, .related-carousel-section { margin-bottom: 0 !important; }
 main.home-container { padding-bottom: 0 !important; }
-.newsletter-premium { margin-bottom: 0 !important; padding-bottom: 24px !important; }
 footer, .site-footer { margin-top: 0 !important; }
 
-/* Botões globais — quadrado 8px */
-.btn, .btn-primary, .btn-secondary, .promo-card a, .related-nav button, .login-link, .header-right .login-link { border-radius: 8px !important; font-weight: 800 !important; letter-spacing: 0.02em !important; }
-.btn, .btn-primary { background: var(--color-primary) !important; color: white !important; border: 1px solid var(--color-primary) !important; }
-.btn:hover, .btn-primary:hover { background: var(--color-primary-hover) !important; border-color: var(--color-primary-hover) !important; }
-.btn-secondary, .related-nav button { background: var(--color-surface) !important; color: var(--color-text) !important; border: 1px solid var(--color-border) !important; }
-.promo-card a { background: white !important; color: #242321 !important; border: none !important; padding: 7px 12px !important; border-radius: 6px !important; font-size: 0.7rem !important; font-weight: 900 !important; }
-.promo-card.mustard a { background: white !important; color: #242321 !important; }
+/* =======================================================
+   HERO — geometria grid, sem bordas arredondadas, editorial
+   ======================================================= */
+.hero-container { display: none !important; } /* mantido oculto; indie-hero é o hero atual */
 
-/* ===== HERO INDIE LAYOUT ===== */
-.hero-container { display: none !important; }
-.indie-hero { max-width: 1200px; margin: 0 auto; padding: 18px 24px 0; display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: stretch; }
-.indie-hero-center { position: relative; border-radius: 12px; overflow: hidden; background: #000; min-height: 380px; border: 1px solid var(--color-border); }
-.indie-hero-center .indie-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.6s; }
+.indie-hero {
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  padding: 20px var(--grid-gutter) 0;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 16px;
+  align-items: stretch;
+}
+.indie-hero-center {
+  position: relative;
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background: #0A0A0B;
+  min-height: 420px;
+}
+.indie-hero-center .indie-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.4s ease; }
 .indie-hero-center .indie-slide.active { opacity: 1; visibility: visible; }
-.indie-hero-center .indie-slide-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(0.92) saturate(1.05); }
-.indie-hero-center .indie-slide-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.55) 0%, transparent 60%), linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.45) 100%); }
-.indie-hero-center .indie-slide-content { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; color: white; }
-.indie-hero-center .indie-slide-content h3 { font-size: 1.6rem; font-weight: 800; line-height: 1.05; margin: 0; text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
-.indie-hero-center .indie-slide-content p { font-size: 0.85rem; opacity: 0.9; margin: 6px 0 12px; max-width: 520px; }
-/* Balão EM DESTAQUE do slide — mais compacto */
+.indie-hero-center .indie-slide-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(0.9) saturate(1.05); }
+.indie-hero-center .indie-slide-overlay {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(10,10,11,0.72) 0%, rgba(10,10,11,0.35) 42%, transparent 68%),
+    linear-gradient(180deg, transparent 56%, rgba(10,10,11,0.55) 100%);
+}
+[data-theme="light"] .indie-hero-center .indie-slide-overlay {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.55) 38%, transparent 66%),
+    linear-gradient(180deg, transparent 58%, rgba(0,0,0,0.18) 100%);
+}
+.indie-hero-center .indie-slide-content {
+  position: relative; z-index: 1;
+  height: 100%; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 24px;
+  max-width: 560px;
+  color: #FFFFFF;
+}
+[data-theme="light"] .indie-hero-center .indie-slide-content { color: var(--text-primary); }
+.indie-hero-center .indie-slide-content h3 {
+  font-size: 1.55rem; font-weight: 800; line-height: 1.05; margin: 8px 0 0;
+  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  text-transform: none;
+  color: #FFFFFF;
+}
+[data-theme="light"] .indie-hero-center .indie-slide-content h3 { color: var(--text-primary); }
+.indie-hero-center .indie-slide-content p {
+  font-size: 0.875rem; line-height: 1.5; margin: 8px 0 14px;
+  color: rgba(255,255,255,0.82);
+  max-width: 48ch;
+}
+[data-theme="light"] .indie-hero-center .indie-slide-content p { color: var(--text-secondary); }
+
+/* Badge destaque — retangular, linha reta, sem pill */
 .indie-hero-center .badge-new,
 .indie-slide-content .badge-new,
 .badge-new {
-  font-size: 0.60rem !important;
-  padding: 4px 7px !important;
-  min-height: 20px !important;
-  border-radius: 4px !important;
-  letter-spacing: 0.06em !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  font-size: 0.62rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  padding: 4px 8px !important;
+  border-radius: var(--radius-xs) !important;
   line-height: 1 !important;
-  font-weight: 800 !important;
+  background: var(--accent-primary) !important;
+  color: var(--text-on-accent) !important;
+  border: 1px solid var(--accent-primary) !important;
+  box-shadow: none !important;
+  width: fit-content !important;
 }
-.indie-hero-center .indie-slide-actions { display: flex; gap: 8px; }
-.indie-hero-center .btn-indie-primary { background: var(--color-primary); color: white; padding: 8px 14px; border-radius: 6px; font-weight: 700; font-size: 0.8rem; text-decoration: none; }
-.indie-hero-center .btn-indie-secondary { background: rgba(255,255,255,0.15); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.25); color: white; padding: 8px 12px; border-radius: 6px; font-size: 0.8rem; text-decoration: none; }
-.indie-dots { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 2; }
-.indie-dots .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.4); cursor: pointer; }
-.indie-dots .dot.active { background: var(--color-primary); border-color: var(--color-primary); transform: scale(1.2); }
+
+.indie-hero-center .indie-slide-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.indie-hero-center .btn-indie-primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--accent-primary); color: var(--text-on-accent);
+  padding: 10px 14px; border-radius: var(--radius-xs);
+  font-weight: 700; font-size: 0.78rem; letter-spacing: 0.02em;
+  text-decoration: none; text-transform: uppercase;
+  border: 1px solid var(--accent-primary);
+  transition: background-color 0.15s ease;
+}
+.indie-hero-center .btn-indie-primary:hover { background: var(--accent-primary-hover); }
+.indie-hero-center .btn-indie-secondary {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.10); backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.20); color: #FFFFFF;
+  padding: 10px 14px; border-radius: var(--radius-xs);
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em;
+  text-decoration: none; text-transform: uppercase;
+}
+[data-theme="light"] .indie-hero-center .btn-indie-secondary {
+  background: var(--bg-secondary); border-color: var(--border-primary); color: var(--text-primary);
+}
+
+/* Dots — linha geométrica, não pill circular */
+.indie-dots {
+  position: absolute; bottom: 12px; left: 24px;
+  display: flex; gap: 6px; z-index: 2;
+}
+.indie-dots .dot {
+  width: 20px; height: 3px;
+  border-radius: var(--radius-xs);
+  background: rgba(255,255,255,0.45);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, width 0.15s ease;
+}
+.indie-dots .dot.active { background: var(--accent-primary); width: 28px; }
+[data-theme="light"] .indie-dots .dot { background: rgba(10,10,11,0.20); }
+[data-theme="light"] .indie-dots .dot.active { background: var(--accent-primary); }
+
+/* Promo lateral — grid reta, sem gradiente excessivo, borda 1px */
 .indie-hero-right { display: flex; flex-direction: column; gap: 12px; }
-.promo-card { border-radius: 12px; padding: 18px; color: white; position: relative; overflow: hidden; border: 1px solid rgba(0,0,0,0.08); min-height: 118px; display: flex; flex-direction: column; justify-content: center; gap: 6px; box-shadow: var(--shadow-sm); }
-.promo-card h4 { font-size: 0.72rem; letter-spacing: 0.08em; opacity: 0.9; margin: 0; font-weight: 700; }
-.promo-card p { font-size: 1.05rem; font-weight: 800; line-height: 1.1; margin: 0; }
-.promo-card a { margin-top: 8px; background: white; color: var(--color-text); padding: 6px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; text-decoration: none; width: fit-content; }
-.promo-card.teal { background: linear-gradient(135deg, #287C78 0%, #1F5E5B 100%); }
-.promo-card.mustard { background: linear-gradient(135deg, #E5A03B 0%, #C9851B 100%); color: #242321; }
-.promo-card.coral { background: linear-gradient(135deg, #D94F3D 0%, #B83A2B 100%); }
-.indie-progress, .detail-progress { position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: rgba(255,255,255,0.22); z-index: 6; overflow: hidden; }
-.indie-progress-bar, .detail-progress-bar { height: 100%; width: 0%; background: var(--color-primary); transition: width 0.1s linear; }
+.promo-card {
+  border-radius: var(--radius-xs);
+  padding: 16px;
+  color: var(--text-primary);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-primary);
+  min-height: 128px;
+  display: flex; flex-direction: column; justify-content: center; gap: 6px;
+  box-shadow: none;
+  background: var(--bg-secondary) !important;
+}
+.promo-card h4 {
+  font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase;
+  font-weight: 700; margin: 0; color: var(--text-muted);
+  border-bottom: 1px solid var(--border-primary);
+  padding-bottom: 6px;
+}
+.promo-card p {
+  font-size: 1.05rem; font-weight: 800; line-height: 1.1; margin: 0;
+  letter-spacing: -0.02em; color: var(--text-primary);
+}
+.promo-card a {
+  margin-top: 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--accent-primary) !important; color: var(--text-on-accent) !important;
+  padding: 8px 12px !important;
+  border-radius: var(--radius-xs) !important;
+  font-size: 0.70rem !important; font-weight: 700 !important;
+  letter-spacing: 0.04em !important; text-transform: uppercase !important;
+  text-decoration: none; width: fit-content;
+  border: 1px solid var(--accent-primary) !important;
+}
+.promo-card a:hover { background: var(--accent-primary-hover) !important; }
+.promo-card.teal, .promo-card.coral, .promo-card.mustard {
+  background: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
+.promo-card.teal { border-left: 3px solid #0F62FE; }
+.promo-card.coral { border-left: 3px solid #DA1E28; }
+.promo-card.mustard { border-left: 3px solid #FF832B; }
 
-/* =========================================================
-   CARDS — EXATAMENTE O TEMPLATE ENVIADO (idêntico)
-   mapeado para .card / .products-grid mas mantido idêntico
-   ========================================================= */
+.indie-progress, .detail-progress {
+  position: absolute; bottom: 0; left: 0; width: 100%; height: 2px;
+  background: var(--border-primary); z-index: 6; overflow: hidden;
+}
+.indie-progress-bar, .detail-progress-bar { height: 100%; width: 0%; background: var(--accent-primary); transition: width 0.1s linear; }
 
-/* Grid — idêntico ao .games-grid do template */
-.products-grid,
-.games-grid {
+/* =======================================================
+   SEÇÕES — título com linha geométrica, sem pill
+   ======================================================= */
+.section-container { margin: 32px auto !important; max-width: var(--grid-max) !important; padding: 0 var(--grid-gutter) !important; }
+.section-title {
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-sans) !important;
+  display: flex !important; align-items: center !important; gap: 12px !important;
+  margin: 0 0 16px !important;
+  border-left: none !important; padding-left: 0 !important;
+}
+.section-title::before {
+  content: "" !important;
+  width: 3px !important; height: 18px !important;
+  background: var(--accent-primary) !important;
+  display: block !important; flex-shrink: 0;
+}
+.section-header { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--border-primary); padding-bottom: 12px; }
+.ver-todos {
+  font-size: 0.75rem !important; font-weight: 700 !important;
+  letter-spacing: 0.06em !important; text-transform: uppercase !important;
+  color: var(--accent-primary) !important;
+  text-decoration: none !important;
+  display: inline-flex !important; align-items: center !important; gap: 6px !important;
+  border: 1px solid var(--border-primary) !important;
+  padding: 6px 10px !important; border-radius: var(--radius-xs) !important;
+  background: var(--bg-secondary) !important;
+}
+.ver-todos:hover { border-color: var(--accent-primary) !important; background: var(--bg-accent-subtle) !important; }
+
+/* =======================================================
+   GRID — 4 colunas, gap consistente, linhas retas
+   ======================================================= */
+.products-grid, .games-grid {
   display: grid !important;
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   gap: 16px !important;
 }
 
-/* Card — idêntico ao .game-card do template */
-.card,
-.game-card {
+/* =======================================================
+   CARDS — Geometria reta, borda 1px, sem sombra, hover discreto
+   ======================================================= */
+.card, .game-card {
   position: relative !important;
   overflow: hidden !important;
-  background-color: var(--color-surface) !important;
-  border: 1px solid var(--color-border) !important;
-  border-radius: var(--card-radius) !important;
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-primary) !important;
+  border-radius: var(--radius-xs) !important;
   cursor: pointer !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease !important;
+  transition: border-color 0.15s ease, transform 0.15s ease !important;
   display: flex !important;
   flex-direction: column !important;
   height: auto !important;
@@ -206,308 +343,230 @@ footer, .site-footer { margin-top: 0 !important; }
   max-width: none !important;
   box-shadow: none !important;
 }
-.card:hover,
-.game-card:hover {
-  transform: translateY(-4px) !important;
-  background-color: var(--color-surface-hover) !important;
-  border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-border)) !important;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.10) !important;
-}
-[data-theme="dark"] .card:hover,
-[data-theme="dark"] .game-card:hover {
-  box-shadow: 0 14px 35px rgba(0,0,0,0.30) !important;
+.card:hover, .game-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: var(--border-strong) !important;
+  background: var(--bg-secondary) !important;
+  box-shadow: var(--shadow-xs) !important;
 }
 
-/* Área da capa — levemente reduzida para inferior preencher mais (idêntico mas 3/3.7 = ~5% menor) */
-.card-image-wrapper,
-.game-cover {
+/* Capa — sem radius, proporção consistente */
+.card-image-wrapper, .game-cover {
   position: relative !important;
-  aspect-ratio: 3 / 3.7 !important;
+  aspect-ratio: 3 / 4 !important;
   height: auto !important;
   overflow: hidden !important;
-  background-color: #2C2C2A !important;
+  background: var(--bg-tertiary) !important;
   isolation: isolate !important;
   border-radius: 0 !important;
   flex-shrink: 0 !important;
+  border-bottom: 1px solid var(--border-primary) !important;
 }
 .card-image-wrapper a { display: block; height: 100%; }
-.card-image-wrapper img,
-.game-cover-image {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
+.card-image-wrapper img, .game-cover-image {
+  position: absolute !important; inset: 0 !important;
+  width: 100% !important; height: 100% !important;
   object-fit: cover !important;
-  transition: transform 0.4s ease !important;
+  transition: transform 0.3s ease !important;
   display: block !important;
 }
-.card:hover .card-image-wrapper img,
-.game-card:hover .game-cover-image {
-  transform: scale(1.04) !important;
-}
+.card:hover .card-image-wrapper img { transform: scale(1.03) !important; }
 
-/* Badge de desconto — aumentado */
+/* Badge desconto — retangular 2px, canto superior esquerdo */
 .discount-badge {
   position: absolute !important;
-  top: 10px !important;
-  left: 10px !important;
-  right: auto !important;
+  top: 8px !important; left: 8px !important; right: auto !important;
   z-index: 2 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  min-height: 28px !important;
-  padding: 6px 9px !important;
-  border-radius: 6px !important;
-  background-color: var(--color-primary) !important;
+  display: inline-flex !important; align-items: center !important;
+  min-height: 22px !important;
+  padding: 3px 6px !important;
+  border-radius: var(--radius-xs) !important;
+  background: var(--accent-danger) !important;
   color: #FFFFFF !important;
-  font-size: 0.78rem !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.02em !important;
-  border: none !important;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.12) !important;
+  font-size: 0.68rem !important; font-weight: 800 !important;
+  letter-spacing: 0.04em !important; text-transform: uppercase !important;
+  border: 1px solid var(--accent-danger) !important;
+  box-shadow: none !important;
 }
 
-/* Botão favorito — idêntico ao .favorite-button do template, mas no canto superior ESQUERDO dentro do card */
+/* Wishlist — quadrado 2px, canto superior direito, discreto */
 .wishlist-overlay-tl {
   position: absolute !important;
-  top: 10px !important;
-  left: 10px !important;
-  z-index: 3 !important;
-  margin: 0 !important;
+  top: 8px !important; right: 8px !important; left: auto !important;
+  z-index: 3 !important; margin: 0 !important;
 }
-/* quando wishlist está no topo esquerdo, desloca badge para a direita para não sobrepor */
-.wishlist-overlay-tl ~ .discount-badge {
-  left: 54px !important;
-}
-/* Se houver ambos, badge fica à direita do coração */
-.favorite-button,
-.wishlist-overlay-tl .wishlist-btn-card {
-  display: grid !important;
-  place-items: center !important;
-  width: 32px !important;
-  height: 32px !important;
-  border: 1px solid rgba(255,255,255,0.25) !important;
-  border-radius: 50% !important;
-  background-color: rgba(20,20,20,0.55) !important;
-  color: #FFFFFF !important;
+.wishlist-overlay-tl ~ .discount-badge { left: 8px !important; right: auto !important; }
+.wishlist-overlay-tl .discount-badge { left: 8px !important; }
+
+.favorite-button, .wishlist-overlay-tl .wishlist-btn-card {
+  display: grid !important; place-items: center !important;
+  width: 30px !important; height: 30px !important;
+  border: 1px solid var(--border-primary) !important;
+  border-radius: var(--radius-xs) !important;
+  background: var(--bg-secondary) !important;
+  color: var(--text-secondary) !important;
   cursor: pointer !important;
-  backdrop-filter: blur(6px) !important;
-  transition: background-color 0.2s ease, transform 0.2s ease !important;
+  backdrop-filter: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
   box-shadow: none !important;
 }
-.favorite-button:hover,
-.wishlist-overlay-tl .wishlist-btn-card:hover {
-  background-color: var(--color-primary) !important;
-  transform: scale(1.08) !important;
+.favorite-button:hover, .wishlist-overlay-tl .wishlist-btn-card:hover {
+  background: var(--bg-tertiary) !important;
+  border-color: var(--border-strong) !important; color: var(--text-primary) !important;
+  transform: none !important;
 }
-.favorite-button.active,
-.wishlist-overlay-tl .wishlist-btn-card.active {
-  background-color: var(--color-primary) !important;
+.favorite-button.active, .wishlist-overlay-tl .wishlist-btn-card.active {
+  background: var(--accent-primary) !important;
+  color: var(--text-on-accent) !important;
+  border-color: var(--accent-primary) !important;
 }
-.favorite-button svg,
-.wishlist-overlay-tl .wishlist-btn-card i { width: 15px !important; height: 15px !important; font-size: 0.85rem !important; }
+.favorite-button svg, .wishlist-overlay-tl .wishlist-btn-card i { width: 14px !important; height: 14px !important; font-size: 0.78rem !important; }
 
-/* Overlay de ações sobre a imagem — logo acima da divisão foto/rodapé, lado direito lado a lado (mantido) */
+/* Ações sobre imagem — canto inferior direito, retangular */
 .card-image-actions {
   position: absolute !important;
-  bottom: 10px !important;
-  right: 10px !important;
-  z-index: 3 !important;
-  display: flex !important;
-  flex-direction: row !important;
-  gap: 8px !important;
-  align-items: center !important;
+  bottom: 8px !important; right: 8px !important; z-index: 3 !important;
+  display: flex !important; flex-direction: row !important; gap: 6px !important; align-items: center !important;
 }
 .card-image-actions .carrinho-btn.overlay-cart {
-  width: 32px !important;
-  height: 32px !important;
-  min-height: 32px !important;
-  border-radius: 50% !important;
-  display: grid !important;
-  place-items: center !important;
-  background-color: rgba(20,20,20,0.55) !important;
-  border: 1px solid rgba(255,255,255,0.25) !important;
-  color: #FFFFFF !important;
-  backdrop-filter: blur(6px) !important;
-  box-shadow: none !important;
+  width: 32px !important; height: 32px !important; min-height: 32px !important;
+  border-radius: var(--radius-xs) !important;
+  display: grid !important; place-items: center !important;
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-primary) !important;
+  color: var(--text-primary) !important;
+  backdrop-filter: none !important; box-shadow: none !important;
   cursor: pointer !important;
-  transition: background-color 0.2s ease, transform 0.2s ease !important;
 }
 .card-image-actions .carrinho-btn.overlay-cart:hover {
-  background-color: var(--color-primary) !important;
-  transform: scale(1.08) !important;
+  background: var(--bg-tertiary) !important; border-color: var(--border-strong) !important; transform: none !important;
 }
 .card-image-actions .comprar.overlay-comprar {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  min-height: 32px !important;
-  padding: 0 12px !important;
-  border-radius: 6px !important;
-  background-color: var(--color-primary) !important;
-  color: #FFFFFF !important;
-  font-size: 0.72rem !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.02em !important;
-  border: none !important;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.18) !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  min-height: 32px !important; padding: 0 12px !important;
+  border-radius: var(--radius-xs) !important;
+  background: var(--accent-primary) !important; color: var(--text-on-accent) !important;
+  font-size: 0.70rem !important; font-weight: 700 !important; letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  border: 1px solid var(--accent-primary) !important; box-shadow: none !important;
   text-decoration: none !important;
-  transition: background-color 0.2s ease, transform 0.2s ease !important;
 }
-.card-image-actions .comprar.overlay-comprar:hover {
-  background-color: var(--color-primary-hover) !important;
-  transform: translateY(-1px) !important;
-}
-
-/* Esconde overlay antigo do template quando o card tem botões reais — mantemos quick-view só se não houver ações */
+.card-image-actions .comprar.overlay-comprar:hover { background: var(--accent-primary-hover) !important; transform: none !important; }
 .game-overlay { display: none !important; }
 
-/* Informações — texto maior para preencher inferior, aplicado a todos os cards do site */
-.card-content,
-.game-info {
-  padding: 14px 14px 16px !important;
-  background: var(--color-surface) !important;
+/* Conteúdo card — compacto, borda superior, tipografia forte */
+.card-content, .game-info {
+  padding: 12px !important;
+  background: var(--bg-secondary) !important;
   gap: 0 !important;
   flex-grow: 1 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: center !important;
+  display: flex !important; flex-direction: column !important;
+  justify-content: flex-start !important;
   align-items: flex-start !important;
   text-align: left !important;
-  min-height: 92px !important;
+  min-height: 88px !important;
+  border-top: none !important;
 }
-.card-title,
-.game-name,
-.card h3,
-.card h3 a {
-  margin-bottom: 10px !important;
-  color: var(--color-text) !important;
-  font-size: 1.05rem !important;
-  font-weight: 750 !important;
-  white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-  line-height: 1.35 !important;
-  text-transform: none !important;
-  letter-spacing: -0.01em !important;
-  text-align: left !important;
-  justify-content: flex-start !important;
-  height: auto !important;
-  min-height: 0 !important;
-  display: block !important;
-  font-family: Inter, sans-serif !important;
-  width: 100% !important;
+.card-title, .game-name, .card h3, .card h3 a {
+  margin: 0 0 8px !important;
+  color: var(--text-primary) !important;
+  font-size: 0.92rem !important; font-weight: 600 !important;
+  white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
+  line-height: 1.3 !important; text-transform: none !important;
+  letter-spacing: -0.01em !important; text-align: left !important;
+  justify-content: flex-start !important; height: auto !important; min-height: 0 !important;
+  display: block !important; font-family: var(--font-sans) !important; width: 100% !important;
 }
 .card-title a { color: inherit !important; text-decoration: none !important; }
+.card-title a:hover { color: var(--accent-primary) !important; }
 
-/* Preço — à esquerda (não centralizado), ampliado, aplicado a todos os cards */
+/* Preço — esquerda, hierarquia clara, sem centralização */
 .price-row {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: flex-start !important;
-  justify-content: flex-start !important;
-  text-align: left !important;
-  gap: 0 !important;
-  margin: 0 !important;
-  width: 100% !important;
+  display: flex !important; flex-direction: column !important;
+  align-items: flex-start !important; justify-content: flex-start !important;
+  text-align: left !important; gap: 2px !important; margin: 0 !important; width: 100% !important;
 }
-.price-main,
-.game-price {
-  display: flex !important;
-  align-items: baseline !important;
-  justify-content: flex-start !important;
-  text-align: left !important;
-  gap: 8px !important;
-  flex-wrap: nowrap !important;
-  width: 100% !important;
+.price-main, .game-price {
+  display: flex !important; align-items: baseline !important; justify-content: flex-start !important;
+  text-align: left !important; gap: 8px !important; flex-wrap: wrap !important; width: 100% !important;
 }
-.preco,
-.current-price {
-  color: var(--color-text) !important;
-  font-size: 1.10rem !important;
-  font-weight: 800 !important;
-  order: 0 !important;
-  font-family: Inter, sans-serif !important;
-  line-height: 1 !important;
-  letter-spacing: -0.02em !important;
-  text-align: left !important;
+.preco, .current-price {
+  color: var(--text-primary) !important; font-size: 1rem !important; font-weight: 800 !important;
+  order: 0 !important; font-family: var(--font-sans) !important;
+  line-height: 1 !important; letter-spacing: -0.02em !important; text-align: left !important;
 }
 .old-price {
-  color: var(--color-text-muted) !important;
-  font-size: 0.82rem !important;
-  text-decoration: line-through !important;
-  order: 1 !important;
-  font-weight: 500 !important;
-  text-align: left !important;
+  color: var(--text-muted) !important; font-size: 0.78rem !important;
+  text-decoration: line-through !important; order: 1 !important; font-weight: 500 !important;
 }
-.price-discount,
-.discount-percent {
-  margin-left: auto !important;
-  color: var(--color-secondary) !important;
-  font-size: 0.78rem !important;
-  font-weight: 800 !important;
-  background: transparent !important;
-  padding: 0 !important;
-  border-radius: 0 !important;
-  order: 2 !important;
-  letter-spacing: 0 !important;
-  text-align: right !important;
+.price-discount, .discount-percent {
+  margin-left: auto !important; color: var(--accent-success) !important;
+  font-size: 0.70rem !important; font-weight: 700 !important;
+  background: var(--bg-accent-subtle) !important;
+  padding: 2px 6px !important; border-radius: var(--radius-xs) !important;
+  border: 1px solid var(--border-primary) !important;
+  order: 2 !important; letter-spacing: 0.02em !important;
 }
-
-/* Esconde elementos que não existem no template */
 .plataforma, .rating, .card-trust, .price-installment { display: none !important; }
 .wishlist-form:not(.wishlist-form-card):not(.wishlist-detail-form):not(.wishlist-overlay-tl) { display: none !important; }
 .card-content .card-actions { display: none !important; }
 
-/* Seções com visual Paleta 1 */
-.section-container { margin: 28px auto !important; max-width: 1200px !important; }
-.section-title { font-size: 1.25rem !important; font-weight: 800 !important; letter-spacing: -0.025em !important; border-left: none !important; padding-left: 0 !important; font-family: Inter, sans-serif !important; display: flex !important; align-items: center !important; gap: 10px !important; }
-.section-title::before { content: "" !important; width: 5px !important; height: 22px !important; border-radius: 4px !important; background-color: var(--color-primary) !important; display: block !important; }
-
-/* Responsividade — idêntica ao template */
-@media (max-width: 1000px) {
-  .products-grid, .games-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+/* Newsletter / promo banner — se usado, versão reta */
+.promo-banner {
+  background: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-primary) !important;
+  border-radius: var(--radius-xs) !important;
+  max-width: var(--grid-max) !important;
+  width: calc(100% - 48px) !important;
+  margin: 32px auto !important;
+  padding: 24px !important;
+  box-sizing: border-box !important;
+  box-shadow: none !important;
+  display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 16px !important;
+  text-align: left !important;
 }
+.promo-banner h2 { color: var(--text-primary) !important; font-size: 1.1rem !important; letter-spacing: -0.02em !important; }
+.btn-banner { border-radius: var(--radius-xs) !important; background: var(--accent-primary) !important; color: var(--text-on-accent) !important; }
+
+/* Genre — geométrico reta */
+.genre-grid { display: grid !important; grid-template-columns: repeat(6, minmax(0,1fr)) !important; gap: 12px !important; }
+.genre-card {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-primary) !important;
+  border-radius: var(--radius-xs) !important;
+  padding: 16px 12px !important;
+  display: flex !important; flex-direction: column !important; align-items: center !important; gap: 8px !important;
+  text-decoration: none !important; color: var(--text-primary) !important;
+  font-weight: 600 !important; font-size: 0.78rem !important; letter-spacing: 0.04em !important; text-transform: uppercase !important;
+  text-align: center !important; transition: border-color 0.15s ease, background-color 0.15s ease !important;
+}
+.genre-card i { font-size: 1.1rem !important; color: var(--text-muted) !important; }
+.genre-card:hover { background: var(--bg-tertiary) !important; border-color: var(--border-strong) !important; color: var(--accent-primary) !important; transform: none !important; }
+.genre-card:hover i { color: var(--accent-primary) !important; }
+@media (max-width: 900px) { .genre-grid { grid-template-columns: repeat(3,1fr) !important; } }
+
+/* Responsividade — mantém grid reta */
+@media (max-width: 1000px) { .products-grid, .games-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
 @media (max-width: 768px){
   header { padding: 0 12px !important; height: 56px !important; gap: 8px !important; }
   .search-container-relative { max-width: none !important; margin: 0 8px !important; display: flex !important; }
   .search-container-relative .search-form { display: flex !important; width: 100% !important; margin: 0 !important; }
   .search-input-wrapper { height: 36px !important; }
-  .search-input-wrapper input { font-size: 0.84rem !important; padding: 8px 10px !important; }
-  .indie-hero{ grid-template-columns: 1fr; padding: 12px 10px 0; }
-  .indie-hero-center{ min-height: 300px; }
-  .indie-hero-right{ flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
+  .indie-hero{ grid-template-columns: 1fr; padding: 12px 12px 0; gap: 12px; }
+  .indie-hero-center{ min-height: 300px; border-radius: var(--radius-xs) !important; }
+  .indie-hero-right{ flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; gap: 8px; }
   .indie-hero-right .promo-card{ min-width: 220px; flex: 0 0 220px; scroll-snap-align: start; }
 }
-@media (max-width: 720px) {
-  .products-grid, .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
-}
+@media (max-width: 720px) { .products-grid, .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; } }
 @media (max-width: 480px){
   header { padding: 0 10px !important; }
   .search-container-relative { display: none !important; }
+  .section-container { padding: 0 12px !important; }
 }
-@media (max-width: 420px) {
-  .products-grid, .games-grid { grid-template-columns: 1fr !important; }
-  .card-image-wrapper, .game-cover { aspect-ratio: 16 / 9 !important; }
-}
+@media (max-width: 420px) { .products-grid, .games-grid { grid-template-columns: 1fr !important; } .card-image-wrapper, .game-cover { aspect-ratio: 16 / 9 !important; } }
 
-/* OVERRIDE DE ESPECIFICIDADE — garante que paleta vença preview/home mesmo se ordem inverter (dev vs prod) */
-html body .discount-badge,
-html body .card,
-html body .game-card,
-html body .card-title,
-html body .game-name,
-html body .preco,
-html body .current-price,
-html body .old-price,
-html body .price-discount,
-html body .discount-percent,
-html body .card-content,
-html body .game-info {
-  /* força re-aplicação com maior especificidade — valores já definidos acima com !important */
-}
-html body .discount-badge { background-color: var(--color-primary) !important; }
-html body .price-discount,
-html body .discount-percent { color: var(--color-secondary) !important; }
-html body .card,
-html body .game-card { border-color: var(--color-border) !important; background-color: var(--color-surface) !important; }
+/* Override especificidade — garante paleta vence mesmo se ordem inverter */
+html body .discount-badge { background-color: var(--accent-danger) !important; border-color: var(--accent-danger) !important; }
+html body .card, html body .game-card { border-color: var(--border-primary) !important; background-color: var(--bg-secondary) !important; border-radius: var(--radius-xs) !important; }
+html body .price-discount, html body .discount-percent { color: var(--accent-success) !important; background: var(--bg-accent-subtle) !important; }

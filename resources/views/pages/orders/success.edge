@@ -14,7 +14,7 @@
 
 <main class="home-container" style="display: flex; justify-content: center; align-items: center; min-height: 80vh; padding: 2rem;">
     
-    <div style="background: var(--bg-secondary); padding: 3rem; border-radius: 12px; border: 1px solid var(--border-primary); max-width: 600px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+    <div style="background: var(--bg-secondary); padding: 3rem; border-radius: var(--radius-xs); border: 1px solid var(--border-primary); max-width: 600px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
         
         <i class="fa-solid fa-circle-check" style="font-size: 5rem; color: var(--accent-success); margin-bottom: 1.5rem;"></i>
         
@@ -23,7 +23,7 @@
             Obrigado pela sua compra. Seu pedido <strong>#{{ order.id }}</strong> foi confirmado e já está sendo processado.
         </p>
         
-        <div style="background: var(--bg-primary); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+        <div style="background: var(--bg-primary); padding: 1.5rem; border-radius: var(--radius-xs); margin-bottom: 2rem;">
             <p style="font-size: 1.2rem; font-weight: bold;">
                 Total Pago: <span style="color: var(--accent-success);">R$ {{ order.totalAmount.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) }}</span>
             </p>

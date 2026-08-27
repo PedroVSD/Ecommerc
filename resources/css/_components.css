@@ -1,151 +1,62 @@
 /* =======================================================
-   COMPONENTES COMPARTILHADOS - Estilos Reutilizáveis
+   COMPONENTES — GRID_01
+   Retos, bordas 1px, cantos 2px, sem sombras excessivas
    ======================================================= */
 
-/* === PLATFORM BADGES === */
+/* Platform badges — retangular 2px, sem pill */
 .platform-badge {
-    display: inline-block;
-    padding: 6px 14px;
-    border-radius: 50px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #FFFFFF !important;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
-    border: 1px solid rgba(255,255,255,0.1);
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  font-size: 0.70rem; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  color: #FFFFFF !important;
+  border: 1px solid transparent;
+  line-height: 1;
 }
+.ps-style { background: #0F62FE; border-color: #0F62FE; }
+.xbox-style { background: #117A37; border-color: #117A37; }
+.switch-style { background: #DA1E28; border-color: #DA1E28; }
+.pc-style { background: var(--text-primary); color: var(--bg-secondary) !important; border-color: var(--text-primary); }
+[data-theme="dark"] .pc-style { background: var(--bg-tertiary); color: var(--text-primary) !important; border-color: var(--border-primary); }
+.generic-style { background: var(--bg-tertiary); color: var(--text-primary) !important; border-color: var(--border-primary); }
 
-.ps-style {
-    background-color: #0070d1; /* Azul PlayStation */
-}
-
-.xbox-style {
-    background-color: #107c10; /* Verde Xbox */
-}
-
-.switch-style {
-    background-color: #e60012; /* Vermelho Switch */
-}
-
-.pc-style {
-    background-color: #3b3b3b; /* Cinza Escuro/Preto PC */
-}
-
-.generic-style {
-    background-color: var(--border-primary);
-    color: var(--text-primary) !important;
-}
-
-/* === BUTTONS === */
+/* Buttons */
 .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.8rem 1.5rem;
-    font-weight: 600;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    transition: all 0.2s ease;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px;
+  font-weight: 700; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  cursor: pointer; text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
+.btn-primary { background: var(--accent-primary); color: var(--text-on-accent); border-color: var(--accent-primary); }
+.btn-primary:hover { background: var(--accent-primary-hover); border-color: var(--accent-primary-hover); transform: none; box-shadow: none; }
+.btn-secondary { background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-primary); }
+.btn-secondary:hover { background: var(--bg-tertiary); border-color: var(--border-strong); }
+.btn-danger { background: transparent; border: 1px solid var(--accent-danger); color: var(--accent-danger); border-radius: var(--radius-xs); }
+.btn-danger:hover { background: var(--accent-danger); color: var(--text-on-accent); }
 
-.btn-primary {
-    background-color: var(--accent-primary);
-    color: var(--text-on-accent);
-    font-size: 16px;
-}
-
-.btn-primary:hover {
-    filter: brightness(90%);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px color-mix(in srgb, var(--accent-primary) 30%, transparent);
-}
-
-.btn-secondary {
-    background-color: var(--border-primary);
-    color: var(--text-primary);
-}
-
-.btn-secondary:hover {
-    background-color: color-mix(in srgb, var(--border-primary) 80%, #000);
-}
-
-.btn-danger {
-    background: transparent;
-    border: 1px solid var(--accent-danger);
-    color: var(--accent-danger);
-}
-
-.btn-danger:hover {
-    background-color: var(--accent-danger);
-    color: var(--text-on-accent);
-}
-
-/* === SMALL ACTION BUTTONS === */
-.action-buttons {
-    display: flex;
-    gap: 0.5rem;
-}
-
+/* Small action buttons — quadrados 2px */
+.action-buttons { display: flex; gap: 6px; }
 .btn-action {
-    border: none;
-    border-radius: 8px;
-    width: 35px;
-    height: 35px;
-    font-size: 0.9rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
-    flex-shrink: 0;
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-xs);
+  width: 32px; height: 32px;
+  font-size: 0.85rem; cursor: pointer;
+  display: grid; place-items: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  flex-shrink: 0; background: var(--bg-secondary); color: var(--text-secondary);
 }
+.btn-edit-sm { background: var(--bg-secondary); color: var(--text-secondary); }
+.btn-edit-sm:hover { background: var(--accent-primary); color: var(--text-on-accent); border-color: var(--accent-primary); }
+.btn-delete-sm { background: var(--bg-secondary); color: var(--accent-danger); border-color: var(--border-primary); }
+.btn-delete-sm:hover { background: var(--accent-danger); color: var(--text-on-accent); border-color: var(--accent-danger); }
+.btn-view-sm { background: var(--bg-secondary); color: var(--text-secondary); }
+.btn-view-sm:hover { background: var(--text-primary); color: var(--bg-secondary); border-color: var(--text-primary); }
 
-.btn-edit-sm {
-    background-color: color-mix(in srgb, var(--accent-primary) 10%, transparent);
-    color: var(--accent-primary);
-}
+/* Product card buttons */
+.product-card__btn { flex: 1; display: inline-flex; justify-content: center; gap: 8px; padding: 10px 12px; border-radius: var(--radius-xs); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 
-.btn-edit-sm:hover {
-    background-color: var(--accent-primary);
-    color: var(--text-on-accent);
-}
-
-.btn-delete-sm {
-    background-color: color-mix(in srgb, var(--accent-danger) 10%, transparent);
-    color: var(--accent-danger);
-}
-
-.btn-delete-sm:hover {
-    background-color: var(--accent-danger);
-    color: var(--text-on-accent);
-}
-
-.btn-view-sm {
-    background-color: color-mix(in srgb, var(--text-secondary) 10%, transparent);
-    color: var(--text-secondary);
-}
-
-.btn-view-sm:hover {
-    background-color: var(--text-secondary);
-    color: var(--bg-primary);
-}
-
-/* === PRODUCT CARD BUTTONS === */
-.product-card__btn {
-    flex: 1;
-    display: inline-flex;
-    justify-content: center;
-    gap: 0.6rem;
-    padding: 0.6rem 0.75rem;
-    border-radius: 8px;
-}
-
-.product-card__btn i {
-    font-size: 1rem;
-}
-
-/* === UTILITIES === */
-.muted {
-    color: var(--text-secondary);
-}
+.muted { color: var(--text-secondary); }

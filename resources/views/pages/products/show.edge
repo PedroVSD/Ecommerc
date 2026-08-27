@@ -37,7 +37,7 @@
                     <div style="flex: 0 0 300px; max-width: 100%;">
                         <img src="{{ product.image && product.image.startsWith('http') ? product.image : asset('images/capajogos/' + (product.image || 'default.png')) }}" 
                             alt="{{ product.name }}" 
-                            style="width: 100%; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); aspect-ratio: 3/4; object-fit: cover;">
+                            style="width: 100%; border-radius: var(--radius-xs); box-shadow: 0 4px 15px rgba(0,0,0,0.2); aspect-ratio: 3/4; object-fit: cover;">
                     </div>
 
                     <div style="flex: 1; min-width: 250px;">

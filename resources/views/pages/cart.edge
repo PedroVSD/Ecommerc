@@ -97,7 +97,7 @@
                                 <div class="user-info">
                                     <img src="{{ item.image && item.image.startsWith('http') ? item.image : asset('uploads/' + (item.image || 'default.png')) }}"
                                         class="avatar-sm"
-                                        style="border-radius:10px; aspect-ratio:3/4; object-fit:cover; width:64px; height:84px; border:1px solid var(--border-primary); box-shadow:var(--shadow-sm);">
+                                        style="border-radius:var(--radius-xs); aspect-ratio:3/4; object-fit:cover; width:64px; height:84px; border:1px solid var(--border-primary);">
                                     <div style="display:flex; flex-direction:column; gap:4px;">
                                         <strong style="font-size:0.95rem; line-height:1.2;">{{ item.name }}</strong>
                                         <span class="platform-badge pc-style" style="width:fit-content; font-size:0.65rem; padding:3px 8px;">{{ item.platform }}</span>
@@ -127,7 +127,7 @@
                             <td>
                                 <form action="{{ route('cart.remove', { id: item.id }) }}" method="POST" style="display:inline">
                                     {{ csrfField() }}
-                                    <button type="submit" class="btn-action btn-delete-sm" title="Remover" style="width:36px;height:36px;border-radius:999px;border:1px solid var(--border-primary);background:var(--bg-primary);color:var(--text-secondary);">
+                                    <button type="submit" class="btn-action btn-delete-sm" title="Remover" style="width:32px;height:32px;border-radius:var(--radius-xs);border:1px solid var(--border-primary);background:var(--bg-secondary);color:var(--text-secondary);">
                                         <i class="fa-solid fa-trash"></i>
                                     </button>
                                 </form>
@@ -152,7 +152,7 @@
                     <span>R$ {{ subtotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) }}</span>
                 </div>
                 @if(appliedCoupon)
-                  <div class="summary-row" style="color: var(--accent-success); background: color-mix(in srgb, var(--accent-success) 8%, transparent); padding:8px 10px; border-radius:8px; border:1px dashed color-mix(in srgb, var(--accent-success) 20%, transparent);">
+                  <div class="summary-row" style="color: var(--accent-success); background: var(--bg-accent-subtle); padding:8px 10px; border-radius:var(--radius-xs); border:1px solid var(--accent-success);">
                     <span style="display:flex; gap:6px; align-items:center;"><i class="fa-solid fa-ticket"></i> {{ appliedCoupon.code }} ({{ appliedCoupon.discountType === 'percent' ? appliedCoupon.discountValue + '%' : 'R$ ' + appliedCoupon.discountValue }})</span>
                     <span>- R$ {{ discount.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) }}</span>
                   </div>
@@ -182,7 +182,7 @@
 
                 <form action="{{ route('checkout.create') }}" method="POST">
                     {{ csrfField() }}
-                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem; justify-content: center; padding: 14px; font-size: 1.05rem; box-shadow: var(--shadow-md);">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem; justify-content: center; padding: 12px; font-size: 0.85rem; letter-spacing:0.04em; text-transform:uppercase;">
                         <i class="fa-solid fa-lock"></i> Pagar com Stripe
                     </button>
                 </form>

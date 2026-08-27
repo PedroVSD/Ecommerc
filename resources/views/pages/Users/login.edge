@@ -15,7 +15,7 @@
     .auth-promo h1 u { text-decoration: none; background: linear-gradient(90deg,#F59E0B,#EC4899); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
     .auth-promo p { margin-top: 12px; color: rgba(255,255,255,0.85); position: relative; }
     .auth-card { display: flex; align-items: center; justify-content: center; padding: 32px; background: var(--bg-primary); }
-    .auth-form { width: 100%; max-width: 380px; background: var(--bg-secondary); border: 1px solid var(--border-primary); border-radius: 16px; padding: 28px; box-shadow: var(--shadow-md); }
+    .auth-form { width: 100%; max-width: 380px; background: var(--bg-secondary); border: 1px solid var(--border-primary); border-radius: var(--radius-xs); padding: 24px; }
     .auth-logo { display:flex; align-items:center; gap:10px; justify-content:center; margin-bottom: 16px; font-weight: 700; color: var(--text-primary); }
     .auth-logo img { height: 28px; }
     .auth-theme-wrap .theme-toggle-header { display: flex !important; }
@@ -23,9 +23,9 @@
   </style>
 </head>
 <body>
-  <div style="position:fixed; top:16px; left:16px; z-index:20; display:flex; gap:10px;">
-    <a href="{{ route('home') }}" style="width:42px; height:42px; border-radius:50%; background:var(--bg-secondary); border:1px solid var(--border-primary); color:var(--text-primary); display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:var(--shadow-sm);" title="Home"><i class="fa-solid fa-house"></i></a>
-    <button id="auth-theme-toggle" aria-label="Tema" style="width:42px; height:42px; border-radius:50%; background:var(--bg-secondary); border:1px solid var(--border-primary); color:var(--text-secondary); display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:var(--shadow-sm);">
+  <div style="position:fixed; top:16px; left:16px; z-index:20; display:flex; gap:8px;">
+    <a href="{{ route('home') }}" style="width:40px; height:40px; border-radius:var(--radius-xs); background:var(--bg-secondary); border:1px solid var(--border-primary); color:var(--text-primary); display:flex; align-items:center; justify-content:center; text-decoration:none;" title="Home"><i class="fa-solid fa-house"></i></a>
+    <button id="auth-theme-toggle" aria-label="Tema" style="width:40px; height:40px; border-radius:var(--radius-xs); background:var(--bg-secondary); border:1px solid var(--border-primary); color:var(--text-secondary); display:flex; align-items:center; justify-content:center; cursor:pointer;">
       <span class="auth-sun"><i class="fa-solid fa-sun"></i></span>
       <span class="auth-moon" style="display:none;"><i class="fa-solid fa-moon"></i></span>
     </button>
@@ -47,29 +47,29 @@
   <main class="auth-page">
     <section class="auth-promo">
       <div style="position: relative; max-width:520px;">
-        <div style="display:inline-flex; gap:8px; align-items:center; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.18); padding:6px 12px; border-radius:999px; font-size:0.75rem; backdrop-filter:blur(8px);">
-          <span style="width:8px; height:8px; border-radius:999px; background:#34D399; box-shadow:0 0 0 4px rgba(52,211,153,0.25);"></span> 12.483 jogadores online agora
+          <div style="display:inline-flex; gap:8px; align-items:center; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.15); padding:6px 10px; border-radius:var(--radius-xs); font-size:0.70rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;">
+          <span style="width:8px; height:8px; background:#34D399; border:1px solid #34D399;"></span> 12.483 jogadores online agora
         </div>
         <h1>A melhor loja<br>de jogos.<br><u>Vai jogando.</u></h1>
         <p>Entre para ver ofertas curadas, wishlist sincronizada e histórico com entrega digital em 5 min.</p>
         <div style="margin-top:18px; display:flex; gap:8px; flex-wrap:wrap;">
-          <span style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.14); padding:7px 12px; border-radius:999px; font-size:0.75rem; display:inline-flex; gap:6px; align-items:center;"><i class="fa-solid fa-bolt"></i> Entrega digital</span>
-          <span style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.14); padding:7px 12px; border-radius:999px; font-size:0.75rem; display:inline-flex; gap:6px; align-items:center;"><i class="fa-solid fa-shield-halved"></i> Stripe seguro</span>
-          <span style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.14); padding:7px 12px; border-radius:999px; font-size:0.75rem; display:inline-flex; gap:6px; align-items:center;"><i class="fa-solid fa-rotate"></i> 7 dias reembolso</span>
+          <span style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.14); padding:7px 12px; border-radius:var(--radius-xs); font-size:0.75rem; display:inline-flex; gap:6px; align-items:center;"><i class="fa-solid fa-bolt"></i> Entrega digital</span>
+          <span style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.14); padding:7px 12px; border-radius:var(--radius-xs); font-size:0.75rem; display:inline-flex; gap:6px; align-items:center;"><i class="fa-solid fa-shield-halved"></i> Stripe seguro</span>
+          <span style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.14); padding:7px 12px; border-radius:var(--radius-xs); font-size:0.75rem; display:inline-flex; gap:6px; align-items:center;"><i class="fa-solid fa-rotate"></i> 7 dias reembolso</span>
         </div>
         <div style="margin-top:22px; display:grid; grid-template-columns: repeat(3,1fr); gap:10px;">
-          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:12px; text-align:center;">
+          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius: var(--radius-xs); padding:12px; text-align:center;">
             <div style="font-weight:800; font-size:1.1rem;">4.8/5</div><div style="font-size:0.7rem; opacity:0.85;">12k+ avaliações</div>
           </div>
-          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:12px; text-align:center;">
+          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius: var(--radius-xs); padding:12px; text-align:center;">
             <div style="font-weight:800; font-size:1.1rem;">5 min</div><div style="font-size:0.7rem; opacity:0.85;">Entrega média</div>
           </div>
-          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:12px; text-align:center;">
+          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius: var(--radius-xs); padding:12px; text-align:center;">
             <div style="font-weight:800; font-size:1.1rem;">+30%</div><div style="font-size:0.7rem; opacity:0.85;">OFF curadoria</div>
           </div>
         </div>
-        <div style="margin-top:18px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:14px; display:flex; gap:12px; align-items:center;">
-          <img src="https://i.pravatar.cc/100?img=12" alt="avatar" style="width:44px; height:44px; border-radius:999px; object-fit:cover; border:2px solid rgba(255,255,255,0.2);">
+        <div style="margin-top:18px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius: var(--radius-xs); padding:14px; display:flex; gap:12px; align-items:center;">
+          <img src="https://i.pravatar.cc/100?img=12" alt="avatar" style="width:44px; height:44px; border-radius:var(--radius-xs); object-fit:cover; border:2px solid rgba(255,255,255,0.2);">
           <div style="flex:1;">
             <div style="font-size:0.85rem; font-weight:600;">“Comprei Elden Ring e recebi em 2 min. Suporte nota 10.”</div>
             <div style="font-size:0.75rem; opacity:0.8;">— Marina S. • Verificada • 5 <i class="fa-solid fa-star" style="color:#FBBF24"></i></div>
@@ -80,24 +80,24 @@
 
     <section class="auth-card">
       <div class="auth-form" style="position:relative;">
-        <div class="auth-logo"><img src="/images/Logo.svg" alt="Logo" id="logo-image"><span>Ainda Games</span><span style="font-size:0.65rem; letter-spacing:0.08em; text-transform:uppercase; background:var(--accent-primary); color:white; padding:2px 6px; border-radius:999px; margin-left:6px;">2026</span></div>
+        <div class="auth-logo"><img src="/images/Logo.svg" alt="Logo" id="logo-image"><span>Ainda Games</span><span style="font-size:0.65rem; letter-spacing:0.08em; text-transform:uppercase; background:var(--accent-primary); color:white; padding:2px 6px; border-radius:var(--radius-xs); margin-left:6px;">2026</span></div>
         <h2 style="text-align:center; margin:0; font-size:1.3rem; font-weight:800; letter-spacing:-0.02em;">Bem-vindo de volta</h2>
         <p style="text-align:center; color:var(--text-secondary); font-size:0.9rem; margin:6px 0 14px;">Entre para continuar sua curadoria</p>
         <div style="display:flex; gap:8px; justify-content:center; margin-bottom:14px; font-size:0.7rem; color:var(--text-muted);">
-          <span style="display:inline-flex; gap:4px; align-items:center; background:var(--bg-tertiary); border:1px solid var(--border-primary); padding:4px 8px; border-radius:999px;"><i class="fa-solid fa-lock"></i> LGPD</span>
-          <span style="display:inline-flex; gap:4px; align-items:center; background:var(--bg-tertiary); border:1px solid var(--border-primary); padding:4px 8px; border-radius:999px;"><i class="fa-solid fa-shield"></i> 2FA opcional</span>
+          <span style="display:inline-flex; gap:4px; align-items:center; background:var(--bg-tertiary); border:1px solid var(--border-primary); padding:4px 8px; border-radius:var(--radius-xs);"><i class="fa-solid fa-lock"></i> LGPD</span>
+          <span style="display:inline-flex; gap:4px; align-items:center; background:var(--bg-tertiary); border:1px solid var(--border-primary); padding:4px 8px; border-radius:var(--radius-xs);"><i class="fa-solid fa-shield"></i> 2FA opcional</span>
         </div>
 
         <form action="{{ route('auth.login') }}" method="POST">
           {{ csrfField() }}
 
           @if(flashMessages.has('error'))
-            <div style="background: color-mix(in srgb, var(--accent-danger) 10%, transparent); border:1px solid var(--accent-danger); color:var(--accent-danger); padding:10px; border-radius:10px; margin-bottom:12px; font-size:0.9rem; text-align:center; display:flex; gap:8px; align-items:center; justify-content:center;">
+            <div style="background: color-mix(in srgb, var(--accent-danger) 10%, transparent); border:1px solid var(--accent-danger); color:var(--accent-danger); padding:10px; border-radius: var(--radius-xs); margin-bottom:12px; font-size:0.9rem; text-align:center; display:flex; gap:8px; align-items:center; justify-content:center;">
               <i class="fa-solid fa-circle-exclamation"></i> {{ flashMessages.get('error') }}
             </div>
           @endif
           @if(flashMessages.has('success'))
-            <div style="background: color-mix(in srgb, var(--accent-success) 10%, transparent); border:1px solid var(--accent-success); color:var(--accent-success); padding:10px; border-radius:10px; margin-bottom:12px; font-size:0.9rem; text-align:center;">{{ flashMessages.get('success') }}</div>
+            <div style="background: color-mix(in srgb, var(--accent-success) 10%, transparent); border:1px solid var(--accent-success); color:var(--accent-success); padding:10px; border-radius: var(--radius-xs); margin-bottom:12px; font-size:0.9rem; text-align:center;">{{ flashMessages.get('success') }}</div>
           @endif
 
           <div class="form-group">
@@ -127,7 +127,7 @@
             <a href="#" style="color:var(--text-secondary); text-decoration:none;">Esqueci a senha</a>
           </div>
 
-          <button type="submit" class="btn-submit" style="border-radius:999px; padding:12px; font-weight:700;">Vai entrando</button>
+          <button type="submit" class="btn-submit" style="border-radius:var(--radius-xs); padding:12px; font-weight:700;">Vai entrando</button>
 
           <p style="text-align:center; color:var(--text-secondary); font-size:0.8rem; margin-top:12px;">Teste admin: <strong>admin@email.com</strong> / <strong>ademir</strong></p>
         </form>

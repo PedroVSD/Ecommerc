@@ -61,25 +61,25 @@
 
                         <div style="display: flex; flex-wrap: wrap; gap: 10px;">
 
-                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; background: var(--bg-primary); padding: 10px; border-radius: 8px; border: 1px solid var(--border-primary);">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; background: var(--bg-primary); padding: 10px; border-radius: var(--radius-xs); border: 1px solid var(--border-primary);">
                                 <input type="checkbox" name="platform[]" value="PC" class="platform-checkbox"
                                     {{ product && product.platform && product.platform.includes('PC') ? 'checked' : '' }}>
                                 <span>PC</span>
                             </label>
 
-                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; background: var(--bg-primary); padding: 10px; border-radius: 8px; border: 1px solid var(--border-primary);">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; background: var(--bg-primary); padding: 10px; border-radius: var(--radius-xs); border: 1px solid var(--border-primary);">
                                 <input type="checkbox" name="platform[]" value="Playstation 5" class="platform-checkbox"
                                     {{ product && product.platform && product.platform.includes('Playstation 5') ? 'checked' : '' }}>
                                 <span>Playstation 5</span>
                             </label>
 
-                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; background: var(--bg-primary); padding: 10px; border-radius: 8px; border: 1px solid var(--border-primary);">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; background: var(--bg-primary); padding: 10px; border-radius: var(--radius-xs); border: 1px solid var(--border-primary);">
                                 <input type="checkbox" name="platform[]" value="Xbox Series X/S" class="platform-checkbox"
                                     {{ product && product.platform && product.platform.includes('Xbox Series X/S') ? 'checked' : '' }}>
                                 <span>Xbox Series X/S</span>
                             </label>
 
-                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; background: var(--bg-primary); padding: 10px; border-radius: 8px; border: 1px solid var(--border-primary);">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; background: var(--bg-primary); padding: 10px; border-radius: var(--radius-xs); border: 1px solid var(--border-primary);">
                                 <input type="checkbox" name="platform[]" value="Nintendo Switch" class="platform-checkbox"
                                     {{ product && product.platform && product.platform.includes('Nintendo Switch') ? 'checked' : '' }}>
                                 <span>Nintendo Switch</span>
@@ -92,19 +92,19 @@
                         <label for="image">Capa do Jogo</label>
                         
                         <input type="file" id="image" name="image" accept="image/*" class="input-field"
-                            style="padding: 10px; border: 1px solid var(--border-primary); border-radius: 8px;">
+                            style="padding: 10px; border: 1px solid var(--border-primary); border-radius: var(--radius-xs);">
                         
                         <input type="hidden" id="api_image_url" name="api_image_url">
 
                         @if(product && product.image)
-                        <div style="margin-top: 15px; background: var(--bg-secondary); padding: 10px; border-radius: 8px; border: 1px solid var(--border-primary); display: inline-block;">
+                        <div style="margin-top: 15px; background: var(--bg-secondary); padding: 10px; border-radius: var(--radius-xs); border: 1px solid var(--border-primary); display: inline-block;">
                             <p style="margin-bottom: 5px; font-size: 0.9rem; color: var(--text-secondary);">Imagem Atual:</p>
                             <img src="{{ product.image.startsWith('http') ? product.image : '/uploads/' + product.image }}" 
                                  alt="Capa atual" style="width: 100px; height: 140px; object-fit: cover; border-radius: 4px;">
                         </div>
                         @endif
 
-                        <div id="api-preview-container" style="display: none; margin-top: 15px; background: var(--bg-secondary); padding: 10px; border-radius: 8px; border: 1px solid var(--accent-success); display: inline-block;">
+                        <div id="api-preview-container" style="display: none; margin-top: 15px; background: var(--bg-secondary); padding: 10px; border-radius: var(--radius-xs); border: 1px solid var(--accent-success); display: inline-block;">
                             <p style="margin-bottom: 5px; font-size: 0.9rem; color: var(--accent-success);">Imagem encontrada na API:</p>
                             <img id="api-preview-img" src="" alt="Preview API"
                                 style="width: 100px; height: 140px; object-fit: cover; border-radius: 4px;">

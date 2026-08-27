@@ -33,14 +33,14 @@
       </span>
     </div>
 
-    <form method="GET" action="{{ route('products.search.tela') }}" class="search-filters-premium" style="background:var(--bg-secondary); border:1px solid var(--border-primary); border-radius:16px; padding:1.2rem; display:grid; grid-template-columns: 1.2fr 0.8fr 0.8fr 0.9fr auto auto; gap:1rem; margin-bottom:2rem; align-items:end; box-shadow:var(--shadow-sm);">
+    <form method="GET" action="{{ route('products.search.tela') }}" class="search-filters-premium" style="background:var(--bg-secondary); border:1px solid var(--border-primary); border-radius:var(--radius-xs); padding:14px; display:grid; grid-template-columns: 1.2fr 0.8fr 0.8fr 0.9fr auto auto; gap:12px; margin-bottom:20px; align-items:end;">
       <input type="hidden" name="q" value="{{ term || '' }}">
       @if(genre)
         <input type="hidden" name="genre" value="{{ genre }}">
       @endif
       <div style="flex:1; min-width:140px;">
         <label style="font-size:0.85rem; color:var(--text-secondary);">Plataforma</label>
-        <select name="platform" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border-primary); background:var(--bg-primary); color:var(--text-primary);">
+        <select name="platform" style="width:100%; padding:10px; border-radius:var(--radius-xs); border:1px solid var(--border-primary); background:var(--bg-tertiary); color:var(--text-primary); font-size:0.85rem;">
           <option value="">Todas</option>
           <option value="PC" {{ platform === 'PC' ? 'selected' : '' }}>PC</option>
           <option value="Playstation 5" {{ platform === 'Playstation 5' ? 'selected' : '' }}>Playstation 5</option>
@@ -50,15 +50,15 @@
       </div>
       <div style="flex:1; min-width:120px;">
         <label style="font-size:0.85rem; color:var(--text-secondary);">Preço mín</label>
-        <input type="number" step="0.01" name="price_min" value="{{ priceMin }}" placeholder="0" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border-primary); background:var(--bg-primary); color:var(--text-primary);">
+        <input type="number" step="0.01" name="price_min" value="{{ priceMin }}" placeholder="0" style="width:100%; padding:10px; border-radius:var(--radius-xs); border:1px solid var(--border-primary); background:var(--bg-tertiary); color:var(--text-primary); font-size:0.85rem;">
       </div>
       <div style="flex:1; min-width:120px;">
         <label style="font-size:0.85rem; color:var(--text-secondary);">Preço máx</label>
-        <input type="number" step="0.01" name="price_max" value="{{ priceMax }}" placeholder="500" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border-primary); background:var(--bg-primary); color:var(--text-primary);">
+        <input type="number" step="0.01" name="price_max" value="{{ priceMax }}" placeholder="500" style="width:100%; padding:10px; border-radius:var(--radius-xs); border:1px solid var(--border-primary); background:var(--bg-tertiary); color:var(--text-primary); font-size:0.85rem;">
       </div>
       <div style="flex:1; min-width:140px;">
         <label style="font-size:0.85rem; color:var(--text-secondary);">Ordenar</label>
-        <select name="sort" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border-primary); background:var(--bg-primary); color:var(--text-primary);">
+        <select name="sort" style="width:100%; padding:10px; border-radius:var(--radius-xs); border:1px solid var(--border-primary); background:var(--bg-tertiary); color:var(--text-primary); font-size:0.85rem;">
           <option value="latest" {{ sort === 'latest' ? 'selected' : '' }}>Mais recentes</option>
           <option value="price_asc" {{ sort === 'price_asc' ? 'selected' : '' }}>Menor preço</option>
           <option value="price_desc" {{ sort === 'price_desc' ? 'selected' : '' }}>Maior preço</option>

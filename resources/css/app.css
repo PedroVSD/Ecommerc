@@ -1,557 +1,155 @@
 /* =======================================================
-   APP STYLES - Páginas de Login/Signup e Públicas
+   APP — Auth / Públicas / Detalhes — GRID_01
+   Geometria reta • Bordas 1px • 2px radius • Grid rigoroso
    ======================================================= */
-
-/* Importa variáveis e reset base */
 @import url('_variables.css');
 @import url('_reset.css');
 
-/* ==================
-   ESTRUTURA LOGIN/SIGNUP
-   ================== */
 .login-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  padding: 2rem;
-  background-color: var(--bg-primary); /* MUDOU */
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 24px;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-primary);
 }
+.login-box { display: flex; flex-direction: column; align-items: center; gap: 32px; width: 100%; max-width: 960px; }
+.sigunp-layout{ width: 60rem; gap: 40px; }
+.brand-section { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.brand-logo { display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 8px; }
+.brand-icon { width: 56px; height: 56px; color: var(--text-primary); }
+.brand-name { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text-primary); text-transform: uppercase; }
+.brand-slogan { font-size: 0.85rem; color: var(--text-secondary); text-align: center; margin-top: 6px; letter-spacing: 0.02em; }
 
-.login-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4rem;
-}
-
-.sigunp-layout{
-  width: 60rem;
-  gap: 5rem;
-}
-
-/* Seção da Marca (Lado Esquerdo) */
-.brand-section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.brand-logo {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.brand-icon {
-  width: 10rem;
-  height: 10rem;
-  color: var(--text-primary);
-}
-
-.brand-name {
-  font-size: 2.25rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.brand-slogan {
-  font-size: 1.25rem;
-  color: var(--text-secondary); /* MUDOU */
-  text-align: center;
-  margin-top: -3rem;
-}
-
-/* Seção do Formulário (Lado Direito) */
 .form-section {
-  background-color: var(--bg-secondary); /* MUDOU */
-  padding: 2rem;
-  border-radius: 0.75rem;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: 24rem;
-  border: 1px solid var(--border-primary); /* Adicionado para consistência */
+  background: var(--bg-secondary);
+  padding: 20px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-primary);
+  width: 100%; max-width: 380px;
+  box-shadow: none;
 }
+.singup-form{ max-width: 440px; }
+.form-header { text-align: left; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-primary); }
+.header-title { font-weight: 700; color: var(--text-primary); font-size: 0.95rem; letter-spacing: -0.01em; }
+.header-subtitle { color: var(--text-secondary); font-size: 0.82rem; margin-top: 4px; }
 
-.singup-form{
-  max-width: 40rem;
-}
-
-.form-header {
-  text-align: center;
-  margin-bottom: 2rem;
-}
-
-.header-title {
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.header-subtitle {
-  color: var(--text-secondary); /* MUDOU */
-}
-
-/* Estilos do Formulário */
-.form-group {
-  margin-bottom: 1.5rem;
-}
-
+.form-group { margin-bottom: 14px; }
 .form-label {
-  display: block;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--text-secondary); /* MUDOU */
-  margin-bottom: 0.5rem;
+  display: block; font-size: 0.70rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--text-secondary); margin-bottom: 6px;
 }
-
-.input-wrapper {
-  position: relative;
-}
-
+.input-wrapper { position: relative; }
 .input-icon {
-  position: absolute;
-  left: 0.75rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-secondary); /* MUDOU */
-  width: 1.25rem;
-  height: 1.25rem;
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  color: var(--text-muted); width: 16px; height: 16px; display: grid; place-items: center;
+  font-size: 0.85rem;
 }
-
 .form-input {
   width: 100%;
-  background-color: var(--bg-primary); /* MUDOU (para contrastar com o form) */
+  background: var(--bg-tertiary);
   border: 1px solid var(--border-primary);
-  border-radius: 0.5rem;
-  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border-radius: var(--radius-xs);
+  padding: 10px 12px 10px 32px;
   color: var(--text-primary);
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  font-size: 0.875rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
-
-.form-input:focus {
-  border-color: var(--accent-primary);
-  /* Sombra moderna usando a cor de acento */
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-primary) 30%, transparent);
-}
+.form-input:focus { border-color: var(--accent-primary); background: var(--bg-secondary); box-shadow: none; outline: 1px solid var(--accent-primary); outline-offset: -1px; }
+.form-input::placeholder { color: var(--text-muted); }
 
 .error-message{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 3px;
-  background-color: color-mix(in srgb, var(--accent-danger) 85%, black); /* MUDOU */
-  color: var(--text-on-accent); /* MUDOU */
-  text-align: center;
-  border: solid 1px var(--text-on-accent); /* MUDOU */
-  padding: 3px;
-  margin-bottom: 10px;
-  border-radius: 5px;
+  display: flex; justify-content: center; align-items: center; gap: 6px;
+  background: var(--accent-danger); color: #FFFFFF;
+  text-align: center; border: 1px solid var(--accent-danger);
+  padding: 8px 10px; margin-bottom: 10px;
+  border-radius: var(--radius-xs); font-size: 0.82rem; font-weight: 600;
 }
-
-.error-message-create{
-  margin-top: 1rem;   /* Coloque apenas um pequeno espaço */
-  margin-bottom: 1.5rem; /* Espaço para separar do botão */
-  width: 100%; /* Garante que ocupe a largura correta se precisar */
-}
-
-.forgot-password {
-  text-align: right;
-  margin-bottom: 1.5rem;
-  display: flex;
-  justify-content: space-between;
-}
-
-.forgot-password a {
-  font-size: 0.875rem;
-  color: var(--text-secondary); /* MUDOU */
-  text-decoration: underline;
-  transition: color 0.2s;
-}
-
-.forgot-password a:hover {
-  color: var(--text-primary);
-}
+.error-message-create{ margin-top: 10px; margin-bottom: 14px; width: 100%; }
+.forgot-password { display: flex; justify-content: space-between; margin-bottom: 14px; }
+.forgot-password a { font-size: 0.78rem; color: var(--text-secondary); text-decoration: none; border-bottom: 1px solid var(--border-primary); padding-bottom: 2px; }
+.forgot-password a:hover { color: var(--accent-primary); border-bottom-color: var(--accent-primary); }
 
 .btn-submit {
-  width: 100%;
-  background-color: var(--accent-primary);
-  color: var(--text-on-accent); /* MUDOU (Acessibilidade) */
-  font-weight: 700;
-  padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
-  border: none;
-  cursor: pointer;
-  transition: filter 0.2s ease; /* MUDOU */
+  width: 100%; background: var(--accent-primary); color: var(--text-on-accent);
+  font-weight: 700; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 12px 16px; border-radius: var(--radius-xs);
+  border: 1px solid var(--accent-primary); cursor: pointer;
+  transition: background-color 0.15s ease;
 }
+.btn-submit:hover { background: var(--accent-primary-hover); border-color: var(--accent-primary-hover); }
 
-.btn-submit:hover {
-  filter: brightness(90%); /* MUDOU */
-}
+.header-logo-title { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; }
+.form-header-icon { width: 20px; height: 20px; }
 
-.header-logo-title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-bottom: 0.25rem;
-}
+/* Criar conta */
+.promo-section { display: flex; flex-direction: column; align-items: center; max-width: 28rem; padding-right: 24px; text-align: center; }
+.promo-title { font-size: 1.6rem; line-height: 1.1; font-weight: 800; color: var(--text-primary); letter-spacing: -0.02em; }
+.signup-header { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; margin-bottom: 16px; gap: 8px; }
+.signup-logo-icon { width: 40px; height: auto; }
+.signup-brand-name { display: block; font-weight: 700; color: var(--text-secondary); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
 
-.form-header-icon {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-/* =============================================== */
-/* Estilos da Página de Criar Conta               */
-/* =============================================== */
-
-.promo-section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 28rem;
-  padding-right: 2rem;
-  text-align: center;
-}
-
-.promo-title {
-  font-size: 2.25rem;
-  line-height: 1.2;
-  font-weight: 600;
-  color: var(--accent-primary);
-}
-
-.signup-header {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  margin-bottom: 2rem;
-}
-
-.signup-logo-icon {
-  width: 5rem;
-  height: auto;
-}
-
-.signup-brand-name {
-  display: block;
-  font-weight: 600;
-  margin-top: -0.75rem;
-  color: var(--text-secondary);
-}
-
-/* =========================================
-   PÁGINA DE DETALHES PÚBLICA (ESTILO NOVO)
-   ========================================= */
-
-/* --- Header Específico de Detalhes --- */
+/* Detalhes pública */
 .details-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px var(--grid-gutter);
   border-bottom: 1px solid var(--border-primary);
-  background-color: var(--bg-secondary);
+  background: var(--bg-secondary); height: 56px;
 }
-
 .btn-back-home {
-  text-decoration: none;
-  color: var(--text-secondary);
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  transition: all 0.2s;
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--border-primary);
-  border-radius: 8px;
-  font-size: 0.9rem;
+  text-decoration: none; color: var(--text-secondary); font-weight: 600;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 12px; border: 1px solid var(--border-primary);
+  border-radius: var(--radius-xs); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase;
+  background: var(--bg-secondary);
 }
+.btn-back-home:hover { color: var(--text-primary); border-color: var(--accent-primary); background: var(--bg-accent-subtle); }
 
-.btn-back-home:hover {
-  color: var(--text-primary);
-  border-color: var(--accent-primary);
-  background-color: rgba(255, 255, 255, 0.05);
-}
-
-/* --- Container Principal --- */
 .public-details-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem;
-  /* Grid: Imagem (Esq) | Card de Compra (Dir) */
-  display: grid;
-  grid-template-columns: 1fr 380px; 
-  gap: 2.5rem;
-  align-items: start;
+  max-width: var(--grid-max); margin: 0 auto; padding: 24px;
+  display: grid; grid-template-columns: 1.55fr 0.75fr; gap: 24px; align-items: start;
 }
-
-/* --- Coluna da Esquerda (Visual) --- */
-.game-visuals {
-  display: flex;
-  flex-direction: column;
-}
-
-.game-cover-public {
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-  box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5);
-  border: 1px solid var(--border-primary);
-  object-fit: cover;
-}
-
-/* --- Coluna da Direita (Buy Card Sticky) --- */
+.game-visuals { display: flex; flex-direction: column; border: 1px solid var(--border-primary); border-radius: var(--radius-xs); overflow: hidden; background: var(--bg-secondary); }
+.game-cover-public { width: 100%; height: auto; border-radius: 0; border: none; object-fit: cover; display: block; }
 .buy-card {
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-primary);
-  border-radius: 12px;
-  padding: 2rem;
-  position: sticky;
-  top: 2rem; /* Faz o card acompanhar a rolagem */
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  background: var(--bg-secondary); border: 1px solid var(--border-primary);
+  border-radius: var(--radius-xs); padding: 16px;
+  position: sticky; top: 80px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: none;
 }
+.game-title-public { font-size: 1.45rem; font-weight: 800; line-height: 1.1; color: var(--text-primary); letter-spacing: -0.02em; }
+.description-box { background: transparent; border: none; padding: 0; margin-bottom: 16px; border-left: 3px solid var(--accent-primary); padding-left: 12px; }
+.meta-list { display: flex; flex-direction: column; gap: 10px; }
+.meta-item { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--text-secondary); font-weight: 500; }
+.meta-item i { width: 20px; text-align: center; color: var(--accent-primary); font-size: 0.9rem; }
+.separator-line { border-bottom: 1px solid var(--border-primary); margin-bottom: 12px; padding-bottom: 8px; }
 
-.game-title-public {
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--text-primary);
-  margin-bottom: 1rem;
-}
+.platforms-container { margin-bottom: 12px; }
+.platforms-label { display: block; margin-bottom: 6px; color: var(--text-secondary); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.platforms-list { display: flex; flex-wrap: wrap; gap: 6px; }
 
-/* Nova Caixa de Descrição */
-.description-box {
-  background-color: rgba(0,0,0,0.2); /* Fundo sutilmente mais escuro */
-  padding: 1rem;
-  border-radius: 8px;
-  margin-bottom: 1.5rem;
-  color: var(--text-primary);
-  line-height: 1.6;
-  font-size: 0.95rem;
-  border-left: 3px solid var(--accent-primary); /* Detalhe colorido na esquerda */
-}
+.price-display { display: flex; flex-direction: column; margin-bottom: 8px; border-top: 1px solid var(--border-primary); padding-top: 12px; }
+.price-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.price-value { font-size: 1.6rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.02em; }
 
-/* Linhas de Informação (Data, Avaliação, Gênero) */
-.info-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 10px;
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-}
-
-.info-row i {
-  width: 20px;
-  text-align: center;
-  color: var(--accent-primary);
-}
-
-.separator-line {
-  border-bottom: 1px solid var(--border-primary);
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.5rem;
-}
-
-/* Seção de Plataformas */
-.platforms-container {
-  margin-bottom: 1.5rem;
-}
-
-.platforms-label {
-  display: block; 
-  margin-bottom: 0.5rem; 
-  color: var(--text-secondary); 
-  font-size: 0.9rem;
-}
-
-.platforms-list {
-  display: flex; 
-  flex-wrap: wrap; 
-  gap: 8px;
-}
-
-/* Preço */
-.price-display {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 1rem;
-}
-
-.price-label {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-}
-
-.price-value {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: var(--accent-success);
-}
-
-/* Botões de Ação */
-.actions-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
+.actions-stack { display: flex; flex-direction: column; gap: 8px; }
 .btn-buy-large {
-  width: 100%;
-  background-color: var(--accent-success);
-  color: #fff;
-  font-size: 1.1rem;
-  font-weight: 700;
-  padding: 1rem;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  transition: filter 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+  width: 100%; background: var(--accent-primary); color: var(--text-on-accent);
+  font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 12px; border-radius: var(--radius-xs); border: 1px solid var(--accent-primary);
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
 }
-
-.btn-buy-large:hover {
-  filter: brightness(90%);
-}
-
+.btn-buy-large:hover { background: var(--accent-primary-hover); }
 .btn-cart-outline {
-  width: 100%;
-  background-color: transparent;
-  border: 2px solid var(--border-primary);
-  color: var(--text-primary);
-  font-weight: 600;
-  padding: 0.8rem;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+  width: 100%; background: var(--bg-secondary); border: 1px solid var(--border-primary);
+  color: var(--text-primary); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 10px; border-radius: var(--radius-xs); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
 }
+.btn-cart-outline:hover { border-color: var(--text-primary); background: var(--bg-tertiary); }
 
-.btn-cart-outline:hover {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-}
-
-/* Responsividade */
 @media (max-width: 900px) {
-  .public-details-container {
-    grid-template-columns: 1fr;
-  }
-  .buy-card {
-    position: static;
-    order: 2; /* No mobile, a imagem (1) vem primeiro, depois o card (2) */
-  }
+  .public-details-container { grid-template-columns: 1fr; gap: 16px; padding: 16px; }
+  .buy-card { position: static; }
 }
-
-/* =========================================
-   Cores DE PLATAFORMA 
-   ========================================= */
-
-.platforms-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px; /* Espaço entre as bolinhas */
-  margin-top: 5px;
-}
-
-.platform-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 16px;       /* Tamanho do "preenchimento" interno */
-  border-radius: 50px;     /* Faz ficar redondo (pílula) */
-  font-size: 0.75rem;      /* Tamanho da letra */
-  font-weight: 700;        /* Negrito */
-  color: white;            /* Texto branco */
-  text-transform: uppercase;
-  white-space: nowrap;
-  letter-spacing: 0.5px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Sombra leve */
-}
-
-/* --- Cores Específicas --- */
-
-/* PlayStation (Azul) */
-.ps-style {
-  background-color: #0070d1; 
-}
-
-/* Xbox (Verde) */
-.xbox-style {
-  background-color: #107c10;
-}
-
-/* Nintendo Switch (Vermelho) */
-.switch-style {
-  background-color: #e60012;
-}
-
-/* PC (Cinza Escuro / Preto) */
-.pc-style {
-  background-color: #333333;
-  border: 1px solid #555; /* Borda sutil para diferenciar do fundo */
-}
-
-/* Genérico (Caso venha outra plataforma) */
-.generic-style {
-  background-color: #555555;
-}
-
-/* =========================================
-   META DADOS DO JOGO (ICONES E TEXTO)
-   ========================================= */
-
-/* Removemos o fundo escuro da caixa antiga para ficar limpo como na referência **/
-.description-box {
-  background-color: transparent; 
-  border: none;
-  padding: 0;
-  margin-bottom: 2rem;
-  border-left: none; /* Removemos a borda colorida lateral antiga */
-}
-
-.meta-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px; /* Espaço entre as linhas */
-}
-
-.meta-item {
-  display: flex;
-  align-items: center;
-  gap: 12px; /* Espaço entre o ícone e o texto */
-  font-size: 1rem;
-  color: #bfbfbf; /* Cor do texto cinza claro (quase branco) */
-  font-weight: 500;
-}
-
-/* Estilo dos Ícones */
-.meta-item i {
-  width: 24px; /* Largura fixa para alinhar o texto perfeitamente */
-  text-align: center;
-  color: var(--accent-primary); /* Usa o Azul do seu tema */
-  font-size: 1.1rem;
-}
-
-/* ==================
-   RESPONSIVIDADE
-   ================== */
-@media (min-width: 768px) { /* md do Tailwind */
-  .login-box {
-    flex-direction: row;
-  }
-}
+@media (min-width: 768px) { .login-box { flex-direction: row; } }
