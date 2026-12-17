@@ -1,7 +1,20 @@
 import { DateTime } from 'luxon'
 import hash from '@adonisjs/core/services/hash'
-import { BaseModel, beforeSave, column } from '@adonisjs/lucid/orm'
-export default class User extends BaseModel {
+import { compose } from '@adonisjs/core/helpers'
+import { BaseModel, column } from '@adonisjs/lucid/orm'
+import { withAuthFinder } from '@adonisjs/auth/mixins/lucid'
+
+/**
+ * O mixin withAuthFinder faz o hash da senha ao salvar e oferece o
+ * verifyCredentials, que leva o mesmo tempo exista ou não o e-mail
+ * (evita descobrir e-mails cadastrados pelo tempo de resposta).
+ */
+const AuthFinder = withAuthFinder(() => hash.use(), {
+  uids: ['email'],
+  passwordColumnName: 'password',
+})
+
+export default class User extends compose(BaseModel, AuthFinder) {
   @column({ isPrimary: true })
   declare id: number
 
@@ -43,20 +56,4 @@ export default class User extends BaseModel {
 
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime
-
-  @beforeSave()
-  public static async hashPassword(user: User) {
-    if (user.$dirty.password) {
-      user.password = await hash.make(user.password)
-    }
-  }
-
-  static async verifyCredentials(email: string, password: string): Promise<User> {
-    const user = await User.findByOrFail('email', email)
-
-    if (await hash.verify(user.password, password)) {
-      return user
-    }
-    throw new Error('E-mail ou senha inválidos.')
-  }
 }

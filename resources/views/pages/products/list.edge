@@ -2,135 +2,162 @@
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ainda Games - Gerenciar Produtos</title>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    @vite(['resources/css/admin.css', 'resources/js/tema.js'])
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produtos — Admin · Ainda Games</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  @vite(['resources/css/admin.css', 'resources/css/account.css', 'resources/js/tema.js'])
 </head>
 
-<body>
+<body class="with-site-header">
+  @!component('components/header')
 
-    @!component('components/menu-trigger')
-    @!component('components/mobile-menu')
-    @!component('components/btn-theme')
-    
+  <main class="page">
+    <nav class="crumbs" aria-label="Navegação">
+      <a href="{{ route('home') }}">Loja</a><i class="fa-solid fa-chevron-right"></i>
+      <span>Admin</span><i class="fa-solid fa-chevron-right"></i>
+      <span>Produtos</span>
+    </nav>
 
-    <main class="main-content">
-        <div class="user-list-container">
-            
-            <header class="list-header">
-                <div class="header-content">
-                    @if(term)
-                        <h1>Resultados para "{{ term }}"</h1>
-                        <p>Encontramos {{ products.total }} jogos.</p>
-                        <a href="{{ route('products.index') }}" style="font-size: 0.9rem; color: var(--accent-primary); text-decoration: none;">
-                            <i class="fa-solid fa-xmark"></i> Limpar busca
-                        </a>
-                    @else
-                        <h1>Produtos Cadastrados</h1>
-                        <p>Gerencie o catálogo de jogos da loja.</p>
-                    @endif
-                </div>
-                
-                <a href="{{ route('products.create') }}" class="btn btn-primary">
-                    <i class="fa-solid fa-plus"></i>
-                    Adicionar Novo Produto
-                </a>
-            </header>
+    <div class="page-head">
+      <div>
+        <h1>Produtos</h1>
+        <p>Gerencie o catálogo de jogos da loja.</p>
+      </div>
+      <div class="page-actions">
+        <a href="{{ route('products.create') }}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Novo produto</a>
+      </div>
+    </div>
 
-            <div class="table-wrapper">
-                <table class="user-table">
-                    <thead>
-                        <tr>
-                            <th>Produto</th>
-                            <th>Plataforma</th>
-                            <th>Preço</th>
-                            <th>Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @each(product in products)
-                        <tr>
-                            <td>
-                                <div class="user-info">
-                                    <img src="{{ product.image && product.image.startsWith('http') ? product.image : asset('uploads/' + (product.image || 'default.png')) }}"
-                                        alt="{{ product.name }}" class="avatar-sm product-cover"
-                                        style="object-fit: cover;">
-                                    <span>{{ product.name }}</span>
-                                </div>
-                            </td>
-                            <td>
-                                <div style="display: flex; flex-wrap: wrap; gap: 5px;">
-                                    @each(plat in product.platform)
-                                        @if(plat === 'Playstation 5')
-                                            <span class="platform-badge ps-style">PS5</span>
-                                        @elseif(plat === 'PC')
-                                            <span class="platform-badge pc-style">PC</span>
-                                        @elseif(plat === 'Nintendo Switch')
-                                            <span class="platform-badge switch-style">Switch</span>
-                                        @elseif(plat === 'Xbox Series X/S')
-                                            <span class="platform-badge xbox-style">Xbox</span>
-                                        @else
-                                            <span class="platform-badge generic-style">{{ plat }}</span>
-                                        @endif
-                                    @end
-                                </div>
-                            </td>
-                            <td>{{ product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }}</td>
-                            <td>
-                                <div class="action-buttons">
-                                    <a href="{{ route('products.show', { id: product.id }) }}"
-                                        class="btn-action btn-view-sm" title="Ver detalhes">
-                                        <i class="fa-solid fa-eye"></i>
-                                    </a>
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat-icon"><i class="fa-solid fa-box-archive"></i></div>
+        <div><div class="stat-label">Produtos</div><div class="stat-value">{{ stats.products }}</div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon green"><i class="fa-solid fa-bag-shopping"></i></div>
+        <div><div class="stat-label">Unidades vendidas</div><div class="stat-value">{{ stats.sold }}</div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon amber"><i class="fa-solid fa-sack-dollar"></i></div>
+        <div><div class="stat-label">Receita</div><div class="stat-value">{{ stats.revenue.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }}</div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon"><i class="fa-solid fa-tag"></i></div>
+        <div><div class="stat-label">Preço médio</div><div class="stat-value">{{ stats.avgPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }}</div></div>
+      </div>
+    </div>
 
-                                    <a href="{{ route('products.edit', { id: product.id }) }}"
-                                        class="btn-action btn-edit-sm" title="Editar">
-                                        <i class="fa-solid fa-pencil"></i>
-                                    </a>
+    <section class="panel">
+      <div class="panel-head">
+        <span class="panel-title">{{ q ? 'Resultados para "' + q + '"' : 'Catálogo' }} · {{ products.total }}</span>
+        <form method="GET" action="{{ route('products.index') }}" class="toolbar-search" role="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" name="q" value="{{ q }}" placeholder="Buscar por nome ou gênero" aria-label="Buscar produtos">
+          @if(q)
+            <a href="{{ route('products.index') }}" title="Limpar busca" aria-label="Limpar busca"><i class="fa-solid fa-xmark"></i></a>
+          @endif
+        </form>
+      </div>
 
-                                    <form method="POST"
-                                        action="{{ route('products.destroy', { id: product.id }) }}?_method=DELETE"
-                                        onsubmit="return confirm('Tem certeza que deseja excluir?');">
-                                        {{ csrfField() }}
-                                        <button type="submit" class="btn-action btn-delete-sm" title="Excluir">
-                                            <i class="fa-solid fa-trash"></i>
-                                        </button>
-                                    </form>
-                                </div>
-                            </td>
-                        </tr>
-                        @end
-                    </tbody>
-                </table>
-
-                <div class="pagination-container">
-                    <div class="pagination-info">
-                        Mostrando
-                        <strong>{{ (products.currentPage - 1) * products.perPage + 1 }}</strong>
-                        a
-                        <strong>{{ products.currentPage === products.lastPage ? products.total : products.currentPage * products.perPage }}</strong>
-                        de <strong>{{ products.total }}</strong> jogos
-                    </div>
-                    
-                    <div class="pagination-links">
-                        @each(anchor in products.getUrlsForRange(1, products.lastPage))
-                            <a href="{{ route('products.index', {}, { qs: { page: anchor.page, q: term } }) }}"
-                                class="page-link {{ anchor.isActive ? 'active' : '' }}">
-                                {{ anchor.page }}
-                            </a>
-                        @end
-                    </div>
-                </div>
-            </div>
+      @if(products.total === 0)
+        <div class="empty">
+          <div class="empty-icon"><i class="fa-solid fa-box-open"></i></div>
+          <h3>{{ q ? 'Nenhum produto encontrado' : 'Nenhum produto cadastrado' }}</h3>
+          <p>{{ q ? 'Tente outro nome ou gênero.' : 'Cadastre o primeiro jogo da loja.' }}</p>
+          <a href="{{ route('products.create') }}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Novo produto</a>
         </div>
-    </main>
+      @else
+        <table class="dtable">
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Plataformas</th>
+              <th>Avaliação</th>
+              <th class="num">Vendidos</th>
+              <th class="num">Preço</th>
+              <th class="actions"><span class="sr-only">Ações</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @each(product in products)
+              <tr>
+                <td class="cell-main">
+                  <div class="ident">
+                    <img class="ident-cover" alt=""
+                      src="{{ product.image && product.image.startsWith('http') ? product.image : asset('uploads/' + (product.image || 'default.png')) }}">
+                    <div class="ident-text">
+                      <div class="ident-name">{{ product.name }}</div>
+                      <div class="ident-sub">{{ product.genre || 'Sem gênero' }} · #{{ product.id }}</div>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Plataformas">
+                  <div class="badge-row">
+                    @each(plat in product.platform)
+                      @if(plat === 'Playstation 5')
+                        <span class="platform-badge ps-style">PS5</span>
+                      @elseif(plat === 'PC')
+                        <span class="platform-badge pc-style">PC</span>
+                      @elseif(plat === 'Nintendo Switch')
+                        <span class="platform-badge switch-style">Switch</span>
+                      @elseif(plat === 'Xbox Series X/S')
+                        <span class="platform-badge xbox-style">Xbox</span>
+                      @else
+                        <span class="platform-badge generic-style">{{ plat }}</span>
+                      @endif
+                    @end
+                  </div>
+                </td>
+                <td data-label="Avaliação">
+                  @if(ratings[product.id])
+                    <span class="rating"><i class="fa-solid fa-star"></i> {{ ratings[product.id].avg.toLocaleString('pt-BR') }}</span>
+                    <span class="muted">({{ ratings[product.id].count }})</span>
+                  @else
+                    <span class="muted">—</span>
+                  @endif
+                </td>
+                <td class="num" data-label="Vendidos">{{ sales[product.id] || 0 }}</td>
+                <td class="num" data-label="Preço"><strong>{{ product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }}</strong></td>
+                <td class="actions">
+                  <div class="icon-actions">
+                    <a href="{{ route('products.detail', { id: product.id }) }}" class="icon-btn" title="Ver na loja" aria-label="Ver na loja"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    <a href="{{ route('products.edit', { id: product.id }) }}" class="icon-btn" title="Editar" aria-label="Editar"><i class="fa-solid fa-pen"></i></a>
+                    <form method="POST" action="{{ route('products.destroy', { id: product.id }) }}?_method=DELETE"
+                      data-confirm="Excluir “{{ product.name }}”? Essa ação não pode ser desfeita.">
+                      {{ csrfField() }}
+                      <button type="submit" class="icon-btn danger" title="Excluir" aria-label="Excluir"><i class="fa-solid fa-trash"></i></button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            @end
+          </tbody>
+        </table>
+
+        <div class="pager">
+          <div>
+            Mostrando <strong>{{ (products.currentPage - 1) * products.perPage + 1 }}</strong>–<strong>{{ Math.min(products.currentPage * products.perPage, products.total) }}</strong>
+            de <strong>{{ products.total }}</strong>
+          </div>
+          @if(products.lastPage > 1)
+            <div class="pager-links">
+              @each(anchor in products.getUrlsForRange(1, products.lastPage))
+                <a href="{{ route('products.index', {}, { qs: q ? { page: anchor.page, q } : { page: anchor.page } }) }}"
+                  class="{{ anchor.isActive ? 'active' : '' }}">{{ anchor.page }}</a>
+              @end
+            </div>
+          @endif
+        </div>
+      @endif
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('form[data-confirm]').forEach((form) => {
+      form.addEventListener('submit', (e) => { if (!confirm(form.dataset.confirm)) e.preventDefault() })
+    })
+  </script>
 </body>
 
 </html>

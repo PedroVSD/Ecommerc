@@ -1,79 +1,163 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎮Vai jogando - Lista de Contas</title>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    
-    @vite(['resources/js/tema.js', 'resources/css/admin.css'])
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contas — Admin · Ainda Games</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  @vite(['resources/css/admin.css', 'resources/css/account.css', 'resources/js/tema.js'])
 </head>
 
-<body>
+<body class="with-site-header">
+  @!component('components/header')
 
-    @!component('components/menu-trigger')
-    @!component('components/mobile-menu')
-    @!component('components/btn-theme')
-    <main class="main-content">
-        <div class="user-list-container">
-            <header class="list-header">
-                <h1>Contas Cadastradas</h1>
-                <p>Gerencie todos os usuários do sistema.</p>
-            </header>
+  <main class="page">
+    <nav class="crumbs" aria-label="Navegação">
+      <a href="{{ route('home') }}">Loja</a><i class="fa-solid fa-chevron-right"></i>
+      <span>Admin</span><i class="fa-solid fa-chevron-right"></i>
+      <span>Contas</span>
+    </nav>
 
-            <div class="table-wrapper">
-                <table class="user-table">
-                    <thead>
-                        <tr>
-                            <th>Usuário</th>
-                            <th>Email</th>
-                            <th>Data de Cadastro</th>
-                            <th>Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                            @each(user in users)
-                        <tr>
-                            <td>
-                                <div class="user-info">
-                                    {{-- Usando um avatar genérico --}}
-                                    <!--https://i.pravatar.cc/150?u={{ user.email }} esse link estava no src abaixo}-->
-                                    <img src="" alt="Avatar"
-                                        class="avatar-sm">
-                                    <span>{{ user.name }}</span>
-                                </div>
-                            </td>
-                            <td>{{ user.email }}</td>
-                            <td>{{ user.createdAt.toFormat('dd LLL, yyyy') }}</td>
-                            <td>
-                                <div class="action-buttons">
-                                    <a href="{{ route('users.edit', { id: user.id }) }}" class="btn-action btn-edit-sm" title="Editar">
-                                        <i class="fa-solid fa-pencil"></i>
-                                    </a>
-                                    
-                                    <form method="POST"
-                                        action="{{ route('users.destroy', { id: user.id }) }}?_method=DELETE">
-                                        {{ csrfField() }}
-                                        <button type="submit" class="btn-action btn-delete-sm" title="Vai excluindo o usuário">
-                                            <i class="fa-solid fa-trash"></i>
-                                        </button>
-                                    </form>
-                                </div>
-                            </td>
-                        </tr>
-                        @end
-                    </tbody>
-                </table>
-            </div>
+    <div class="page-head">
+      <div>
+        <h1>Contas cadastradas</h1>
+        <p>Clientes e administradores da loja.</p>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+        <div><div class="stat-label">Contas</div><div class="stat-value">{{ stats.total }}</div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon green"><i class="fa-solid fa-user-plus"></i></div>
+        <div><div class="stat-label">Novas (30 dias)</div><div class="stat-value">{{ stats.recent }}</div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon amber"><i class="fa-solid fa-bag-shopping"></i></div>
+        <div><div class="stat-label">Já compraram</div><div class="stat-value">{{ stats.buyers }}</div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon red"><i class="fa-solid fa-shield-halved"></i></div>
+        <div><div class="stat-label">Administradores</div><div class="stat-value">{{ stats.admins }}</div></div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <span class="panel-title">{{ q ? 'Resultados para "' + q + '"' : 'Todas as contas' }} · {{ users.total }}</span>
+        <form method="GET" action="{{ route('users.index') }}" class="toolbar-search" role="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" name="q" value="{{ q }}" placeholder="Buscar por nome ou e-mail" aria-label="Buscar contas">
+          @if(q)
+            <a href="{{ route('users.index') }}" title="Limpar busca" aria-label="Limpar busca"><i class="fa-solid fa-xmark"></i></a>
+          @endif
+        </form>
+      </div>
+
+      @if(users.total === 0)
+        <div class="empty">
+          <div class="empty-icon"><i class="fa-solid fa-user-slash"></i></div>
+          <h3>Nenhuma conta encontrada</h3>
+          <p>Tente outro nome ou e-mail.</p>
         </div>
-    </main>
+      @else
+        <table class="dtable">
+          <thead>
+            <tr>
+              <th>Usuário</th>
+              <th>Perfil</th>
+              <th class="num">Pedidos</th>
+              <th class="num">Total gasto</th>
+              <th>Cadastro</th>
+              <th class="actions"><span class="sr-only">Ações</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @each(user in users)
+              @let(deleted = user.email.endsWith(deletedDomain))
+              @let(isMe = auth.user.id === user.id)
+              <tr class="{{ deleted ? 'is-muted' : '' }}">
+                <td class="cell-main">
+                  <div class="ident">
+                    <div class="ident-avatar">
+                      @if(user.avatar)
+                        <img src="{{ asset('uploads/' + user.avatar) }}" alt="">
+                      @else
+                        {{ user.name.charAt(0).toUpperCase() }}
+                      @endif
+                    </div>
+                    <div class="ident-text">
+                      <div class="ident-name">{{ user.name }}</div>
+                      <div class="ident-sub">{{ deleted ? 'Dados pessoais removidos' : user.email }}</div>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Perfil">
+                  <div class="badge-row">
+                    @if(deleted)
+                      <span class="badge danger">Excluída</span>
+                    @elseif(user.is_admin)
+                      <span class="badge accent"><i class="fa-solid fa-shield-halved"></i> Admin</span>
+                    @else
+                      <span class="badge">Cliente</span>
+                    @endif
+                    @if(isMe)
+                      <span class="badge success">Você</span>
+                    @endif
+                  </div>
+                </td>
+                <td class="num" data-label="Pedidos">{{ purchases[user.id] ? purchases[user.id].orders : 0 }}</td>
+                <td class="num" data-label="Total gasto">
+                  @if(purchases[user.id])
+                    {{ purchases[user.id].spent.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }}
+                  @else
+                    <span class="muted">—</span>
+                  @endif
+                </td>
+                <td data-label="Cadastro">{{ user.createdAt.toFormat('dd/MM/yyyy') }}</td>
+                <td class="actions">
+                  @if(!deleted)
+                    <div class="icon-actions">
+                      <a href="{{ route('users.edit', { id: user.id }) }}" class="icon-btn" title="Editar" aria-label="Editar"><i class="fa-solid fa-pen"></i></a>
+                      <form method="POST" action="{{ route('users.destroy', { id: user.id }) }}"
+                        data-confirm="{{ isMe ? 'Excluir a SUA conta? Você será desconectado.' : 'Excluir a conta de “' + user.name + '”? Essa ação não pode ser desfeita.' }}">
+                        {{ csrfField() }}
+                        <button type="submit" class="icon-btn danger" title="Excluir" aria-label="Excluir"><i class="fa-solid fa-trash"></i></button>
+                      </form>
+                    </div>
+                  @endif
+                </td>
+              </tr>
+            @end
+          </tbody>
+        </table>
 
+        <div class="pager">
+          <div>
+            Mostrando <strong>{{ (users.currentPage - 1) * users.perPage + 1 }}</strong>–<strong>{{ Math.min(users.currentPage * users.perPage, users.total) }}</strong>
+            de <strong>{{ users.total }}</strong>
+          </div>
+          @if(users.lastPage > 1)
+            <div class="pager-links">
+              @each(anchor in users.getUrlsForRange(1, users.lastPage))
+                <a href="{{ route('users.index', {}, { qs: q ? { page: anchor.page, q } : { page: anchor.page } }) }}"
+                  class="{{ anchor.isActive ? 'active' : '' }}">{{ anchor.page }}</a>
+              @end
+            </div>
+          @endif
+        </div>
+      @endif
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('form[data-confirm]').forEach((form) => {
+      form.addEventListener('submit', (e) => { if (!confirm(form.dataset.confirm)) e.preventDefault() })
+    })
+  </script>
 </body>
 
 </html>

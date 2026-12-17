@@ -1,69 +1,105 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meus Pedidos — Ainda Games</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    @vite(['resources/js/tema.js', 'resources/css/admin.css', 'resources/css/home.css', 'resources/css/preview.css'])
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meus pedidos — Ainda Games</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  @vite(['resources/css/admin.css', 'resources/css/account.css', 'resources/js/tema.js'])
 </head>
-<body>
-    <div style="height:64px;">
-      @!component('components/header')
-      @!component('components/mobile-menu')
+
+<body class="with-site-header">
+  @!component('components/header')
+
+  <main class="page page--narrow">
+    <nav class="crumbs" aria-label="Navegação">
+      <a href="{{ route('home') }}">Loja</a><i class="fa-solid fa-chevron-right"></i>
+      <span>Minha conta</span><i class="fa-solid fa-chevron-right"></i>
+      <span>Pedidos</span>
+    </nav>
+
+    <div class="page-head">
+      <div>
+        <h1>Meus pedidos</h1>
+        <p>Todas as suas compras. A entrega é digital e imediata.</p>
+      </div>
+      <div class="page-actions">
+        <a href="{{ route('home') }}" class="btn btn-secondary"><i class="fa-solid fa-bag-shopping"></i> Continuar comprando</a>
+      </div>
     </div>
-    
 
-    <main style="max-width: 960px; margin: 0 auto; padding: 24px;">
-        <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
-          <a href="{{ route('home') }}" style="color:var(--text-secondary); text-decoration:none; font-size:0.9rem;"><i class="fa-solid fa-arrow-left"></i> Loja</a>
-          <span style="color:var(--border-primary);">/</span>
-          <span style="font-weight:700;">Histórico</span>
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat-icon"><i class="fa-solid fa-receipt"></i></div>
+        <div><div class="stat-label">Pedidos</div><div class="stat-value">{{ summary.orders }}</div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon green"><i class="fa-solid fa-gamepad"></i></div>
+        <div><div class="stat-label">Jogos comprados</div><div class="stat-value">{{ summary.games }}</div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon amber"><i class="fa-solid fa-wallet"></i></div>
+        <div><div class="stat-label">Total investido</div><div class="stat-value">{{ summary.spent.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }}</div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon"><i class="fa-regular fa-calendar"></i></div>
+        <div><div class="stat-label">Primeira compra</div><div class="stat-value">{{ summary.since ? summary.since.toFormat('MM/yyyy') : '—' }}</div></div>
+      </div>
+    </div>
+
+    @if(orders.length === 0)
+      <section class="panel">
+        <div class="empty">
+          <div class="empty-icon"><i class="fa-solid fa-receipt"></i></div>
+          <h3>Nenhum pedido ainda</h3>
+          <p>Seus jogos aparecem aqui assim que a compra for confirmada.</p>
+          <a href="{{ route('home') }}" class="btn btn-primary">Explorar jogos</a>
         </div>
-
-        <div style="background:var(--bg-secondary); border:1px solid var(--border-primary); border-radius:var(--radius-lg); padding:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
-            <div>
-                <h1 style="margin:0; font-size:1.3rem; font-weight:700;">Meus pedidos</h1>
-                <p style="margin:4px 0 0; color:var(--text-secondary); font-size:0.9rem;">{{ orders.length }} {{ orders.length === 1 ? 'pedido' : 'pedidos' }} • Entrega digital imediata</p>
+      </section>
+    @else
+      @each(order in orders)
+        <article class="order">
+          <div class="order-head">
+            <div class="order-meta">
+              <div><small>Pedido</small><span>#{{ order.id.toString().padStart(6, '0') }}</span></div>
+              <div><small>Data</small><span>{{ order.createdAt.toFormat("dd/MM/yyyy 'às' HH:mm") }}</span></div>
+              <div><small>Itens</small><span>{{ order.items.reduce((n, i) => n + i.quantity, 0) }}</span></div>
+              @if(order.status === 'paid')
+                <span class="badge success"><i class="fa-solid fa-check"></i> Pago</span>
+              @elseif(order.status === 'pending')
+                <span class="badge warn"><i class="fa-solid fa-clock"></i> Pendente</span>
+              @else
+                <span class="badge danger"><i class="fa-solid fa-xmark"></i> Cancelado</span>
+              @endif
             </div>
-            <a href="{{ route('home') }}" class="btn btn-secondary" style="border-radius:var(--radius-xs);"><i class="fa-solid fa-bag-shopping"></i> Continuar comprando</a>
-        </div>
+            <div class="order-total">{{ Number(order.totalAmount).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }}</div>
+          </div>
 
-        @if(orders.length === 0)
-            <div style="background:var(--bg-secondary); border:1px dashed var(--border-primary); border-radius:var(--radius-lg); text-align:center; padding:48px 24px;">
-                <div style="width:64px; height:64px; border-radius: var(--radius-xs); background:var(--bg-tertiary); display:flex; align-items:center; justify-content:center; margin:0 auto 12px; color:var(--text-muted); font-size:1.6rem;"><i class="fa-solid fa-receipt"></i></div>
-                <h3 style="margin:0;">Nenhum pedido ainda</h3>
-                <p style="margin:6px 0 0; color:var(--text-secondary);">Seus jogos aparecerão aqui após a compra.</p>
-                <a href="{{ route('home') }}" class="btn btn-primary" style="margin-top:16px; border-radius:var(--radius-xs);">Explorar jogos</a>
-            </div>
-        @else
-            <div style="display:flex; flex-direction:column; gap:14px;">
-                @each(order in orders)
-                <div style="background:var(--bg-secondary); border:1px solid var(--border-primary); border-radius:var(--radius-lg); overflow:hidden; transition:all 0.15s;" onmouseover="this.style.borderColor='var(--border-strong)'" onmouseout="this.style.borderColor='var(--border-primary)'">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:14px 18px; border-bottom:1px solid var(--border-primary); background:var(--bg-tertiary);">
-                        <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
-                            <span style="font-weight:700;"><span style="color:var(--text-muted);">#</span>{{ order.id.toString().padStart(6,'0') }}</span>
-                            <span style="display:flex; align-items:center; gap:6px; font-size:0.85rem; color:var(--text-secondary);"><i class="fa-regular fa-calendar"></i> {{ order.createdAt.toFormat('dd/MM/yyyy HH:mm') }}</span>
-                            <span style="font-size:0.8rem; padding:4px 10px; border-radius:var(--radius-xs); font-weight:700; color:white; background: {{ order.status === 'paid' ? 'var(--accent-success)' : order.status === 'pending' ? 'var(--accent-rating)' : 'var(--accent-danger)' }};">{{ order.status === 'paid' ? 'Pago • Entregue' : order.status === 'pending' ? 'Pendente' : 'Cancelado' }}</span>
-                        </div>
-                        <span style="font-weight:800; font-size:1.05rem;">{{ order.totalAmount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }}</span>
-                    </div>
-                    <div style="padding:14px 18px; display:flex; flex-direction:column; gap:10px;">
-                        @each(item in order.items)
-                            <div style="display:flex; gap:12px; align-items:center;">
-                                <img src="{{ item.product.image && item.product.image.startsWith('http') ? item.product.image : asset('uploads/' + (item.product.image || 'default.png')) }}" style="width:44px; height:58px; object-fit:cover; border-radius: var(--radius-xs); border:1px solid var(--border-primary);">
-                                <div style="flex:1; min-width:0;">
-                                    <div style="font-weight:600; font-size:0.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ item.product.name }}</div>
-                                    <div style="font-size:0.8rem; color:var(--text-secondary);">Qtd {{ item.quantity }} • {{ item.priceAtPurchase.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }} cada</div>
-                                </div>
-                                <span style="font-size:0.8rem; color:var(--text-muted);"><i class="fa-solid fa-download"></i> Digital</span>
-                            </div>
-                        @end
-                    </div>
+          <div class="order-items">
+            @each(item in order.items)
+              <div class="order-item">
+                <a href="{{ route('products.detail', { id: item.productId }) }}" class="ident">
+                  <img class="ident-cover" alt=""
+                    src="{{ item.product.image && item.product.image.startsWith('http') ? item.product.image : asset('uploads/' + (item.product.image || 'default.png')) }}">
+                  <div class="ident-text">
+                    <div class="ident-name">{{ item.product.name }}</div>
+                    <div class="ident-sub"><i class="fa-solid fa-download"></i> Digital · Qtd {{ item.quantity }}</div>
+                  </div>
+                </a>
+                <div class="order-item-price">
+                  <strong>{{ (item.priceAtPurchase * item.quantity).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }}</strong>
+                  @if(item.quantity > 1)
+                    <small>{{ Number(item.priceAtPurchase).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }} cada</small>
+                  @endif
                 </div>
-                @end
-            </div>
-        @endif
-    </main>
+              </div>
+            @end
+          </div>
+        </article>
+      @end
+    @endif
+  </main>
 </body>
+
 </html>

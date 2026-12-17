@@ -1,6 +1,7 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import Coupon from '#models/coupon'
 import vine from '@vinejs/vine'
+import { DateTime } from 'luxon'
 
 const couponValidator = vine.compile(
   vine.object({
@@ -27,6 +28,11 @@ export default class CouponsController {
   async store({ request, response, session }: HttpContext) {
     const payload = await request.validateUsing(couponValidator)
 
+    if (payload.discount_type === 'percent' && payload.discount_value > 100) {
+      session.flash('error', 'Desconto percentual não pode passar de 100%.')
+      return response.redirect().back()
+    }
+
     const exists = await Coupon.findBy('code', payload.code)
     if (exists) {
       session.flash('error', 'Código já existe.')
@@ -39,7 +45,7 @@ export default class CouponsController {
       discountValue: payload.discount_value,
       minPurchase: payload.min_purchase ?? 0,
       maxUses: payload.max_uses ?? null,
-      expiresAt: payload.expires_at ? (await import('luxon')).DateTime.fromJSDate(payload.expires_at) : null,
+      expiresAt: payload.expires_at ? DateTime.fromJSDate(payload.expires_at) : null,
       isActive: payload.is_active ?? true,
     })
 
@@ -56,7 +62,9 @@ export default class CouponsController {
 
   // API para validar e aplicar no carrinho
   async apply({ request, response, session, auth }: HttpContext) {
-    const code = String(request.input('code') || '').trim().toUpperCase()
+    const code = String(request.input('code') || '')
+      .trim()
+      .toUpperCase()
     if (!code) {
       session.flash('error', 'Informe o código do cupom.')
       return response.redirect().back()
@@ -70,11 +78,7 @@ export default class CouponsController {
 
     // Verifica se usuário já usou (regra 1 uso por usuário)
     if (auth.user) {
-      const used = await (await import('#models/coupon_usage')).default.query()
-        .where('coupon_id', coupon.id)
-        .where('user_id', auth.user.id)
-        .first()
-      if (used) {
+      if (await coupon.wasUsedBy(auth.user.id)) {
         session.flash('error', 'Você já usou este cupom.')
         return response.redirect().back()
       }

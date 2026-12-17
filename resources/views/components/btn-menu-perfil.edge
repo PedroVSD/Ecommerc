@@ -1,59 +1,94 @@
-<div class="header-right data-theme=dark">
-  @if(auth.isAuthenticated)
-  <div class="user-menu-container">
+{{-- Menu único do site: navegação, conta, admin, tema e sair --}}
+<div class="user-menu-container">
+  <input type="checkbox" id="user-dropdown-toggle" class="dropdown-toggle-input">
 
-    <input type="checkbox" id="user-dropdown-toggle" class="dropdown-toggle-input">
-
-    <label for="user-dropdown-toggle" class="user-icon-btn" title="Menu do Usuário">
-      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-        class="lucide lucide-circle-user-round-icon lucide-circle-user-round">
+  <label for="user-dropdown-toggle" class="user-icon-btn" title="Menu" aria-label="Abrir menu">
+    @if(auth.user && auth.user.avatar)
+      <img src="{{ asset('uploads/' + auth.user.avatar) }}" alt="" class="user-avatar">
+    @else
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M18 20a6 6 0 0 0-12 0" />
         <circle cx="12" cy="10" r="4" />
         <circle cx="12" cy="12" r="10" />
       </svg>
-    </label>
+    @endif
+    <i class="fa-solid fa-chevron-down user-caret"></i>
+  </label>
 
-    <div class="user-dropdown-menu">
+  <div class="user-dropdown-menu">
+    @if(auth.user)
       <div class="dropdown-header">
         <strong>{{ auth.user.name }}</strong>
         <small>{{ auth.user.email }}</small>
       </div>
+    @else
+      <div class="dropdown-header dropdown-header-guest">
+        <strong>Bem-vindo!</strong>
+        <small>Entre para ver pedidos e wishlist.</small>
+        <div class="dropdown-auth-actions">
+          <a href="{{ route('auth.showLogin') }}" class="dropdown-btn primary">Entrar</a>
+          <a href="{{ route('users.create') }}" class="dropdown-btn">Criar conta</a>
+        </div>
+      </div>
+    @endif
 
-      <hr>
+    <div class="dropdown-section">
+      <span class="dropdown-label">Loja</span>
+      <a href="{{ route('home') }}" class="dropdown-item {{ request.matchesRoute('home') ? 'active' : '' }}">
+        <i class="fa-solid fa-house"></i> Início
+      </a>
+      <a href="{{ route('products.search.tela', {}, { qs: { sort: 'price_asc' } }) }}" class="dropdown-item">
+        <i class="fa-solid fa-fire"></i> Ofertas
+      </a>
+      <a href="{{ route('cart.index') }}" class="dropdown-item {{ request.matchesRoute('cart.index') ? 'active' : '' }}">
+        <i class="fa-solid fa-cart-shopping"></i> Carrinho
+      </a>
+    </div>
 
-      <a href="{{ route('users.edit', { id: auth.user.id }) }}" class="dropdown-item">
-        <i class="fa-solid fa-user-pen"></i> Editar Perfil
-      </a>
-      <a href="{{ route('cart.index') }}" class="dropdown-item">
-        <i class="fa-solid fa-cart-shopping"></i> Meu Carrinho
-      </a>
-      <a href="{{ route('wishlist.index') }}" class="dropdown-item">
-        <i class="fa-solid fa-heart"></i> Wishlist
-      </a>
-      <a href="{{ route('orders.history') }}" class="dropdown-item">
-        <i class="fa-solid fa-clock-rotate-left"></i> Histórico
-      </a>
+    @if(auth.user)
+      <div class="dropdown-section">
+        <span class="dropdown-label">Minha conta</span>
+        <a href="{{ route('users.edit', { id: auth.user.id }) }}" class="dropdown-item {{ request.matchesRoute('users.edit') ? 'active' : '' }}">
+          <i class="fa-solid fa-user-pen"></i> Editar perfil
+        </a>
+        <a href="{{ route('wishlist.index') }}" class="dropdown-item {{ request.matchesRoute('wishlist.index') ? 'active' : '' }}">
+          <i class="fa-solid fa-heart"></i> Wishlist
+        </a>
+        <a href="{{ route('orders.history') }}" class="dropdown-item {{ request.matchesRoute('orders.history') ? 'active' : '' }}">
+          <i class="fa-solid fa-clock-rotate-left"></i> Meus pedidos
+        </a>
+      </div>
+    @endif
+
+    @if(auth.user && auth.user.is_admin)
+      <div class="dropdown-section">
+        <span class="dropdown-label">Admin</span>
+        <a href="{{ route('products.index') }}" class="dropdown-item {{ request.matchesRoute('products.index') ? 'active' : '' }}">
+          <i class="fa-solid fa-box-archive"></i> Produtos
+        </a>
+        <a href="{{ route('users.index') }}" class="dropdown-item {{ request.matchesRoute('users.index') ? 'active' : '' }}">
+          <i class="fa-solid fa-users"></i> Contas
+        </a>
+        <a href="{{ route('coupons.index') }}" class="dropdown-item {{ request.matchesRoute('coupons.index') ? 'active' : '' }}">
+          <i class="fa-solid fa-ticket"></i> Cupons
+        </a>
+      </div>
+    @endif
+
+    <div class="dropdown-section">
       <button type="button" class="dropdown-item theme-toggle-list">
-        <span class="sun">
-          <i class="fa-solid fa-sun"></i>Modo Claro
-        </span>
-        <span class="moon">
-          <i class="fa-solid fa-moon"></i>Modo Escuro
-        </span>
+        <span class="sun"><i class="fa-solid fa-sun"></i> Modo claro</span>
+        <span class="moon"><i class="fa-solid fa-moon"></i> Modo escuro</span>
       </button>
-      <hr>
-
-      <form action="{{ route('auth.logout') }}" method="POST">
-        {{ csrfField() }}
-        <button type="submit" class="dropdown-item logout-item">
-          <i class="fa-solid fa-right-from-bracket"></i> Sair
-        </button>
-      </form>
+      @if(auth.user)
+        <form action="{{ route('auth.logout') }}" method="POST">
+          {{ csrfField() }}
+          <button type="submit" class="dropdown-item logout-item">
+            <i class="fa-solid fa-right-from-bracket"></i> Sair
+          </button>
+        </form>
+      @endif
     </div>
   </div>
-
-  @else
-  <a href="{{ route('auth.showLogin') }}" class="login-link">Vai fazendo login</a>
-  @end
 </div>

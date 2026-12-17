@@ -52,11 +52,22 @@ export default class Coupon extends BaseModel {
     return true
   }
 
+  /** Valor do desconto em reais; nunca passa do subtotal. */
   calculateDiscount(subtotal: number): number {
-    if (subtotal < (this.minPurchase || 0)) return 0
-    if (this.discountType === 'percent') {
-      return Math.round((subtotal * this.discountValue) / 100 * 100) / 100
-    }
-    return Math.min(this.discountValue, subtotal)
+    if (subtotal <= 0 || subtotal < (this.minPurchase || 0)) return 0
+    const discount =
+      this.discountType === 'percent'
+        ? Math.round(((subtotal * Math.min(this.discountValue, 100)) / 100) * 100) / 100
+        : this.discountValue
+    return Math.min(discount, subtotal)
+  }
+
+  /** Regra da loja: cada usuário pode usar um cupom só uma vez. */
+  async wasUsedBy(userId: number): Promise<boolean> {
+    const usage = await CouponUsage.query()
+      .where('coupon_id', this.id)
+      .where('user_id', userId)
+      .first()
+    return !!usage
   }
 }

@@ -4,21 +4,6 @@
    Geometria reta • Bordas definidas • Grid • Tipografia
    ======================================================= */
 
-/* Garante que header ocupa espaço correto e não usa glass */
-header {
-  height: var(--header-h) !important;
-  background: var(--bg-secondary) !important;
-  border-bottom: 1px solid var(--border-primary) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  box-shadow: var(--shadow-xs) !important;
-  padding: 0 var(--grid-gutter) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 16px !important;
-}
-
 .logo-link img, #logo-image { height: 28px !important; width: auto !important; max-height: 28px !important; }
 .logo-link { gap: 10px !important; }
 .logo-link:hover { transform: none !important; opacity: 1 !important; }
@@ -170,6 +155,5 @@ header {
    MOBILE BASE
    ——————————————————————————————— */
 @media (max-width: 768px) {
-  header { padding: 0 16px !important; height: 56px !important; }
   .section-container { padding: 0 16px !important; margin: 24px auto !important; }
 }

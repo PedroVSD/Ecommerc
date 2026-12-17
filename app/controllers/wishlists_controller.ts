@@ -17,7 +17,9 @@ export default class WishlistsController {
   async toggle({ request, params, response, session, auth }: HttpContext) {
     const user = auth.user!
     const productId = Number(params.id)
-    const wantsJson = request.header('accept')?.includes('application/json') || request.header('x-requested-with') === 'XMLHttpRequest'
+    const wantsJson =
+      request.header('accept')?.includes('application/json') ||
+      request.header('x-requested-with') === 'XMLHttpRequest'
 
     if (!Number.isFinite(productId)) {
       if (wantsJson) return response.status(400).json({ error: 'Produto inválido.' })
@@ -43,18 +45,17 @@ export default class WishlistsController {
       await existing.delete()
       inWishlist = false
       message = `${product.name} removido da wishlist.`
-      session.flash('success', message)
     } else {
       await Wishlist.create({ userId: user.id, productId })
       inWishlist = true
       message = `${product.name} adicionado à wishlist!`
-      session.flash('success', message)
     }
 
     if (wantsJson) {
       return response.json({ inWishlist, message, productId })
     }
 
+    session.flash('success', message)
     return response.redirect().back()
   }
 

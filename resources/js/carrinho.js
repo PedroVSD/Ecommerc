@@ -15,7 +15,8 @@ window.showToast = function (message, type = 'success') {
     const colorVar = type === 'success' ? 'var(--accent-success)' : 'var(--accent-danger)';
 
     toast.style.borderLeftColor = colorVar;
-    toast.innerHTML = `<i class="fa-solid ${icon}" style="color: ${colorVar}"></i> <span>${message}</span>`;
+    toast.innerHTML = `<i class="fa-solid ${icon}" style="color: ${colorVar}"></i> <span></span>`;
+    toast.querySelector('span').textContent = message; // texto puro: evita injetar HTML
 
     container.appendChild(toast);
 
@@ -57,10 +58,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     headers: { 'Accept': 'application/json' }
                 });
 
+                const data = await response.json().catch(() => ({}));
                 if (response.ok) {
-                    window.showToast('Produto adicionado ao carrinho!', 'success');
+                    window.showToast(data.message || 'Produto adicionado ao carrinho!', 'success');
                 } else {
-                    window.showToast('Erro ao adicionar.', 'error');
+                    window.showToast(data.error || 'Erro ao adicionar.', 'error');
                 }
 
             } catch (error) {

@@ -14,10 +14,8 @@
     @vite(['resources/css/admin.css', 'resources/js/tema.js'])
 </head>
 
-<body>
-    @!component('components/menu-trigger')
-    @!component('components/mobile-menu')
-    @!component('components/btn-theme')
+<body class="with-site-header">
+    @!component('components/header')
     
     <main class="main-content">
         <div class="form-container">

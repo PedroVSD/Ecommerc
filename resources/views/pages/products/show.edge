@@ -12,11 +12,9 @@
 
     @vite(['resources/css/admin.css', 'resources/js/tema.js'])
 </head>
-<body>
+<body class="with-site-header">
 
-    @!component('components/menu-trigger')
-    @!component('components/mobile-menu')
-    @!component('components/btn-theme')
+    @!component('components/header')
     <main class="main-content">
         <div class="product-details-container">
             <header class="list-header">

@@ -11,7 +11,7 @@ export default class extends BaseSeeder {
         email: 'admin@email.com',
         password: 'ademir',
         birthDate: DateTime.fromISO('2000-01-01'),
-        is_admin: true
+        is_admin: true,
       }
     )
   }

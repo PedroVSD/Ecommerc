@@ -13,11 +13,9 @@
 <body class="home-paleta-test">
 
   @!component('components/header')
-  @!component('components/mobile-menu')
 
-  <main class="home-container" style="padding-top:64px;">
+  <main class="home-container" style="padding-top:var(--header-h);">
 
-    {{-- TESTE: Paleta 1 (Arcade) + Layout Paleta 2 (Indie) + Cards Paleta 1 — remover este bloco e reativar hero abaixo para voltar ao original --}}
     <section class="indie-hero">
       <div class="indie-hero-center" id="indieHeroCenter">
         @each((item, index) in destaques)
@@ -25,12 +23,16 @@
             <div class="indie-slide-bg" style="background-image:url('{{ item.image }}')"></div>
             <div class="indie-slide-overlay"></div>
             <div class="indie-slide-content">
-              <span class="badge-new" style="background:var(--accent-primary); color:var(--text-on-accent); padding:4px 8px; border-radius:var(--radius-xs); font-size:0.62rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; border:1px solid var(--accent-primary);">EM DESTAQUE</span>
+              <span class="badge-new">Em destaque</span>
               <h3>{{ item.title }}</h3>
               <p>{{ item.description }}</p>
               <div class="indie-slide-actions">
-                <a href="{{ route('products.detail', { id: item.id }) }}" class="btn-indie-primary">Comprar — R$ {{ item.price }}</a>
-                <a href="{{ route('products.search.tela', {}, { qs: { q: item.title } }) }}" class="btn-indie-secondary">Ver detalhes</a>
+                @if(item.id)
+                  <a href="{{ route('products.detail', { id: item.id }) }}" class="btn-indie-primary">Comprar — R$ {{ item.price }}</a>
+                  <a href="{{ route('products.detail', { id: item.id }) }}" class="btn-indie-secondary">Ver detalhes</a>
+                @else
+                  <a href="{{ route('products.search.tela', {}, { qs: { q: item.title } }) }}" class="btn-indie-primary">Procurar na loja</a>
+                @endif
               </div>
             </div>
           </div>
@@ -72,8 +74,6 @@
         start();
       })();
     </script>
-    {{-- FIM TESTE — hero original abaixo comentado para fácil revert --}}
-    {{-- @!component('components/hero', { destaques: destaques }) --}}
 
     <section class="section-container">
       <h2 class="section-title">Navegue por Gênero</h2>
@@ -105,12 +105,12 @@
     </section>
 
     <section class="section-container">
-      <div class="section-header" style="margin-bottom:16px;">
+      <div class="section-header">
         <div>
-          <h2 class="section-title" style="margin:0;">🔥 Ofertas Imperdíveis</h2>
-          <p style="margin:4px 0 0; color:var(--text-secondary); font-size:0.85rem;">Até 30% OFF • Estoque limitado</p>
+          <h2 class="section-title"><i class="fa-solid fa-fire"></i> Ofertas imperdíveis</h2>
+          <p class="section-subtitle">Até 30% OFF • Estoque limitado</p>
         </div>
-        <a href="{{ route('products.search.tela', {}, { qs: { sort: 'price_asc' } }) }}" class="ver-todos" style="background:var(--bg-secondary); padding:6px 10px; border-radius:var(--radius-xs); border:1px solid var(--border-primary); font-size:0.72rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;">Ver todas <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="{{ route('products.search.tela', {}, { qs: { sort: 'price_asc' } }) }}" class="ver-todos">Ver todas <i class="fa-solid fa-arrow-right"></i></a>
       </div>
       <div class="products-grid" id="ofertas">
         @each(product in ofertas)
@@ -136,12 +136,12 @@
     </section>
 
     <section class="section-container">
-      <div class="section-header" style="margin-bottom:16px;">
+      <div class="section-header">
         <div>
-          <h2 class="section-title" style="margin:0;">🚀 Mais Vendidos</h2>
-          <p style="margin:4px 0 0; color:var(--text-secondary); font-size:0.85rem;">Os favoritos da comunidade</p>
+          <h2 class="section-title"><i class="fa-solid fa-rocket"></i> Mais vendidos</h2>
+          <p class="section-subtitle">Os favoritos da comunidade</p>
         </div>
-        <a href="{{ route('products.search.tela', {}, { qs: { sort: 'latest' } }) }}" class="ver-todos" style="background:var(--bg-secondary); padding:6px 10px; border-radius:var(--radius-xs); border:1px solid var(--border-primary); font-size:0.72rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;">Ver todas <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="{{ route('products.search.tela', {}, { qs: { sort: 'latest' } }) }}" class="ver-todos">Ver todas <i class="fa-solid fa-arrow-right"></i></a>
       </div>
       <div class="products-grid" id="maisVendidos">
         @each(product in maisVendidos)
@@ -158,12 +158,12 @@
 
     @if(lancamentos && lancamentos.length > 0)
     <section class="section-container">
-      <div class="section-header" style="margin-bottom:16px;">
+      <div class="section-header">
         <div>
-          <h2 class="section-title" style="margin:0;">✨ Lançamentos</h2>
-          <p style="margin:4px 0 0; color:var(--text-secondary); font-size:0.85rem;">Novidades que acabaram de chegar</p>
+          <h2 class="section-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Lançamentos</h2>
+          <p class="section-subtitle">Novidades que acabaram de chegar</p>
         </div>
-        <a href="{{ route('products.search.tela', {}, { qs: { sort: 'latest' } }) }}" class="ver-todos" style="background:var(--bg-secondary); padding:6px 10px; border-radius:var(--radius-xs); border:1px solid var(--border-primary); font-size:0.72rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;">Ver todas <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="{{ route('products.search.tela', {}, { qs: { sort: 'latest' } }) }}" class="ver-todos">Ver todas <i class="fa-solid fa-arrow-right"></i></a>
       </div>
       <div class="products-grid">
         @each(product in lancamentos)
@@ -181,12 +181,12 @@
 
     @if(maisAvaliados && maisAvaliados.length > 0)
     <section class="section-container">
-      <div class="section-header" style="margin-bottom:16px;">
+      <div class="section-header">
         <div>
-          <h2 class="section-title" style="margin:0;">⭐ Mais Avaliados</h2>
-          <p style="margin:4px 0 0; color:var(--text-secondary); font-size:0.85rem;">Aprovados pela comunidade</p>
+          <h2 class="section-title"><i class="fa-solid fa-star"></i> Mais avaliados</h2>
+          <p class="section-subtitle">Aprovados pela comunidade</p>
         </div>
-        <span style="background:var(--accent-rating); color:white; padding:4px 8px; border-radius:var(--radius-xs); font-size:0.70rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; border:1px solid var(--accent-rating);"><i class="fa-solid fa-star"></i> Top 4</span>
+        <span class="section-tag"><i class="fa-solid fa-star"></i> Top 4</span>
       </div>
       <div class="products-grid">
         @each(product in maisAvaliados)

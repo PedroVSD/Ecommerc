@@ -8,7 +8,7 @@ import router from '@adonisjs/core/services/router'
 import { middleware } from '#start/kernel'
 
 // Imports (Lazy Loading)
-const UsersController = () => import('#controllers/Users_controller')
+const UsersController = () => import('#controllers/users_controller')
 const ProductsController = () => import('#controllers/products_controller')
 const AuthController = () => import('#controllers/auth_controller')
 const HomeController = () => import('#controllers/home_controller')
@@ -28,7 +28,9 @@ router.get('/', [HomeController, 'index']).as('home')
 router.get('/api/live-search', [ProductsController, 'liveSearch']).as('products.search')
 router.get('/search', [ProductsController, 'search']).as('products.search.tela')
 //Rota para buscar dados dos jogos (admin only - protege cota da RAWG)
-router.get('/api/search-game', [ProductsController, 'searchGame']).use([middleware.auth(), middleware.admin()])
+router
+  .get('/api/search-game', [ProductsController, 'searchGame'])
+  .use([middleware.auth(), middleware.admin()])
 
 // qualquer um possa ver o jogo, sem login.
 router.get('/products/:id', [ProductsController, 'detail']).as('products.detail')
@@ -45,80 +47,83 @@ router.get('/genre/:name', [ProductsController, 'filterByGenre']).as('products.g
 // ==========================================
 // 2. ROTAS DE USUÁRIO COMUM (Precisa estar logado)
 // ==========================================
-router.group(() => {
-  
-  // Logout
-  router.post('/logout', [AuthController, 'logout']).as('auth.logout')
+router
+  .group(() => {
+    // Logout
+    router.post('/logout', [AuthController, 'logout']).as('auth.logout')
 
-  // Editar o PRÓPRIO perfil
-  // (O usuário comum acessa isso, mas o Admin também pode acessar)
-  router.get('/user/:id/edit', [UsersController, 'edit']).as('users.edit')
-  router.post('/user/:id', [UsersController, 'update']).as('users.update')
-  // Deletar usuários
-  router.post('/user/:id/delete', [UsersController, 'destroy']).as('users.destroy')
-
-}).use(middleware.auth())
-
+    // Editar o PRÓPRIO perfil
+    // (O usuário comum acessa isso, mas o Admin também pode acessar)
+    router.get('/user/:id/edit', [UsersController, 'edit']).as('users.edit')
+    router.post('/user/:id', [UsersController, 'update']).as('users.update')
+    // Deletar usuários
+    router.post('/user/:id/delete', [UsersController, 'destroy']).as('users.destroy')
+  })
+  .use(middleware.auth())
 
 // ==========================================
- // 3. ROTAS DE ADMINISTRADOR (Acesso Restrito)
- // ==========================================
- // Aqui está o que você pediu: Só admin entra aqui.
- router.group(() => {
+// 3. ROTAS DE ADMINISTRADOR (login + is_admin)
+// ==========================================
+router
+  .group(() => {
+    // Produtos
+    router.resource('products', ProductsController).as('products')
+    // Os formulários HTML enviam POST para atualizar
+    router.post('/products/:id', [ProductsController, 'update']).as('products.update.post')
 
-   // --- GESTÃO DE PRODUTOS ---
-   // Como você pediu: Acesso total (lista, criar, editar) SÓ para admin.
-   router.resource('products', ProductsController).as('products')
-   
-   // Rota extra para update (caso seu HTML use POST)
-   router.post('/products/:id', [ProductsController, 'update']).as('products.update.post')
+    // Contas
+    router.get('/contas', [UsersController, 'index']).as('users.index')
 
-   // --- GESTÃO DE CONTAS ---
-   // Visualizar todas as contas
-   router.get('/contas', [UsersController, 'index']).as('users.index')
-
-   // --- CUPONS ---
-   router.get('/cupons', [CouponsController, 'index']).as('coupons.index')
-   router.get('/cupons/criar', [CouponsController, 'create']).as('coupons.create')
-   router.post('/cupons', [CouponsController, 'store']).as('coupons.store')
-   router.post('/cupons/:id/delete', [CouponsController, 'destroy']).as('coupons.destroy')
-
- }).prefix('/admin').use([middleware.auth(), middleware.admin()]) 
-// ^^^ AQUI A MÁGICA: Verifica Login E Verifica se é Admin
+    // Cupons
+    router.get('/cupons', [CouponsController, 'index']).as('coupons.index')
+    router.get('/cupons/criar', [CouponsController, 'create']).as('coupons.create')
+    router.post('/cupons', [CouponsController, 'store']).as('coupons.store')
+    router.post('/cupons/:id/delete', [CouponsController, 'destroy']).as('coupons.destroy')
+  })
+  .prefix('/admin')
+  .use([middleware.auth(), middleware.admin()])
 
 //Rota do carrinho + cupom - permite visitante (sessão) e logado (DB) - silent auth checa sem bloquear
-router.group(() => {
-  router.get('/', [CartController, 'index']).as('cart.index')     // Ver o carrinho
-  router.post('/add', [CartController, 'add']).as('cart.add')     // Adicionar item
-  router.post('/remove/:id', [CartController, 'remove']).as('cart.remove') // Remover item
-  router.post('/update/:id', [CartController, 'updateQuantity']).as('cart.update')
-  router.post('/cupom/aplicar', [CouponsController, 'apply']).as('coupon.apply')
-  router.post('/cupom/remover', [CouponsController, 'remove']).as('coupon.remove')
-}).prefix('/carrinho').use(middleware.silent())
+router
+  .group(() => {
+    router.get('/', [CartController, 'index']).as('cart.index') // Ver o carrinho
+    router.post('/add', [CartController, 'add']).as('cart.add') // Adicionar item
+    router.post('/remove/:id', [CartController, 'remove']).as('cart.remove') // Remover item
+    router.post('/update/:id', [CartController, 'updateQuantity']).as('cart.update')
+    router.post('/cupom/aplicar', [CouponsController, 'apply']).as('coupon.apply')
+    router.post('/cupom/remover', [CouponsController, 'remove']).as('coupon.remove')
+  })
+  .prefix('/carrinho')
+  .use(middleware.silent())
 
 // Wishlist - check é público (retorna false se não logado) para não deslogar ao verificar
 router.get('/wishlist/check/:id', [WishlistsController, 'check']).as('wishlist.check')
-router.group(() => {
-  router.get('/', [WishlistsController, 'index']).as('wishlist.index')
-  router.post('/toggle/:id', [WishlistsController, 'toggle']).as('wishlist.toggle')
-  router.post('/remove/:id', [WishlistsController, 'destroy']).as('wishlist.remove')
-}).prefix('/wishlist').use(middleware.auth())
+router
+  .group(() => {
+    router.get('/', [WishlistsController, 'index']).as('wishlist.index')
+    router.post('/toggle/:id', [WishlistsController, 'toggle']).as('wishlist.toggle')
+    router.post('/remove/:id', [WishlistsController, 'destroy']).as('wishlist.remove')
+  })
+  .prefix('/wishlist')
+  .use(middleware.auth())
 
-//Rotas do stripe
-router.group(() => {
-    // Rota que redireciona para o Stripe (POST)
+// Checkout (Stripe)
+router
+  .group(() => {
     router.post('/create-session', [CheckoutController, 'createSession']).as('checkout.create')
-    
-    // Rota de retorno de Sucesso (GET)
     router.get('/success', [CheckoutController, 'success']).as('checkout.success')
-    
-}).prefix('/checkout').use(middleware.auth()) // Protegido por login
+  })
+  .prefix('/checkout')
+  .use(middleware.auth())
+
+// Webhook do Stripe: sem login e sem CSRF (config/shield.ts); validado pela assinatura
+router.post('/stripe/webhook', [CheckoutController, 'webhook']).as('stripe.webhook')
 
 //Rotas do histórico dos pedidos
 router.get('/meus-pedidos', [OrdersController, 'index']).as('orders.history').use(middleware.auth())
 
-
-// Adicione esta rota (protegida por auth)
-router.post('/products/:id/reviews', [ProductsController, 'storeReview'])
-      .as('products.reviews.store')
-      .use(middleware.auth())
+// Avaliações
+router
+  .post('/products/:id/reviews', [ProductsController, 'storeReview'])
+  .as('products.reviews.store')
+  .use(middleware.auth())

@@ -11,22 +11,6 @@ body {
   color: var(--text-primary) !important;
 }
 
-/* Header — reto, borda 1px, sem glass, sem pill */
-header {
-  background: var(--bg-secondary) !important;
-  border-bottom: 1px solid var(--border-primary) !important;
-  height: var(--header-h) !important;
-  padding: 0 var(--grid-gutter) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 16px !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-}
-.header-left { flex: 0 0 auto !important; display: flex !important; align-items: center !important; gap: 12px !important; }
-.logo-link img, #logo-image { height: 28px !important; width: auto !important; }
-
 /* Busca — retangular 2px, borda definida, centralizada */
 .search-container-relative {
   flex: 1 !important;
@@ -137,40 +121,33 @@ footer, .site-footer { margin-top: 0 !important; }
 }
 .indie-hero-center .indie-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.4s ease; }
 .indie-hero-center .indie-slide.active { opacity: 1; visibility: visible; }
-.indie-hero-center .indie-slide-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(0.9) saturate(1.05); }
+.indie-hero-center .indie-slide-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+/* Sombra só embaixo, atrás do texto: a imagem fica nítida, sem véu nem blur */
 .indie-hero-center .indie-slide-overlay {
   position: absolute; inset: 0;
-  background:
-    linear-gradient(90deg, rgba(10,10,11,0.72) 0%, rgba(10,10,11,0.35) 42%, transparent 68%),
-    linear-gradient(180deg, transparent 56%, rgba(10,10,11,0.55) 100%);
-}
-[data-theme="light"] .indie-hero-center .indie-slide-overlay {
-  background:
-    linear-gradient(90deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.55) 38%, transparent 66%),
-    linear-gradient(180deg, transparent 58%, rgba(0,0,0,0.18) 100%);
+  background: linear-gradient(0deg, rgba(10,10,11,0.82) 0%, rgba(10,10,11,0.45) 28%, rgba(10,10,11,0) 55%);
 }
 .indie-hero-center .indie-slide-content {
   position: relative; z-index: 1;
   height: 100%; display: flex; flex-direction: column; justify-content: flex-end;
-  padding: 24px;
-  max-width: 560px;
+  padding: 28px 28px 36px;
+  max-width: 620px;
   color: #FFFFFF;
 }
-[data-theme="light"] .indie-hero-center .indie-slide-content { color: var(--text-primary); }
 .indie-hero-center .indie-slide-content h3 {
-  font-size: 1.55rem; font-weight: 800; line-height: 1.05; margin: 8px 0 0;
+  font-size: 1.9rem; font-weight: 800; line-height: 1.05; margin: 10px 0 0;
   letter-spacing: -0.03em;
   font-family: var(--font-display);
   text-transform: none;
   color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
 }
-[data-theme="light"] .indie-hero-center .indie-slide-content h3 { color: var(--text-primary); }
 .indie-hero-center .indie-slide-content p {
-  font-size: 0.875rem; line-height: 1.5; margin: 8px 0 14px;
-  color: rgba(255,255,255,0.82);
+  font-size: 0.92rem; line-height: 1.5; margin: 8px 0 16px;
+  color: rgba(255,255,255,0.88);
   max-width: 48ch;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
 }
-[data-theme="light"] .indie-hero-center .indie-slide-content p { color: var(--text-secondary); }
 
 /* Badge destaque — retangular, linha reta, sem pill */
 .indie-hero-center .badge-new,
@@ -205,15 +182,13 @@ footer, .site-footer { margin-top: 0 !important; }
 .indie-hero-center .btn-indie-primary:hover { background: var(--accent-primary-hover); }
 .indie-hero-center .btn-indie-secondary {
   display: inline-flex; align-items: center; justify-content: center;
-  background: rgba(255,255,255,0.10); backdrop-filter: blur(6px);
-  border: 1px solid rgba(255,255,255,0.20); color: #FFFFFF;
+  background: rgba(10,10,11,0.55);
+  border: 1px solid rgba(255,255,255,0.35); color: #FFFFFF;
   padding: 10px 14px; border-radius: var(--radius-xs);
   font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em;
   text-decoration: none; text-transform: uppercase;
 }
-[data-theme="light"] .indie-hero-center .btn-indie-secondary {
-  background: var(--bg-secondary); border-color: var(--border-primary); color: var(--text-primary);
-}
+.indie-hero-center .btn-indie-secondary:hover { background: rgba(10,10,11,0.75); border-color: #FFFFFF; }
 
 /* Dots — linha geométrica, não pill circular */
 .indie-dots {
@@ -229,8 +204,6 @@ footer, .site-footer { margin-top: 0 !important; }
   transition: background-color 0.15s ease, width 0.15s ease;
 }
 .indie-dots .dot.active { background: var(--accent-primary); width: 28px; }
-[data-theme="light"] .indie-dots .dot { background: rgba(10,10,11,0.20); }
-[data-theme="light"] .indie-dots .dot.active { background: var(--accent-primary); }
 
 /* Promo lateral — grid reta, sem gradiente excessivo, borda 1px */
 .indie-hero-right { display: flex; flex-direction: column; gap: 12px; }
@@ -549,7 +522,6 @@ footer, .site-footer { margin-top: 0 !important; }
 /* Responsividade — mantém grid reta */
 @media (max-width: 1000px) { .products-grid, .games-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
 @media (max-width: 768px){
-  header { padding: 0 12px !important; height: 56px !important; gap: 8px !important; }
   .search-container-relative { max-width: none !important; margin: 0 8px !important; display: flex !important; }
   .search-container-relative .search-form { display: flex !important; width: 100% !important; margin: 0 !important; }
   .search-input-wrapper { height: 36px !important; }
@@ -560,7 +532,6 @@ footer, .site-footer { margin-top: 0 !important; }
 }
 @media (max-width: 720px) { .products-grid, .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; } }
 @media (max-width: 480px){
-  header { padding: 0 10px !important; }
   .search-container-relative { display: none !important; }
   .section-container { padding: 0 12px !important; }
 }
@@ -570,3 +541,40 @@ footer, .site-footer { margin-top: 0 !important; }
 html body .discount-badge { background-color: var(--accent-danger) !important; border-color: var(--accent-danger) !important; }
 html body .card, html body .game-card { border-color: var(--border-primary) !important; background-color: var(--bg-secondary) !important; border-radius: var(--radius-xs) !important; }
 html body .price-discount, html body .discount-percent { color: var(--accent-success) !important; background: var(--bg-accent-subtle) !important; }
+
+/* =======================================================
+   RETOQUES — títulos de seção, subtítulos, tags
+   ======================================================= */
+.section-header .section-title { margin: 0 !important; }
+.section-title i { color: var(--accent-primary); font-size: 0.9rem; }
+.section-subtitle { margin: 4px 0 0; color: var(--text-secondary); font-size: 0.85rem; }
+.section-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 9px; border-radius: var(--radius-xs);
+  background: color-mix(in srgb, var(--accent-rating) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-rating) 45%, transparent);
+  color: var(--text-primary);
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.section-tag i { color: var(--accent-rating); }
+
+/* Foco visível em links e botões (teclado) */
+a:focus-visible, button:focus-visible, .genre-card:focus-visible {
+  outline: 2px solid var(--accent-primary); outline-offset: 2px;
+}
+
+/* Hero: altura um pouco maior e cards de promo mais equilibrados */
+.indie-hero-center { min-height: 440px; }
+.promo-card { transition: border-color 0.15s ease; }
+.promo-card:hover { border-top-color: var(--border-strong); border-right-color: var(--border-strong); border-bottom-color: var(--border-strong); }
+
+/* Evita que a faixa de promos (rolagem horizontal no celular) alargue a página */
+.indie-hero > * { min-width: 0; }
+.newsletter-card > * { min-width: 0; }
+.search-filters-premium > * { min-width: 0 !important; }
+@media (max-width: 900px) { .search-filters-premium { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+@media (max-width: 600px) {
+  .search-filters-premium { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .newsletter-form { flex-wrap: wrap; }
+  .newsletter-form input { min-width: 0; flex: 1 1 160px; }
+}

@@ -1,23 +1,16 @@
-<header>
+@vite(['resources/css/header.css', 'resources/js/busca.js'])
+<header class="site-header">
   <div class="header-left">
-    <label for="menu-toggle" class="hamburger-button" aria-label="Abrir menu">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>
-    </label>
-    <a href="{{ route('home') }}" class="logo-link">
-      <img src="{{ asset('images/Logo.svg') }}" alt="Logo do site" id="logo-image">
+    <a href="{{ route('home') }}" class="logo-link" aria-label="Página inicial">
+      <img src="{{ asset('images/Logo.svg') }}" alt="Ainda Games" id="logo-image">
     </a>
   </div>
 
   <div class="search-container-relative">
-    <form action="{{ route('products.search.tela') }}" method="GET" class="search-form">
+    <form action="{{ route('products.search.tela') }}" method="GET" class="search-form" role="search">
       <div class="search-input-wrapper">
-        <input type="text" name="q" id="live-search-input" placeholder="Buscar jogos, DLCs e muito mais..." value="{{ term || '' }}"
-          autocomplete="off">
+        <input type="text" name="q" id="live-search-input" placeholder="Buscar jogos, DLCs e muito mais..."
+          value="{{ term || '' }}" autocomplete="off" aria-label="Buscar">
         <button type="submit" class="search-icon-button" aria-label="Buscar">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em" height="1em" fill="currentColor">
             <path
@@ -29,11 +22,23 @@
     <div id="live-search-results" class="search-dropdown"></div>
   </div>
 
-  <div style="display:flex; align-items:center; gap:12px;">
-    @!component('components/btn-theme')
+  <div class="header-right">
+    <a href="{{ route('cart.index') }}" class="header-icon-btn" title="Carrinho" aria-label="Carrinho">
+      <i class="fa-solid fa-cart-shopping"></i>
+    </a>
     @!component('components/btn-menu-perfil')
   </div>
 </header>
-@vite(['resources/js/busca.js'])
-{{-- Menu lateral fora do header --}}
-@!component('components/mobile-menu')
+
+{{-- Mensagens de aviso (session.flash) em todas as páginas --}}
+@if(flashMessages.has('error') || flashMessages.has('success'))
+  <div class="flash-stack" role="status">
+    @if(flashMessages.has('error'))
+      <div class="flash-msg error"><i class="fa-solid fa-circle-exclamation"></i><span>{{ flashMessages.get('error') }}</span><button type="button" aria-label="Fechar" onclick="this.parentElement.remove()">&times;</button></div>
+    @endif
+    @if(flashMessages.has('success'))
+      <div class="flash-msg success"><i class="fa-solid fa-circle-check"></i><span>{{ flashMessages.get('success') }}</span><button type="button" aria-label="Fechar" onclick="this.parentElement.remove()">&times;</button></div>
+    @endif
+  </div>
+  <script>setTimeout(() => document.querySelectorAll('.flash-msg.success').forEach((el) => el.remove()), 5000)</script>
+@endif

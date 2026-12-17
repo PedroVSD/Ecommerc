@@ -6,9 +6,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   @vite(['resources/css/admin.css','resources/js/tema.js'])
 </head>
-<body>
-  @!component('components/menu-trigger')
-  @!component('components/mobile-menu')
+<body class="with-site-header">
+  @!component('components/header')
   <main class="main-content">
     <div class="form-container">
       <header class="list-header"><h1>Novo Cupom</h1><p>Ex: BEMVINDO10, 10% OFF</p></header>

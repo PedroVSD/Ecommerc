@@ -1,25 +1,15 @@
 import type { HttpContext } from '@adonisjs/core/http'
+import type Stripe from 'stripe'
+import logger from '@adonisjs/core/services/logger'
 import Cart from '#models/cart'
-import Order from '#models/order'
-import OrderItem from '#models/order_item'
 import Coupon from '#models/coupon'
-import CouponUsage from '#models/coupon_usage'
+import Order from '#models/order'
+import OrderService from '#services/order_service'
+import { getStripe, STRIPE_MIN_CHARGE_CENTS } from '#services/stripe_service'
 import env from '#start/env'
-import Stripe from 'stripe'
-import db from '@adonisjs/lucid/services/db'
 
 export default class CheckoutController {
-  private getStripe() {
-    const key = env.get('STRIPE_SECRET_KEY')
-    if (!key) {
-      throw new Error('STRIPE_SECRET_KEY não configurada no .env')
-    }
-    return new Stripe(key, {
-      apiVersion: '2025-03-31.basil' as any,
-    })
-  }
-
-  /**Redireciona para o Stripe)*/
+  /** Cria a sessão de pagamento no Stripe e redireciona o usuário para ela. */
   async createSession({ auth, response, session }: HttpContext) {
     const user = auth.user!
 
@@ -35,65 +25,87 @@ export default class CheckoutController {
 
     const subtotal = cart.items.reduce((acc, it) => acc + it.product.price * it.quantity, 0)
 
-    let discount = 0
+    // Revalida o cupom aqui: ele pode ter sido aplicado como visitante,
+    // ter expirado ou já ter sido usado por este usuário.
+    let coupon: Coupon | null = null
     const couponData = session.get('applied_coupon', null)
     if (couponData?.id) {
       const c = await Coupon.find(couponData.id)
-      if (c && c.isUsable() && subtotal >= (c.minPurchase || 0)) {
-        discount = c.calculateDiscount(subtotal)
-      } else {
+      const valid =
+        c && c.isUsable() && subtotal >= (c.minPurchase || 0) && !(await c.wasUsedBy(user.id))
+
+      if (!valid) {
         session.forget('applied_coupon')
+        session.flash(
+          'error',
+          'O cupom aplicado não é mais válido para esta compra e foi removido.'
+        )
+        return response.redirect().toRoute('cart.index')
+      }
+      coupon = c
+    }
+
+    const lineItems = cart.items.map((item) => ({
+      price_data: {
+        currency: 'brl',
+        product_data: {
+          name: item.product.name,
+          metadata: { product_id: String(item.productId) },
+        },
+        unit_amount: Math.round(item.product.price * 100),
+      },
+      quantity: item.quantity,
+    }))
+
+    const stripe = getStripe()
+
+    // O desconto vai como cupom do Stripe, assim o valor cobrado é exatamente
+    // subtotal − desconto. O Stripe exige um mínimo de R$ 0,50 por cobrança.
+    let discounts: Stripe.Checkout.SessionCreateParams.Discount[] | undefined
+    if (coupon) {
+      const subtotalCents = lineItems.reduce((s, i) => s + i.price_data.unit_amount * i.quantity, 0)
+      const discountCents = Math.min(
+        Math.round(coupon.calculateDiscount(subtotal) * 100),
+        subtotalCents - STRIPE_MIN_CHARGE_CENTS
+      )
+      if (discountCents > 0) {
+        const stripeCoupon = await stripe.coupons.create({
+          amount_off: discountCents,
+          currency: 'brl',
+          duration: 'once',
+          max_redemptions: 1,
+          name: `Cupom ${coupon.code}`,
+        })
+        discounts = [{ coupon: stripeCoupon.id }]
       }
     }
 
-    // Cria a lista de itens com desconto proporcional se houver cupom
-    let lineItems = cart.items.map((item) => {
-      let unit = Math.round(item.product.price * 100)
-      if (discount > 0 && subtotal > 0) {
-        const share = (item.product.price * item.quantity) / subtotal
-        const itemDiscount = Math.round((discount * share * 100) / item.quantity)
-        unit = Math.max(50, unit - itemDiscount) // nunca zera
-      }
-      return {
-        price_data: {
-          currency: 'brl',
-          product_data: { name: item.product.name },
-          unit_amount: unit,
-        },
-        quantity: item.quantity,
-      }
-    })
-
-    // Se cupom for 100% (edge), Stripe exige total >0, então deixa sem desconto no Stripe e aplica local
-    if (discount > 0 && lineItems.reduce((s, i) => s + i.price_data.unit_amount * i.quantity, 0) <= 0) {
-      lineItems = cart.items.map((item) => ({
-        price_data: {
-          currency: 'brl',
-          product_data: { name: item.product.name },
-          unit_amount: Math.round(item.product.price * 100),
-        },
-        quantity: item.quantity,
-      }))
-    }
-
-    const stripe = this.getStripe()
     const appUrl = env.get('APP_URL') || `http://${env.get('HOST')}:${env.get('PORT')}`
 
     const sessionStripe = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
       line_items: lineItems,
+      discounts,
       mode: 'payment',
       success_url: `${appUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${appUrl}/carrinho`,
       customer_email: user.email,
+      client_reference_id: String(user.id),
+      metadata: {
+        user_id: String(user.id),
+        coupon_id: coupon ? String(coupon.id) : '',
+      },
     })
+
     if (sessionStripe.url) {
       return response.redirect(sessionStripe.url)
     }
 
+    session.flash('error', 'Não foi possível iniciar o pagamento. Tente novamente.')
     return response.redirect().back()
   }
 
+  /** Retorno do Stripe após o pagamento. */
   async success({ request, response, auth, view, session }: HttpContext) {
     const sessionId = request.input('session_id')
     const user = auth.user!
@@ -103,91 +115,60 @@ export default class CheckoutController {
       return response.redirect().toRoute('home')
     }
 
-    // Idempotência: se pedido já existe, retorna sem recriar
-    const existingOrder = await Order.findBy('stripe_session_id', sessionId)
-    if (existingOrder) {
-      // Garante que o pedido pertence ao usuário logado
-      if (existingOrder.userId !== user.id && !user.is_admin) {
-        session.flash('error', 'Pedido não pertence a este usuário.')
-        return response.redirect().toRoute('home')
-      }
-      return view.render('pages/orders/success', { order: existingOrder })
-    }
-
-    // Verifica efetivamente no Stripe se foi pago
+    let order: Order | null
     try {
-      const stripe = this.getStripe()
-      const stripeSession = await stripe.checkout.sessions.retrieve(sessionId)
-      if (stripeSession.payment_status !== 'paid') {
-        session.flash('error', 'Pagamento ainda não confirmado.')
-        return response.redirect().toRoute('cart.index')
-      }
-      if (stripeSession.customer_email && stripeSession.customer_email !== user.email) {
-        session.flash('error', 'Sessão de pagamento não pertence a este usuário.')
-        return response.redirect().toRoute('home')
-      }
+      order = await OrderService.fulfillCheckoutSession(getStripe(), sessionId)
     } catch (error) {
+      logger.error({ err: error, sessionId }, 'Falha ao confirmar pagamento')
       session.flash('error', 'Não foi possível verificar o pagamento. Tente novamente.')
       return response.redirect().toRoute('cart.index')
     }
 
-    const cart = await Cart.query()
-      .where('user_id', user.id)
-      .preload('items', (q) => q.preload('product'))
-      .first()
+    if (!order) {
+      session.flash('error', 'Pagamento ainda não confirmado.')
+      return response.redirect().toRoute('cart.index')
+    }
 
-    if (!cart || cart.items.length === 0) {
-      session.flash('error', 'Carrinho vazio ou já finalizado.')
+    if (order.userId !== user.id && !user.is_admin) {
+      session.flash('error', 'Pedido não pertence a este usuário.')
       return response.redirect().toRoute('home')
     }
 
-    const subtotal = cart.items.reduce((acc, item) => acc + item.product.price * item.quantity, 0)
-    let discount = 0
-    let coupon: Coupon | null = null
-    const couponData2 = session.get('applied_coupon', null)
-    if (couponData2?.id) {
-      const c = await Coupon.find(couponData2.id)
-      if (c && c.isUsable()) discount = c.calculateDiscount(subtotal), (coupon = c)
-    }
-    const total = Math.max(0, subtotal - discount)
-
-    const order = await db.transaction(async (trx) => {
-      const newOrder = await Order.create(
-        {
-          userId: user.id,
-          stripeSessionId: sessionId,
-          status: 'paid',
-          totalAmount: total,
-        },
-        { client: trx }
-      )
-
-      for (const item of cart.items) {
-        await OrderItem.create(
-          {
-            orderId: newOrder.id,
-            productId: item.productId,
-            quantity: item.quantity,
-            priceAtPurchase: item.product.price,
-          },
-          { client: trx }
-        )
-      }
-
-      if (coupon) {
-        await CouponUsage.create(
-          { couponId: coupon.id, userId: user.id, orderId: newOrder.id },
-          { client: trx }
-        )
-        coupon.usedCount += 1
-        await coupon.useTransaction(trx).save()
-        session.forget('applied_coupon')
-      }
-
-      await cart.useTransaction(trx).delete()
-      return newOrder
-    })
-
+    session.forget('applied_coupon')
     return view.render('pages/orders/success', { order })
+  }
+
+  /**
+   * Webhook do Stripe: garante que o pedido é criado mesmo se o usuário
+   * fechar a aba antes de voltar para /checkout/success.
+   */
+  async webhook({ request, response }: HttpContext) {
+    const secret = env.get('STRIPE_WEBHOOK_SECRET')
+    if (!secret) {
+      return response.serviceUnavailable({ error: 'STRIPE_WEBHOOK_SECRET não configurada' })
+    }
+
+    const signature = request.header('stripe-signature')
+    const payload = request.raw()
+    if (!signature || !payload) {
+      return response.badRequest({ error: 'Assinatura ausente' })
+    }
+
+    const stripe = getStripe()
+    let event: Stripe.Event
+    try {
+      event = stripe.webhooks.constructEvent(payload, signature, secret)
+    } catch {
+      return response.badRequest({ error: 'Assinatura inválida' })
+    }
+
+    if (
+      event.type === 'checkout.session.completed' ||
+      event.type === 'checkout.session.async_payment_succeeded'
+    ) {
+      await OrderService.fulfillCheckoutSession(stripe, event.data.object.id)
+    }
+
+    return response.ok({ received: true })
   }
 }

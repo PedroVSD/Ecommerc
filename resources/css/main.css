@@ -1,5 +1,0 @@
-/* main.css — DEPRECATED, mantém compat mas delega para design system GRID_01 */
-@import url('_variables.css');
-@import url('_reset.css');
-/* Nenhum override de tokens aqui — usa _variables.css */
-body { background: var(--bg-primary); color: var(--text-primary); min-height: 100vh; display: flex; overflow-x: hidden; }

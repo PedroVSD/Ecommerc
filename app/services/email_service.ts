@@ -28,7 +28,7 @@ export default class EmailService {
     try {
       const fs = await import('node:fs/promises')
       const path = await import('node:path')
-      const app = (await import('@adonisjs/core/services/app')).default
+      const { default: app } = await import('@adonisjs/core/services/app')
       const dir = app.makePath('tmp/emails')
       await fs.mkdir(dir, { recursive: true })
       const file = path.join(dir, `${Date.now()}-${payload.email.replace(/[^a-z0-9]/gi, '_')}.html`)
@@ -38,7 +38,9 @@ export default class EmailService {
       logger.warn('[EmailService] Falha ao salvar preview', e)
     }
 
-    logger.info(`[EmailService] Enviando welcome email para ${payload.email} — assunto: "${subject}"`)
+    logger.info(
+      `[EmailService] Enviando welcome email para ${payload.email} — assunto: "${subject}"`
+    )
     // Aqui poderia integrar @adonisjs/mail ou nodemailer se SMTP configurado
     // Ex: if (env.get('SMTP_HOST')) { await mail.send(...) }
 

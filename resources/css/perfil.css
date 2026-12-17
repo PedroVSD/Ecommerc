@@ -1,4 +1,0 @@
-/* perfil.css — DEPRECATED compat • GRID_01 usa admin.css + _variables.css */
-@import url('_variables.css');
-@import url('_reset.css');
-body { background: var(--bg-primary); color: var(--text-primary); }

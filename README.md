@@ -4,6 +4,10 @@ Ainda games é um projeto de um e-commerc desenvolvido utilizando o framework Ad
 
 Ainda adicionando funcionalidades.
 
+## Documentação
+
+Decisões de arquitetura, system design e guia de estudo: [docs/ARQUITETURA.md](docs/ARQUITETURA.md)
+
 ## Stack utilizada
 
 * NodeJS
